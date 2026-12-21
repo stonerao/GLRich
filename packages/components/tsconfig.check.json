@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [],
+    "strict": true,
+    "skipLibCheck": false,
+    "noEmit": true
+  },
+  "include": [
+    "dist/types/index.d.ts",
+    "dist/types/catalog/index.d.ts",
+    "dist/entries/*.d.ts",
+    "dist/types/maps/svg3d/core/index.d.ts",
+    "dist/types/maps/svg3d/core/geometry/index.d.ts",
+    "dist/types/maps/svg3d/shaders.d.ts"
+  ]
+}

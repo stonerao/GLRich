@@ -1,0 +1,5 @@
+import { Button, FieldRow, NumericField } from '@w3d/ui';
+
+export function ModelAnimations({ names, active, playing, speed, run, setSpeed }: { names: string[]; active: number; playing: boolean; speed: number; run(action: 'play' | 'pause' | 'resume' | 'stop', index?: number): void; setSpeed(value: number): void }) {
+    return names.length > 0 && <section className="w3dr-model-edit-section" aria-label="模型动画"><strong>动画（{names.length}）</strong><div className="w3dr-model-animation-list">{names.map((name, index) => <Button key={index} variant="ghost" aria-pressed={active === index} onClick={() => run('play', index)}>{name}{active === index && <small>{playing ? '播放中' : '已暂停'}</small>}</Button>)}</div>{active >= 0 && <><FieldRow label="播放速度"><NumericField aria-label="模型动画播放速度" value={speed} min={0.1} max={3} step={0.1} onValueCommit={value => { if (value !== null) setSpeed(value); }} /></FieldRow><div className="w3dr-device-actions"><Button size="sm" onClick={() => run('pause')}>暂停模型动画</Button><Button size="sm" onClick={() => run('resume')}>继续模型动画</Button><Button size="sm" onClick={() => run('stop')}>停止模型动画</Button></div></>}</section>;
+}

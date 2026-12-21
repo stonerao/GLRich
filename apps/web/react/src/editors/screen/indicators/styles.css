@@ -1,0 +1,57 @@
+.screen-indicator-fields {
+    display: grid;
+    gap: 10px;
+}
+.screen-indicator-section {
+    border-top: 1px solid var(--mogl-border, #ffffff18);
+    padding-top: 8px;
+}
+.screen-indicator-section > summary {
+    cursor: pointer;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: var(--mogl-text-secondary);
+}
+.screen-indicator-section > .mogl-field-row {
+    margin: 6px 0;
+}
+.screen-indicator-rule-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.screen-indicator-rules {
+    display: grid;
+    gap: 8px;
+}
+.mogl-dialog.screen-indicator-dialog {
+    width: min(1300px, 94vw);
+    height: min(800px, calc(100dvh - 48px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.screen-indicator-dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 1.2fr);
+    gap: var(--mogl-space-4);
+    flex: 1;
+    min-height: 0;
+}
+.screen-indicator-dialog-fields {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+}
+.screen-indicator-dialog-body > .screen-settings-preview { overflow: auto; }
+.screen-indicator-dialog .chart-style-preview-surface {
+    position: relative;
+    min-height: 330px;
+    overflow: hidden;
+}
+.screen-indicator-dialog .chart-style-preview-native {
+    position: absolute;
+    transform-origin: 0 0;
+}

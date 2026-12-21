@@ -1,0 +1,28 @@
+.screen-rulers { position: absolute; z-index: 100010; overflow: hidden; pointer-events: none; user-select: none; }
+.screen-ruler-axis, .screen-ruler-toggle { position: absolute; display: block; margin: 0; padding: 0; border: 0; color: var(--mogl-text-muted); background: var(--mogl-surface); pointer-events: auto; }
+.screen-ruler-axis { overflow: hidden; cursor: crosshair; }
+.screen-ruler-axis--horizontal { inset: 0 0 auto 20px; height: 20px; border-bottom: 1px solid var(--mogl-border); }
+.screen-ruler-axis--vertical { inset: 20px auto 0 0; width: 20px; border-right: 1px solid var(--mogl-border); }
+.screen-ruler-axis--horizontal svg { position: absolute; left: -20px; top: 0; }
+.screen-ruler-axis--vertical svg { position: absolute; left: 0; top: -20px; }
+.screen-ruler-axis line { stroke: var(--mogl-text-muted); stroke-width: 1; }
+.screen-ruler-axis text { fill: currentColor; font: 10px var(--mogl-font); }
+.screen-ruler-toggle { z-index: 2; top: 0; left: 0; width: 20px; height: 20px; display: grid; place-items: center; cursor: pointer; border-right: 1px solid var(--mogl-border); border-bottom: 1px solid var(--mogl-border); }
+.screen-ruler-axis:focus-visible, .screen-ruler-toggle:focus-visible, .screen-ruler-guide-hit:focus-visible, .screen-ruler-delete:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: -2px; }
+.screen-ruler-guide { position: absolute; color: var(--mogl-accent); pointer-events: none; }
+.screen-ruler-indicator { position: absolute; color: var(--mogl-accent); pointer-events: none; }
+.screen-ruler-indicator--x { top: 20px; bottom: 0; border-left: 1px dashed var(--mogl-accent); }
+.screen-ruler-indicator--y { left: 20px; right: 0; border-top: 1px dashed var(--mogl-accent); }
+.screen-ruler-indicator span { position: absolute; padding: 1px 3px; background: var(--mogl-surface); font-size: 10px; white-space: nowrap; }
+.screen-ruler-indicator--x span { top: 2px; left: 2px; }.screen-ruler-indicator--y span { top: 2px; left: 2px; }
+.screen-ruler-guide--x { top: 20px; bottom: 0; width: 9px; transform: translateX(-50%); }
+.screen-ruler-guide--y { left: 20px; right: 0; height: 9px; transform: translateY(-50%); }
+.screen-ruler-guide-hit { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
+.screen-ruler-guide--x .screen-ruler-guide-hit { cursor: ew-resize; border-left: 1px dashed var(--mogl-accent); left: 4px; }
+.screen-ruler-guide--y .screen-ruler-guide-hit { cursor: ns-resize; border-top: 1px dashed var(--mogl-accent); top: 4px; }
+.screen-ruler-delete { position: absolute; z-index: 1; display: none; width: 18px; height: 18px; padding: 0; border: 0; color: var(--mogl-accent); background: var(--mogl-surface); font-size: 18px; line-height: 16px; cursor: pointer; pointer-events: auto; }
+.screen-ruler-guide--x .screen-ruler-delete { top: 0; left: 5px; }.screen-ruler-guide--y .screen-ruler-delete { top: 5px; left: 0; }
+.screen-ruler-guide:hover .screen-ruler-delete, .screen-ruler-guide:focus-within .screen-ruler-delete { display: block; }
+.screen-ruler-value { display: none; position: absolute; padding: 1px 3px; color: var(--mogl-accent); background: var(--mogl-surface); font-size: 10px; white-space: nowrap; }
+.screen-ruler-guide--x .screen-ruler-value { top: 20px; left: 5px; }.screen-ruler-guide--y .screen-ruler-value { top: 5px; left: 20px; }
+.screen-ruler-guide:hover .screen-ruler-value, .screen-ruler-guide:focus-within .screen-ruler-value { display: block; }

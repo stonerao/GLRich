@@ -1,0 +1,84 @@
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor {
+  display: flex;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal {
+  width: 100%;
+  height: 100%;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal.align-start {
+  align-items: flex-start;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal.align-center {
+  align-items: center;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal.align-end {
+  align-items: flex-end;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical {
+  width: 100%;
+  height: 100%;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical.align-start {
+  justify-content: flex-start;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical.align-center {
+  justify-content: center;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical.align-end {
+  justify-content: flex-end;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor .screen-border-decor__line {
+  position: relative;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor .screen-border-decor__inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  filter: blur(0.5px);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor .screen-border-decor__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: blur(2px);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor .screen-border-decor__tail,
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor .screen-border-decor__split {
+  position: absolute;
+  display: block;
+  filter: blur(0.4px);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal .screen-border-decor__tail--start {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal .screen-border-decor__tail--end {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-horizontal .screen-border-decor__split {
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical .screen-border-decor__tail--start {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical .screen-border-decor__tail--end {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+[data-layout-kind=ScreenBorderDecor] .screen-border-decor.dir-vertical .screen-border-decor__split {
+  left: 50%;
+  transform: translateX(-50%);
+}

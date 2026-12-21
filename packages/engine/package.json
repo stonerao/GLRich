@@ -1,0 +1,45 @@
+{
+  "name": "@w3d/engine",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "W3D Three.js scene and rendering runtime",
+  "main": "./dist/w3d-engine.es.js",
+  "module": "./dist/w3d-engine.es.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/w3d-engine.es.js"
+    },
+    "./asset-url-resolver": {
+      "types": "./dist/types/resource/AssetUrlResolver.d.ts",
+      "import": "./src/resource/AssetUrlResolver.js"
+    },
+    "./model-transfer": {
+      "types": "./dist/types/resource/readModelBytes.d.ts",
+      "import": "./src/resource/readModelBytes.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/resource/AssetUrlResolver.js",
+    "src/resource/readModelBytes.js"
+  ],
+  "scripts": {
+    "build": "node ../../tooling/build/workspace-build.cjs @w3d/engine",
+    "build:local": "vite build && tsc -p tsconfig.types.json && tsc -p tsconfig.check.json"
+  },
+  "peerDependencies": {
+    "three": "^0.187.0"
+  },
+  "dependencies": {
+    "@w3d/utils": "workspace:*",
+    "@types/three": "^0.187.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "three": "^0.187.0",
+    "vite": "^5.1.4"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+[
+    {
+      "name": "总利润",
+      "value": 200000,
+      "unit": "元",
+      "previousValue": 195220,
+      "absoluteChange": 4780,
+      "percentChange": 2.39
+    },
+    {
+      "name": "销售额",
+      "value": 1500000,
+      "unit": "元",
+      "previousValue": 1520000,
+      "absoluteChange": -20000,
+      "percentChange": -1.32
+    },
+    {
+      "name": "用户数",
+      "value": 12580,
+      "unit": "人",
+      "previousValue": 12580,
+      "absoluteChange": 0,
+      "percentChange": 0
+    },
+    {
+      "name": "增长率",
+      "value": 15.8,
+      "unit": "%",
+      "previousValue": 12.5,
+      "absoluteChange": 3.3,
+      "percentChange": 26.4
+    }
+  ]

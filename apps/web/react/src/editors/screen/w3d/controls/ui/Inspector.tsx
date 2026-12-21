@@ -1,0 +1,12 @@
+import { useState } from 'react';
+import { findComponentById, walkComponents, type DataRecord } from '@w3d/screen-core';
+import { FieldRow, Select, ValueField, type ValueFieldDefinition } from '@w3d/ui';
+import { insightThemeOptions } from '../../../charts/analysis/themes';
+import type { ScreenInspectorProps } from '../../../types';
+
+export function SceneControlInspector({ component, session, disabled }: ScreenInspectorProps) {
+    const { option } = component, [error, setError] = useState(''), retiredMap = option.targetKind === 'map', scenes = [...walkComponents(session.getSnapshot().document.componentList)].filter(item => (item.key || item.chartConfig?.key) === 'W3DEditor'), sceneRef = String(option.sceneRef || '');
+    const edit = (patch: DataRecord) => { try { session.updateComponent(component.id, draft => { if (findComponentById(session.getSnapshot().document, component.id)?.option !== option) throw Error('配置已变化，请重新操作'); Object.assign(draft.option, structuredClone(patch)); }, { label: '修改场景控制配置' }); setError(''); } catch (reason) { setError(reason instanceof Error ? reason.message : '配置修改失败'); } };
+    const field = (key: string, label: string, kind: ValueFieldDefinition['kind'] = 'text', settings: Partial<ValueFieldDefinition> = {}) => <FieldRow key={key} label={label}><ValueField definition={{ label: '场景控制 ' + label, kind, ...settings }} value={option[key]} disabled={disabled} onValueCommit={value => edit({ [key]: value })} /></FieldRow>;
+    return <div className="inspector-section">{field('heading', '标题')}<FieldRow label="目标场景"><Select label="场景控制 目标场景" value={sceneRef ? JSON.stringify(sceneRef) : 'auto'} disabled={disabled} options={[{ value: 'auto', label: '同页唯一场景' }, ...scenes.map(item => ({ value: JSON.stringify(item.id), label: String(item.chartConfig?.title || item.id) })), ...(sceneRef && !scenes.some(item => item.id === sceneRef) ? [{ value: JSON.stringify(sceneRef), label: '当前引用：' + sceneRef }] : [])]} onValueChange={value => edit({ ...(retiredMap ? { targetKind: 'scene' } : {}), sceneRef: value === 'auto' ? '' : JSON.parse(value) })} /></FieldRow>{field('themePreset', '主题', 'select', { options: insightThemeOptions })}{field('density', '密度', 'select', { options: [{ value: 'compact', label: '紧凑' }, { value: 'standard', label: '标准' }, { value: 'comfortable', label: '宽松' }] })}<p className="muted">{retiredMap ? 'GIS 图例来源已下线，请重新选择三维场景。' : '读取同页实际场景。多个场景时请明确选择；图层、楼层和视角控制只改变运行画面。'}</p>{error && <p role="alert" className="form-error">{error}</p>}</div>;
+}

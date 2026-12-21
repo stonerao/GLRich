@@ -1,0 +1,67 @@
+.screen-subroute-viewport,
+.screen-subroute-content {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.screen-subroute-viewport[data-authoring] {
+    outline: 1px dashed var(--mogl-accent);
+    outline-offset: -1px;
+}
+
+.screen-subroute-label {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    padding: var(--mogl-space-1) var(--mogl-space-2);
+    color: var(--mogl-text);
+    background: var(--mogl-surface);
+    pointer-events: none;
+}
+
+.screen-subroute-content > .screen-canvas-host {
+    position: absolute;
+    inset: 0;
+}
+
+.screen-subroute-loading.mogl-loading-overlay {
+    background: rgb(8 18 30 / 28%);
+}
+
+.screen-subroute-loading .mogl-loading-content,
+.screen-subroute-content .w3dr-overlay .mogl-loading-content {
+    box-sizing: border-box;
+    flex-direction: row;
+    max-width: calc(100% - 24px);
+    padding: 12px 18px;
+    border: 1px solid rgb(191 221 242 / 28%);
+    border-radius: 8px;
+    background: rgb(12 24 36 / 94%);
+    color: #f2f7fb;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.screen-subroute-content[aria-busy="true"] .mogl-loading-overlay {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen-subroute-loading .mogl-spinner { animation: none; }
+}
+
+.screen-subroute-message > button {
+    pointer-events: auto;
+}
+
+.screen-subroute-message {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--mogl-space-2);
+    width: 100%;
+    height: 100%;
+    color: var(--mogl-text);
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@w3d/contracts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework-independent W3D action protocol",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "import": "./dist/schemas/index.js",
+      "require": "./dist/schemas/index.js",
+      "default": "./dist/schemas/index.js"
+    },
+    "./streams": {
+      "types": "./dist/streams.d.ts",
+      "import": "./dist/streams.js",
+      "require": "./dist/streams.js",
+      "default": "./dist/streams.js"
+    },
+    "./scene-content-hash": {
+      "types": "./dist/sceneContentHash.d.ts",
+      "import": "./dist/sceneContentHash.js",
+      "require": "./dist/sceneContentHash.js",
+      "default": "./dist/sceneContentHash.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/write-index-types.mjs",
+    "lint": "eslint src --max-warnings 0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "zod": "^4.6.1"
+  },
+  "license": "MIT"
+}

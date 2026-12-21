@@ -1,0 +1,73 @@
+[data-layout-kind=ScreenTitleBar] .screen-title-bar.preset-compact .screen-title-bar__left {
+  gap: 8px;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar.preset-compact .screen-title-bar__line-box {
+  margin-top: 6px;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar.preset-glow .screen-title-bar__title {
+  text-shadow: 0 0 8px rgba(145, 213, 255, 0.18), 0 0 18px rgba(79, 193, 255, 0.12);
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__icon {
+  position: relative;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__icon-core {
+  position: absolute;
+  inset: 4px;
+  display: block;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__icon-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__title,
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__sub-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__line-box {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__meta,
+[data-layout-kind=ScreenTitleBar] .screen-title-bar .screen-title-bar__action {
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  box-sizing: border-box;
+}

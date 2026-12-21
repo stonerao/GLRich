@@ -1,0 +1,85 @@
+{
+  "name": "@w3d/components",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "W3D 内置组件库",
+  "main": "./dist/w3d-components.es.js",
+  "module": "./dist/w3d-components.es.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/w3d-components.es.js",
+      "require": "./dist/w3d-components.umd.cjs"
+    },
+    "./catalog": {
+      "types": "./dist/types/catalog/index.d.ts",
+      "import": "./dist/catalog/index.js"
+    },
+    "./*": {
+      "types": "./dist/entries/*.d.ts",
+      "import": "./dist/entries/*.js"
+    },
+    "./svg-map-core": {
+      "types": "./dist/types/maps/svg3d/core/index.d.ts",
+      "import": "./dist/maps/svg3d/core/index.js"
+    },
+    "./svg-map-core/*": {
+      "types": "./dist/types/maps/svg3d/core/*.d.ts",
+      "import": "./dist/maps/svg3d/core/*.js"
+    },
+    "./svg-map-shaders": {
+      "types": "./dist/types/maps/svg3d/shaders.d.ts",
+      "import": "./dist/maps/svg3d/shaders.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "node ../../tooling/build/workspace-build.cjs @w3d/components",
+    "build:local": "tsc -p tsconfig.catalog.json && vite build && vite build --config vite.ifc.config.js && vite build --mode standalone-umd && tsc -p tsconfig.types.json && node scripts/finalize-types.mjs && node scripts/entrypoints.mjs && tsc -p tsconfig.check.json",
+    "typecheck:catalog": "tsc -p tsconfig.catalog.json",
+    "check:entries": "node scripts/entrypoints.mjs --check",
+    "check:catalog": "node scripts/check-catalog.mjs"
+  },
+  "peerDependencies": {
+    "@w3d/core": "workspace:*",
+    "three": "^0.187.0"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "0.4.25",
+    "@mkkellogg/gaussian-splats-3d": "^0.4.7",
+    "@tweenjs/tween.js": "^25.0.0",
+    "@w3d/utils": "workspace:*",
+    "@w3d/industrial": "workspace:*",
+    "d3-geo": "1.12.1",
+    "dxf-parser": "^1.1.2",
+    "path-data-parser": "0.1.0",
+    "polygon-clipping": "0.15.7",
+    "three-gpu-pathtracer": "^0.0.28",
+    "three-mesh-bvh": "^0.9.17",
+    "web-ifc": "^0.0.72",
+    "web-ifc-legacy": "npm:web-ifc@0.0.39"
+  },
+  "devDependencies": {
+    "web-ifc-three": "0.0.126",
+    "typescript": "^5.7.3",
+    "three": "^0.187.0",
+    "vite": "^5.1.4"
+  },
+  "keywords": [
+    "webgl",
+    "3d",
+    "threejs",
+    "components"
+  ],
+  "author": "W3D Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stonerao/GLRich.git",
+    "directory": "packages/components"
+  }
+}

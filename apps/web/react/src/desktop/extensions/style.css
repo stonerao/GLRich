@@ -1,0 +1,28 @@
+.desktop-extensions { width: min(100%, 1040px); box-sizing: border-box; padding: clamp(20px, 3vw, 48px); overflow: auto; }
+.extension-heading, .extension-toolbar, .extension-row, .extension-actions, .extension-file, .extension-search { display: flex; align-items: center; gap: 12px; }
+.extension-heading { justify-content: space-between; align-items: start; margin-bottom: 32px; }
+.extension-heading h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+.extension-heading p, .extension-info small, .extension-status, .extension-empty { color: var(--mogl-text-muted); }
+.extension-heading p, .extension-form p { margin: 0; }
+.extension-toolbar { border-bottom: 1px solid var(--mogl-border); padding-bottom: 14px; }
+.extension-toolbar h2 { margin: 0 auto 0 0; font-size: 16px; }
+.extension-categories { display: flex; gap: 4px; margin-right: auto; }
+.extension-toolbar h2 span { color: var(--mogl-text-muted); margin-left: 4px; font-weight: 400; }
+.extension-search { gap: 6px; max-width: 205px; }
+.extension-list { list-style: none; padding: 0; margin: 0; }
+.extension-list li { padding: 18px 0; border-bottom: 1px solid var(--mogl-border); }
+.extension-glyph { display: grid; place-items: center; color: var(--mogl-accent); background: var(--mogl-surface); border: 1px solid var(--mogl-border); border-radius: 10px; width: 44px; height: 44px; flex-shrink: 0; }
+.extension-info { display: grid; gap: 4px; margin-right: auto; min-width: 0; overflow-wrap: anywhere; }
+.extension-status, .extension-list details, .extension-tools { font-size: 13px; }
+.extension-status[data-ready], .extension-notice { color: var(--mogl-accent); }
+.extension-actions { gap: 5px; margin: 12px 0 4px 56px; flex-wrap: wrap; }
+.extension-list details, .extension-list li > small, .extension-list li > p { display: block; margin: 10px 0 0 56px; }
+.extension-list summary { cursor: pointer; }
+.extension-tools { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; overflow-wrap: anywhere; }
+.extension-empty { text-align: center; padding: 40px 14px; border: 1px dashed var(--mogl-border); border-radius: var(--mogl-radius-panel); }
+.extension-form { display: grid; gap: 12px; }
+.extension-form label { display: grid; gap: 6px; }
+.extension-form select, .extension-form textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid var(--mogl-border); border-radius: 6px; background: var(--mogl-surface); color: inherit; font: inherit; }
+.extension-form textarea { resize: vertical; }
+.extension-form > button { justify-self: end; }
+.extension-file > input { flex: 1; min-width: 0; }

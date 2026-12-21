@@ -1,0 +1,15 @@
+.blueprint-picker-dialog.mogl-dialog { width: min(1240px, calc(100vw - 48px)); }
+.blueprint-picker-layout { display: grid; grid-template-columns: minmax(120px, 168px) minmax(0, 1fr); gap: var(--mogl-space-4); }
+.blueprint-picker-navigation { display: flex; flex-direction: column; gap: var(--mogl-space-1); max-height: 54vh; overflow-y: auto; }
+.blueprint-picker-navigation > .mogl-button { justify-content: flex-start; min-width: 0; }
+.blueprint-picker-navigation > .mogl-button[aria-pressed="true"] { background: var(--mogl-surface-hover); color: var(--mogl-text); }
+.blueprint-picker-navigation svg { flex-shrink: 0; }
+.blueprint-picker-navigation span, .blueprint-picker-toolbar > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blueprint-picker-toolbar { display: flex; gap: var(--mogl-space-2); align-items: center; flex-wrap: wrap; margin-bottom: var(--mogl-space-2); }
+.blueprint-picker-toolbar > strong { margin-right: auto; }
+.blueprint-picker-canvas { height: clamp(300px, 53vh, 580px); }
+.blueprint-picker-card { position: relative; }
+.blueprint-picker-card-action { position: absolute; inset: 0; background: transparent; border: 0; border-radius: inherit; cursor: pointer; }
+.blueprint-picker-card:hover, .blueprint-picker-card[data-selected] { border-color: var(--mogl-accent); }
+.blueprint-picker-card-action:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: 2px; }
+.blueprint-picker-card .result-blueprint-field[data-expanded] { background: var(--mogl-accent-subtle); }

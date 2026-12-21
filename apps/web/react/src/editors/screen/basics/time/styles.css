@@ -1,0 +1,11 @@
+.screen-time, .screen-countdown, .screen-clock-host { width: 100%; height: 100%; }
+.screen-time, .screen-countdown { display: flex; align-items: center; justify-content: center; }
+.screen-time time { max-width: 100%; white-space: pre-wrap; text-align: center; }
+.screen-time--stacked { justify-content: flex-start; }
+.screen-time--stacked time { display: flex; flex-direction: column; gap: 1px; text-align: left; white-space: nowrap; }
+.screen-time__clock { font-family: Bahnschrift, 'DIN Alternate', Consolas, monospace; font-variant-numeric: tabular-nums; }
+.screen-time__calendar { color: rgba(155, 185, 221, .85); font-size: 11px; line-height: 14px; font-weight: normal; text-shadow: none; }
+.screen-clock { display: block; width: 100%; height: 100%; }
+.screen-countdown { flex-wrap: wrap; align-content: center; font-size: var(--flip-width); line-height: var(--flip-height); color: var(--flip-front); user-select: none; }
+.screen-countdown .screen-flip-digit.go .digital::before,
+.screen-countdown .screen-flip-digit.go .digital::after { animation-play-state: var(--countdown-play, paused); }

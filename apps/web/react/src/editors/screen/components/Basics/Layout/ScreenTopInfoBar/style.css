@@ -1,0 +1,86 @@
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar {
+  overflow: hidden;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__section {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__section--right {
+  justify-content: flex-end;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__meta--right {
+  justify-content: flex-end;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__label,
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__sub-value {
+  white-space: nowrap;
+  opacity: 0.9;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__value,
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__time {
+  white-space: nowrap;
+  font-weight: 600;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__tag {
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__bottom-line {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 1px;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner {
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner::before, [data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner::after {
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner--lt {
+  left: 10px;
+}
+[data-layout-kind=ScreenTopInfoBar] .screen-top-info-bar .screen-top-info-bar__corner--rt {
+  right: 10px;
+  transform: scaleX(-1);
+}

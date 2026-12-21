@@ -1,0 +1,7 @@
+.screen-status-tools { display: flex; align-items: center; gap: var(--mogl-space-2); margin-left: auto; height: 22px; line-height: 1; }
+.screen-status-tools .mogl-icon-button { width: 22px; min-width: 22px; height: 22px; min-height: 22px; padding: 0; }
+.screen-zoom-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--mogl-space-1); min-width: 0; color: var(--mogl-text-secondary); }
+.screen-zoom-select.mogl-select-trigger { width: 88px; padding-inline: var(--mogl-space-2); font-size: var(--mogl-font-small); }
+.screen-zoom-slider.mogl-input { width: 120px; min-width: 60px; height: 20px; min-height: 20px; padding: 0; border: 0; background: transparent; accent-color: var(--mogl-accent); cursor: pointer; }
+.screen-zoom-slider:disabled { cursor: default; }
+.screen-zoom-controls output { width: 36px; text-align: right; font-size: var(--mogl-font-small); font-variant-numeric: tabular-nums; }

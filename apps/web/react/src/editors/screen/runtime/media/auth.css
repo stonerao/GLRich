@@ -1,0 +1,6 @@
+.media-auth-fields{display:grid;gap:var(--mogl-space-2);min-width:0;}
+.media-auth-headers{display:grid;gap:var(--mogl-space-2);min-width:0;}
+.media-auth-header{display:flex;align-items:center;gap:4px;min-width:0;}
+.media-auth-header>input,.media-auth-header>.media-auth-secret{min-width:0;flex:1;}
+.media-auth-secret{display:flex;align-items:center;min-width:0;}
+.media-auth-secret>input{min-width:0;flex:1;}

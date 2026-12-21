@@ -1,0 +1,4 @@
+.screen-table-callback-review{display:flex;flex-direction:column;gap:var(--mogl-space-2);padding:var(--mogl-space-3) 0;border-bottom:1px solid var(--mogl-border);min-width:0;}
+.screen-table-callback-heading{display:flex;flex-direction:column;gap:var(--mogl-space-1);overflow-wrap:anywhere;}
+.screen-table-callback-heading small{color:var(--mogl-text-muted);}
+.screen-table-callback-code{max-height:16rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:var(--mogl-space-2);background:var(--mogl-surface);border:1px solid var(--mogl-border);}

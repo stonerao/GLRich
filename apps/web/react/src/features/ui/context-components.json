@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "description": "原二维平台上下文组件的 React 关联文件；workspace 项需要对应应用宿主，package 项可从公开包导入。",
+  "components": [
+    {
+      "name": "AgentShell",
+      "category": "Agent",
+      "description": "全局 Agent 会话容器",
+      "legacySource": "apps/web/src/components/AgentShell/index.vue",
+      "implementation": "apps/web/react/src/features/agent/Shell.tsx",
+      "exportName": "AgentShell",
+      "scope": "workspace"
+    },
+    {
+      "name": "AgentComposer",
+      "category": "Agent",
+      "description": "Agent 输入与附件选择",
+      "legacySource": "apps/web/src/components/AgentShell/AgentComposer.vue",
+      "implementation": "apps/web/react/src/features/agent/Shell.tsx",
+      "exportName": null,
+      "scope": "workspace",
+      "containedIn": "AgentShell"
+    },
+    {
+      "name": "AgentMessageList",
+      "category": "Agent",
+      "description": "Agent 消息流",
+      "legacySource": "apps/web/src/components/AgentShell/AgentMessageList.vue",
+      "implementation": "apps/web/react/src/features/agent/Shell.tsx",
+      "exportName": null,
+      "scope": "workspace",
+      "containedIn": "AgentShell"
+    },
+    {
+      "name": "AgentPlanView",
+      "category": "Agent",
+      "description": "Agent 执行方案与审批",
+      "legacySource": "apps/web/src/components/AgentShell/AgentPlanView.vue",
+      "implementation": "apps/web/react/src/features/agent/Plan.tsx",
+      "exportName": "AgentPlan",
+      "scope": "workspace"
+    },
+    {
+      "name": "AgentHttpAccessDraftReview",
+      "category": "Agent",
+      "description": "HTTP 数据访问草稿审核",
+      "legacySource": "apps/web/src/components/AgentShell/AgentHttpAccessDraftReview.vue",
+      "implementation": "apps/web/react/src/features/agent/artifacts/HttpReview.tsx",
+      "exportName": "HttpDraftReview",
+      "scope": "workspace"
+    },
+    {
+      "name": "AgentDataBindingDraftReview",
+      "category": "Agent",
+      "description": "数据绑定草稿审核",
+      "legacySource": "apps/web/src/components/AgentShell/AgentDataBindingDraftReview.vue",
+      "implementation": "apps/web/react/src/features/agent/artifacts/binding/Review.tsx",
+      "exportName": "BindingDraftReview",
+      "scope": "workspace"
+    },
+    {
+      "name": "AgentCustomComponentDraftReview",
+      "category": "Agent",
+      "description": "自定义组件草稿审核",
+      "legacySource": "apps/web/src/components/AgentShell/AgentCustomComponentDraftReview.vue",
+      "implementation": "apps/web/react/src/features/agent/artifacts/custom/Review.tsx",
+      "exportName": "CustomDraftReview",
+      "scope": "workspace"
+    },
+    {
+      "name": "AgentComponentCombinationDraftReview",
+      "category": "Agent",
+      "description": "组件组合草稿审核",
+      "legacySource": "apps/web/src/components/AgentShell/AgentComponentCombinationDraftReview.vue",
+      "implementation": "apps/web/react/src/features/agent/artifacts/combination/Review.tsx",
+      "exportName": "CombinationDraftReview",
+      "scope": "workspace"
+    },
+    {
+      "name": "Flipper",
+      "category": "编辑器 / 基础",
+      "description": "翻页与轮播展示容器",
+      "legacySource": "apps/web/src/components/Pages/Flipper/index.vue",
+      "implementation": "apps/web/react/src/editors/screen/indicators/flipper/Renderer.tsx",
+      "exportName": "FlipperRenderer",
+      "scope": "workspace"
+    },
+    {
+      "name": "ChartGlobImage",
+      "category": "编辑器 / 基础",
+      "description": "图表组件库预览缩略图",
+      "legacySource": "apps/web/src/components/Pages/ChartGlobImage/index.vue",
+      "implementation": "apps/web/react/src/editors/screen/library/Thumbnail.tsx",
+      "exportName": "LibraryThumbnail",
+      "scope": "workspace"
+    },
+    {
+      "name": "MonacoEditor",
+      "category": "编辑器 / 基础",
+      "description": "代码编辑器封装",
+      "legacySource": "apps/web/src/components/Pages/MonacoEditor/index.vue",
+      "implementation": "apps/web/react/src/shared/code-editor/index.tsx",
+      "exportName": "CodeEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "EditorWorker",
+      "category": "编辑器 / 基础",
+      "description": "Monaco 编辑器运行容器",
+      "legacySource": "apps/web/src/components/Pages/MonacoEditor/EditorWorker.vue",
+      "implementation": "apps/web/react/src/shared/code-editor/runtime.ts",
+      "exportName": "loadCodeEditor",
+      "scope": "workspace",
+      "kind": "runtime"
+    },
+    {
+      "name": "ThemeColorSelect",
+      "category": "编辑器 / 基础",
+      "description": "编辑器主题色选择",
+      "legacySource": "apps/web/src/components/Pages/ThemeColorSelect/index.vue",
+      "implementation": "apps/web/react/src/features/settings/colors/Picker.tsx",
+      "exportName": "ThemeColorPicker",
+      "scope": "workspace"
+    },
+    {
+      "name": "ColorList",
+      "category": "编辑器 / 基础",
+      "description": "主题色列表",
+      "legacySource": "apps/web/src/components/Pages/ThemeColorSelect/components/ColorList.vue",
+      "implementation": "packages/ui/src/fields/color-swatches.tsx",
+      "exportName": "ColorSwatchList",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "Padding",
+      "category": "编辑器 / 基础",
+      "description": "内边距设置项",
+      "legacySource": "apps/web/src/components/Pages/VChartItemSetting/common/Padding.vue",
+      "implementation": "packages/ui/src/fields/insets/Field.tsx",
+      "exportName": "InsetsField",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "FontStyle",
+      "category": "编辑器 / 基础",
+      "description": "字体样式设置项",
+      "legacySource": "apps/web/src/components/Pages/VChartItemSetting/common/FontStyle.vue",
+      "implementation": "packages/ui/src/fields/typography/Field.tsx",
+      "exportName": "FontStyleFields",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "StylesSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "组件样式设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/StylesSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/appearance/Effects.tsx",
+      "exportName": "ComponentEffects",
+      "scope": "workspace"
+    },
+    {
+      "name": "SizeSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "尺寸设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/SizeSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/Inspector.tsx",
+      "exportName": "Inspector",
+      "scope": "workspace"
+    },
+    {
+      "name": "SettingItemBox",
+      "category": "编辑器 / 属性面板",
+      "description": "属性项容器",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/SettingItemBox.vue",
+      "implementation": "packages/ui/src/fields/settings.tsx",
+      "exportName": "SettingItemBox",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "SettingItem",
+      "category": "编辑器 / 属性面板",
+      "description": "属性字段行",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/SettingItem.vue",
+      "implementation": "packages/ui/src/fields/settings.tsx",
+      "exportName": "SettingItem",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "ResponsiveSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "响应式设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ResponsiveSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/profiles/Constraints.tsx",
+      "exportName": "ResponsiveConstraints",
+      "scope": "workspace"
+    },
+    {
+      "name": "ResponsiveProfileOverrideSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "响应式预设覆盖",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ResponsiveProfileOverrideSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/profiles/Override.tsx",
+      "exportName": "ResolutionOverride",
+      "scope": "workspace"
+    },
+    {
+      "name": "PositionSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "位置设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/PositionSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/Inspector.tsx",
+      "exportName": "Inspector",
+      "scope": "workspace"
+    },
+    {
+      "name": "NameSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "组件名称设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/NameSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/Inspector.tsx",
+      "exportName": "Inspector",
+      "scope": "workspace"
+    },
+    {
+      "name": "LayerSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "层级设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/LayerSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/appearance/Layer.tsx",
+      "exportName": "ComponentLayer",
+      "scope": "workspace"
+    },
+    {
+      "name": "GlobalSettingPosition",
+      "category": "编辑器 / 属性面板",
+      "description": "全局位置设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/GlobalSettingPosition.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "GlobalSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "图表全局设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/GlobalSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "EchartsRendererSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "ECharts 渲染器设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/EchartsRendererSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/themes/RendererField.tsx",
+      "exportName": "RendererField",
+      "scope": "workspace"
+    },
+    {
+      "name": "ComponentThemeSetting",
+      "category": "编辑器 / 属性面板",
+      "description": "组件主题设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ComponentThemeSetting.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/ThemeEditor.tsx",
+      "exportName": "ThemeEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "CollapseItem",
+      "category": "编辑器 / 属性面板",
+      "description": "可折叠属性分组",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/CollapseItem.vue",
+      "implementation": "packages/ui/src/fields/settings.tsx",
+      "exportName": "CollapseItem",
+      "scope": "package",
+      "importFrom": "@w3d/ui"
+    },
+    {
+      "name": "ChartItemSettingDataSource",
+      "category": "编辑器 / 属性面板",
+      "description": "图表数据源设置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartItemSettingDataSource/index.vue",
+      "implementation": "apps/web/react/src/editors/screen/data/model/Fields.tsx",
+      "exportName": "ModelFields",
+      "scope": "workspace"
+    },
+    {
+      "name": "ChartAdvancedConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "图表高级配置入口",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/index.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "exportName": "ChartInspector",
+      "scope": "workspace"
+    },
+    {
+      "name": "BasicConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "基础配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/BasicConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/basic/Settings.tsx",
+      "exportName": "BasicSettings",
+      "scope": "workspace"
+    },
+    {
+      "name": "AnimationConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "动画配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/AnimationConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/depth/Animation.tsx",
+      "exportName": "DepthAnimationSettings",
+      "scope": "workspace"
+    },
+    {
+      "name": "ColorSchemeConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "配色方案配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/ColorSchemeConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ColorScheme.tsx",
+      "exportName": "ColorSchemeSettings",
+      "scope": "workspace"
+    },
+    {
+      "name": "DataBindingConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "数据绑定配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/DataBindingConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/data/Fields.tsx",
+      "exportName": "RequestFields",
+      "scope": "workspace"
+    },
+    {
+      "name": "Effect25DConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "2.5D 效果配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/Effect25DConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/depth/Effect.tsx",
+      "exportName": "Effect25DSettings",
+      "scope": "workspace"
+    },
+    {
+      "name": "GridConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "网格配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/GridConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "LegendConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "图例配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/LegendConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "SeriesConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "系列配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/SeriesConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/SeriesEditor.tsx",
+      "exportName": "SeriesEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "ThresholdLineConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "阈值线配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/ThresholdLineConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/Threshold.tsx",
+      "exportName": "ThresholdLineSettings",
+      "scope": "workspace"
+    },
+    {
+      "name": "TitleConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "标题配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/TitleConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "TooltipConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "提示框配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/TooltipConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "XAxisConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "X 轴配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/XAxisConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    },
+    {
+      "name": "YAxisConfig",
+      "category": "编辑器 / 高级配置",
+      "description": "Y 轴配置",
+      "legacySource": "apps/web/src/components/Pages/ChartItemSetting/ChartAdvancedConfig/YAxisConfig.vue",
+      "implementation": "apps/web/react/src/editors/screen/charts/settings/ObjectEditor.tsx",
+      "exportName": "ObjectEditor",
+      "scope": "workspace"
+    }
+  ]
+}

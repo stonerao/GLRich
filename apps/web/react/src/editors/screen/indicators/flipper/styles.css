@@ -1,0 +1,160 @@
+@charset "UTF-8";
+@keyframes screen-flip-front-down {
+    0% {
+        transform: perspective(var(--flip-perspective)) rotateX(0deg);
+    }
+    100% {
+        transform: perspective(var(--flip-perspective)) rotateX(-180deg);
+    }
+}
+@keyframes screen-flip-back-down {
+    0% {
+        transform: perspective(var(--flip-perspective)) rotateX(180deg);
+    }
+    100% {
+        transform: perspective(var(--flip-perspective)) rotateX(0deg);
+    }
+}
+@keyframes screen-flip-front-up {
+    0% {
+        transform: perspective(var(--flip-perspective)) rotateX(0deg);
+    }
+    100% {
+        transform: perspective(var(--flip-perspective)) rotateX(180deg);
+    }
+}
+@keyframes screen-flip-back-up {
+    0% {
+        transform: perspective(var(--flip-perspective)) rotateX(-180deg);
+    }
+    100% {
+        transform: perspective(var(--flip-perspective)) rotateX(0deg);
+    }
+}
+.screen-flip-digit {
+    display: inline-block;
+    position: relative;
+    width: var(--flip-width);
+    height: var(--flip-height);
+    line-height: var(--flip-height);
+    border-radius: var(--flip-radius);
+    background: var(--flip-front);
+    font-size: var(--flip-width);
+    color: var(--flip-front);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    /*向下翻*/
+    /*向上翻*/
+}
+.screen-flip-digit::after {
+    content: '';
+    position: absolute;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 var(--flip-border) 0 var(--flip-front);
+    border-radius: var(--flip-radius);
+}
+.screen-flip-digit .digital:before,
+.screen-flip-digit .digital:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--flip-back);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.screen-flip-digit .digital.front:before,
+.screen-flip-digit .digital.front:after {
+    content: attr(data-front) !important;
+}
+.screen-flip-digit .digital.back:before,
+.screen-flip-digit .digital.back:after {
+    content: attr(data-back) !important;
+}
+.screen-flip-digit .digital:before {
+    top: 0;
+    bottom: 50%;
+    border-radius: var(--flip-radius) var(--flip-radius) 0 0;
+    border-bottom: solid 1px rgba(74, 158, 248, 0.3);
+}
+.screen-flip-digit .digital:after {
+    top: 50%;
+    bottom: 0;
+    border-radius: 0 0 var(--flip-radius) var(--flip-radius);
+    line-height: 0;
+}
+.screen-flip-digit.down .front:before {
+    z-index: 3;
+}
+.screen-flip-digit.down .back:after {
+    z-index: 2;
+    transform-origin: 50% 0%;
+    transform: perspective(var(--flip-perspective)) rotateX(180deg);
+}
+.screen-flip-digit.down .front:after,
+.screen-flip-digit.down .back:before {
+    z-index: 1;
+}
+.screen-flip-digit.down.go .front:before {
+    transform-origin: 50% 100%;
+    animation: screen-flip-front-down var(--flip-speed) ease-in-out both;
+    box-shadow: 0 -2px var(--flip-border) 0 var(--flip-front);
+    backface-visibility: hidden;
+}
+.screen-flip-digit.down.go .back:after {
+    animation: screen-flip-back-down var(--flip-speed) ease-in-out both;
+    box-shadow: 0 2px var(--flip-border) 0 var(--flip-front);
+    backface-visibility: hidden;
+}
+.screen-flip-digit.up .front:after {
+    z-index: 3;
+}
+.screen-flip-digit.up .back:before {
+    z-index: 2;
+    transform-origin: 50% 100%;
+    transform: perspective(var(--flip-perspective)) rotateX(-180deg);
+}
+.screen-flip-digit.up .front:before,
+.screen-flip-digit.up .back:after {
+    z-index: 1;
+}
+.screen-flip-digit.up.go .front:after {
+    transform-origin: 50% 0;
+    animation: screen-flip-front-up var(--flip-speed) ease-in-out both;
+    box-shadow: 0 2px var(--flip-border) 0 var(--flip-front);
+    backface-visibility: hidden;
+}
+.screen-flip-digit.up.go .back:before {
+    animation: screen-flip-back-up var(--flip-speed) ease-in-out both;
+    box-shadow: 0 -2px var(--flip-border) 0 var(--flip-front);
+    backface-visibility: hidden;
+}
+.screen-flipper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.screen-flipper-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.screen-flipper > small {
+    font-size: 10px;
+    color: #d7bd7c;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.screen-flipper .screen-flip-digit.go .digital::before,
+.screen-flipper .screen-flip-digit.go .digital::after {
+    animation-play-state: var(--indicator-play, paused);
+}

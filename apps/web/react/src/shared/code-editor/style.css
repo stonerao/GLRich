@@ -1,0 +1,12 @@
+.mogl-code-editor { position: relative; min-height: 120px; min-width: 0; border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); overflow: hidden; background: var(--mogl-bg); }
+.mogl-code-editor-host { width: 100%; height: 100%; }
+.mogl-code-editor-loading { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; background: var(--mogl-bg); }
+.mogl-code-editor > .mogl-textarea { width: 100%; height: calc(100% - 40px); }
+.mogl-code-ai { min-width: 0; margin-bottom: var(--mogl-space-2); font-size: var(--mogl-font-small); }
+.mogl-code-ai-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mogl-space-2); }
+.mogl-code-ai details { margin-top: var(--mogl-space-1); }
+.mogl-code-ai summary { cursor: pointer; }
+.mogl-code-ai pre, .mogl-code-ai-fallback pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mogl-code-ai-dialog { box-sizing: border-box; width: min(880px, calc(100vw - 48px)); }
+.mogl-code-ai-input { display: grid; gap: var(--mogl-space-2); }
+.mogl-code-ai-diff, .mogl-code-ai-fallback { min-width: 0; height: min(380px, 42dvh); overflow: auto; border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }

@@ -1,0 +1,11 @@
+.screen-history-trigger-wrap { display: inline-flex; align-items: center; }
+.screen-history-trigger.mogl-button { min-height: 22px; height: 22px; padding: 0 6px; gap: 5px; font-size: 10px; }
+.screen-history-panel.mogl-dialog { top: auto; bottom: calc(var(--mogl-status-height) + 8px); left: 16px; transform: none; width: min(420px, calc(100vw - 32px)); padding: var(--mogl-space-4); max-height: min(500px, calc(100dvh - var(--mogl-header-height) - var(--mogl-status-height) - 24px)); overflow: auto; overscroll-behavior: contain; }
+.screen-history-list { list-style: none; padding: 0; margin: var(--mogl-space-4) 0 0; }
+.screen-history-list li { display: flex; align-items: flex-start; gap: var(--mogl-space-3); padding: var(--mogl-space-3) 0; border-top: 1px solid var(--mogl-border); }
+.screen-history-list li > svg { flex-shrink: 0; margin-top: 2px; color: var(--mogl-text-muted); }
+.screen-history-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.screen-history-list strong { font-size: 12px; font-weight: 500; }
+.screen-history-subjects { display: block; margin-top: 3px; font-size: 11px; line-height: 1.5; color: var(--mogl-text-muted); }
+.screen-history-origin { flex-shrink: 0; padding: 2px 5px; border-radius: var(--mogl-radius); background: var(--mogl-surface-raised); color: var(--mogl-text-muted); font-size: 10px; }
+.screen-history-empty { padding: var(--mogl-space-4) 0; color: var(--mogl-text-muted); font-size: 12px; }

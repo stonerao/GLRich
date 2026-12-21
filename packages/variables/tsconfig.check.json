@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "dist",
+    "noEmit": true,
+    "skipLibCheck": false
+  },
+  "include": ["dist/*.d.ts"],
+  "exclude": []
+}

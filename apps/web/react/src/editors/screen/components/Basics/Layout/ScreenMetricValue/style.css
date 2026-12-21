@@ -1,0 +1,13 @@
+[data-layout-kind=ScreenMetricValue] .screen-metric-value {
+  overflow: hidden;
+}
+[data-layout-kind=ScreenMetricValue] .screen-metric-value .screen-metric-value__title,
+[data-layout-kind=ScreenMetricValue] .screen-metric-value .screen-metric-value__value,
+[data-layout-kind=ScreenMetricValue] .screen-metric-value .screen-metric-value__unit {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-layout-kind=ScreenMetricValue] .screen-metric-value .screen-metric-value__value-row {
+  min-width: 0;
+}

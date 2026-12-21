@@ -1,0 +1,5 @@
+.screen-source-dialog { display: flex; flex-direction: column; width: min(1200px, calc(100vw - 32px)); max-width: none; height: min(850px, calc(100dvh - 32px)); }
+.screen-source-dialog .screen-source-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.screen-source-dialog .screen-source-actions .muted { margin-left: auto; }
+.screen-source-dialog .mogl-code-editor { flex: 1 1 auto; min-height: 120px; }
+.screen-source-dialog p[role=alert], .screen-source-dialog p[role=status] { margin: 0; }

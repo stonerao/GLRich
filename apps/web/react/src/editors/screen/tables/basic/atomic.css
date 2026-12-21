@@ -1,0 +1,15 @@
+.screen-table-basic-migrated-tag[data-bordered=true] { border: 1px solid currentColor; }
+.screen-table-basic-migrated-tag[data-round=true] { border-radius: 100vmax; }
+.screen-table-basic-migrated-tag[data-size=small] { padding: 0 var(--mogl-space-1); }
+.screen-table-basic-migrated-tag[data-size=large] { padding: var(--mogl-space-1) var(--mogl-space-3); font-size: var(--mogl-font-size); }
+.screen-table-basic-migrated-text[data-tone=neutral] { color: var(--mogl-text); }
+.screen-table-basic-migrated-text[data-tone=neutral][data-depth="2"] { color: var(--mogl-text-secondary); }
+.screen-table-basic-migrated-text[data-tone=neutral][data-depth="3"] { color: var(--mogl-text-muted); }
+.screen-table-basic-migrated-text[data-tone=accent] { color: var(--mogl-accent); }
+.screen-table-basic-migrated-text[data-tone=success] { color: var(--mogl-success); }
+.screen-table-basic-migrated-text[data-tone=warning] { color: var(--mogl-warning); }
+.screen-table-basic-migrated-text[data-tone=danger] { color: var(--mogl-danger); }
+.screen-table-basic-migrated-text[data-strong=true] { font-weight: 600; }
+.screen-table-basic-migrated-text[data-italic=true] { font-style: italic; }
+.screen-table-basic-migrated-text[data-underline=true] { text-decoration: underline; }
+.screen-table-basic-migrated-text[data-code=true] { font-family: ui-monospace, monospace; }

@@ -1,0 +1,4186 @@
+{
+  "ScreenSectionCard": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "title",
+        "label": "标题文本",
+        "group": "标题",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "themePreset",
+        "label": "风格预设",
+        "group": "标题",
+        "kind": "select",
+        "options": [
+          {
+            "label": "浅色 BI",
+            "value": "businessLight"
+          },
+          {
+            "label": "工业蓝",
+            "value": "industrialBlue"
+          },
+          {
+            "label": "深海青",
+            "value": "deepSea"
+          },
+          {
+            "label": "科技辉光",
+            "value": "techGlow"
+          }
+        ],
+        "handler": "handlePresetChange"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "framePreset",
+        "label": "结构样式",
+        "group": "标题",
+        "kind": "select",
+        "options": [
+          {
+            "label": "经典标题",
+            "value": "classic"
+          },
+          {
+            "label": "工业居中",
+            "value": "industrialCenter"
+          },
+          {
+            "label": "左轨标题",
+            "value": "leftRail"
+          },
+          {
+            "label": "玻璃面板",
+            "value": "glassPanel"
+          },
+          {
+            "label": "极简线框",
+            "value": "minimalLine"
+          }
+        ],
+        "handler": "handleFramePresetChange"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "headerPreset",
+        "label": "标题预设",
+        "group": "标题",
+        "kind": "select",
+        "options": [
+          {
+            "label": "经典",
+            "value": "classic"
+          },
+          {
+            "label": "紧凑",
+            "value": "compact"
+          },
+          {
+            "label": "发光",
+            "value": "glow"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "subTitle",
+        "label": "副标题",
+        "group": "标题",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showIcon",
+        "label": "显示图标",
+        "group": "标题",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconUrl",
+        "label": "图标图片",
+        "group": "标题",
+        "kind": "text",
+        "conditions": [
+          "optionData.option.showIcon"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "headerHeight",
+        "label": "标题高度",
+        "group": "标题",
+        "kind": "number",
+        "min": 28,
+        "max": 120,
+        "handler": "syncOffsetTop"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "headerGap",
+        "label": "标题间距",
+        "group": "标题",
+        "kind": "number",
+        "min": 0,
+        "max": 60,
+        "handler": "syncOffsetTop"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "headerTopOffset",
+        "label": "顶部偏移",
+        "group": "标题",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "titleFontSize",
+        "label": "标题字号",
+        "group": "标题",
+        "kind": "number",
+        "min": 12,
+        "max": 36
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "titleFontWeight",
+        "label": "标题字重",
+        "group": "标题",
+        "kind": "number",
+        "min": 400,
+        "max": 900,
+        "step": 100
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "titleLetterSpacing",
+        "label": "标题字距",
+        "group": "标题",
+        "kind": "number",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "subTitleFontSize",
+        "label": "副标题字号",
+        "group": "标题",
+        "kind": "number",
+        "min": 10,
+        "max": 24
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "subTitleLetterSpacing",
+        "label": "副标题字距",
+        "group": "标题",
+        "kind": "number",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "frameTitleBackground",
+        "label": "标题底色",
+        "group": "标题与线条",
+        "kind": "text",
+        "conditions": [
+          "(optionData.option.framePreset || 'classic') !== 'classic'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "frameTitleBorderColor",
+        "label": "标题边框",
+        "group": "标题与线条",
+        "kind": "color",
+        "conditions": [
+          "(optionData.option.framePreset || 'classic') !== 'classic'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "frameTitleMinWidth",
+        "label": "标题最小宽",
+        "group": "标题与线条",
+        "kind": "number",
+        "conditions": [
+          "(optionData.option.framePreset || 'classic') !== 'classic'"
+        ],
+        "min": 60,
+        "max": 300
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "frameLineColor",
+        "label": "结构线颜色",
+        "group": "标题与线条",
+        "kind": "text",
+        "conditions": [
+          "(optionData.option.framePreset || 'classic') !== 'classic'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "frameLineHeight",
+        "label": "结构线高度",
+        "group": "标题与线条",
+        "kind": "number",
+        "conditions": [
+          "(optionData.option.framePreset || 'classic') !== 'classic'"
+        ],
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "titleColor",
+        "label": "标题颜色",
+        "group": "标题与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "subTitleColor",
+        "label": "副标题颜色",
+        "group": "标题与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "accentColor",
+        "label": "强调线颜色",
+        "group": "标题与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "accentWidth",
+        "label": "强调线宽度",
+        "group": "标题与线条",
+        "kind": "number",
+        "min": 20,
+        "max": 200
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "accentHeight",
+        "label": "强调线高度",
+        "group": "标题与线条",
+        "kind": "number",
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "lineColor",
+        "label": "装饰线颜色",
+        "group": "标题与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "lineHeight",
+        "label": "装饰线高度",
+        "group": "标题与线条",
+        "kind": "number",
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showRightMeta",
+        "label": "显示状态标签",
+        "group": "右侧扩展区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightMetaText",
+        "label": "状态文本",
+        "group": "右侧扩展区",
+        "kind": "text",
+        "conditions": [
+          "optionData.option.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightMetaColor",
+        "label": "状态文字色",
+        "group": "右侧扩展区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightMetaBackground",
+        "label": "状态背景",
+        "group": "右侧扩展区",
+        "kind": "text",
+        "conditions": [
+          "optionData.option.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightMetaBorderColor",
+        "label": "状态边框",
+        "group": "右侧扩展区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showRightAction",
+        "label": "显示操作按钮",
+        "group": "右侧扩展区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightActionText",
+        "label": "按钮文本",
+        "group": "右侧扩展区",
+        "kind": "text",
+        "conditions": [
+          "optionData.option.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightActionColor",
+        "label": "按钮文字色",
+        "group": "右侧扩展区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightActionBackground",
+        "label": "按钮背景",
+        "group": "右侧扩展区",
+        "kind": "text",
+        "conditions": [
+          "optionData.option.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "rightActionBorderColor",
+        "label": "按钮边框",
+        "group": "右侧扩展区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconSize",
+        "label": "图标尺寸",
+        "group": "图标",
+        "kind": "number",
+        "min": 12,
+        "max": 48
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconRotate",
+        "label": "图标旋转",
+        "group": "图标",
+        "kind": "number",
+        "min": 0,
+        "max": 360
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconBackground",
+        "label": "图标背景",
+        "group": "图标",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconBorderColor",
+        "label": "图标边框",
+        "group": "图标",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "iconCoreColor",
+        "label": "图标核心",
+        "group": "图标",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBackground",
+        "label": "内容背景",
+        "group": "内容区",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderColor",
+        "label": "内容边框",
+        "group": "内容区",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderWidth",
+        "label": "边框宽度",
+        "group": "内容区",
+        "kind": "number",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderStyle",
+        "label": "边框样式",
+        "group": "内容区",
+        "kind": "select",
+        "options": [
+          {
+            "label": "实线",
+            "value": "solid"
+          },
+          {
+            "label": "虚线",
+            "value": "dashed"
+          },
+          {
+            "label": "点线",
+            "value": "dotted"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyRadius",
+        "label": "内容圆角",
+        "group": "内容区",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showBodyGrid",
+        "label": "显示网格底纹",
+        "group": "内容区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGridColor",
+        "label": "网格颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showBodyGrid"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGridSize",
+        "label": "网格尺寸",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showBodyGrid"
+        ],
+        "min": 12,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGridOpacity",
+        "label": "网格透明度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showBodyGrid"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowStyle",
+        "label": "阴影样式",
+        "group": "内容区",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "内描边",
+            "value": "innerBorder"
+          },
+          {
+            "label": "柔和阴影",
+            "value": "soft"
+          },
+          {
+            "label": "外发光",
+            "value": "outerGlow"
+          },
+          {
+            "label": "科技叠加",
+            "value": "techStack"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowColor",
+        "label": "阴影颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOpacity",
+        "label": "阴影透明度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowBlur",
+        "label": "阴影模糊",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "['soft', 'outerGlow', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowSpread",
+        "label": "阴影扩散",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "['soft', 'outerGlow', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOffsetX",
+        "label": "横向偏移",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle === 'soft'"
+        ],
+        "min": -40,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOffsetY",
+        "label": "纵向偏移",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle === 'soft'"
+        ],
+        "min": -40,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowInsetWidth",
+        "label": "内描边厚度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "['innerBorder', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 1,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowStyle",
+        "label": "光效样式",
+        "group": "内容区",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "角落径向",
+            "value": "radial"
+          },
+          {
+            "label": "纵向铺光",
+            "value": "vertical"
+          },
+          {
+            "label": "径向+高光",
+            "value": "dual"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowColor",
+        "label": "光效颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowOpacity",
+        "label": "光效透明度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowSize",
+        "label": "光效范围",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "['radial', 'dual'].includes(optionData.option.bodyGlowStyle)"
+        ],
+        "min": 5,
+        "max": 100
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowHighlightOpacity",
+        "label": "高光透明度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyGlowStyle === 'dual'"
+        ],
+        "min": 0,
+        "max": 0.2,
+        "step": 0.005
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showInnerBorder",
+        "label": "显示内描边",
+        "group": "内容区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderColor",
+        "label": "内描边颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderWidth",
+        "label": "内描边宽度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderInset",
+        "label": "内描边内缩",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ],
+        "min": 0,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showBottomGlowLine",
+        "label": "显示底部光线",
+        "group": "内容区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bottomGlowLineColor",
+        "label": "光线颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showBottomGlowLine"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bottomGlowLineHeight",
+        "label": "光线高度",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showBottomGlowLine"
+        ],
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showCorners",
+        "label": "显示边角",
+        "group": "内容区",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerColor",
+        "label": "边角颜色",
+        "group": "内容区",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showCorners"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerSize",
+        "label": "边角大小",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 8,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerOffset",
+        "label": "边角偏移",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerThickness",
+        "label": "边角粗细",
+        "group": "内容区",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "actions": [
+      {
+        "label": "内容透明",
+        "handler": "setBodyTransparent"
+      },
+      {
+        "label": "全部装饰透明",
+        "handler": "setAllDecorationTransparent"
+      }
+    ]
+  },
+  "ScreenContentCard": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "themePreset",
+        "label": "风格预设",
+        "group": "风格",
+        "kind": "select",
+        "options": [
+          {
+            "label": "工业蓝",
+            "value": "industrialBlue"
+          },
+          {
+            "label": "深海青",
+            "value": "deepSea"
+          },
+          {
+            "label": "科技辉光",
+            "value": "techGlow"
+          }
+        ],
+        "handler": "handlePresetChange"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBackground",
+        "label": "内容背景",
+        "group": "风格",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderColor",
+        "label": "边框颜色",
+        "group": "风格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderWidth",
+        "label": "边框宽度",
+        "group": "风格",
+        "kind": "number",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderStyle",
+        "label": "边框样式",
+        "group": "风格",
+        "kind": "select",
+        "options": [
+          {
+            "label": "实线",
+            "value": "solid"
+          },
+          {
+            "label": "虚线",
+            "value": "dashed"
+          },
+          {
+            "label": "点线",
+            "value": "dotted"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyRadius",
+        "label": "圆角",
+        "group": "风格",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowStyle",
+        "label": "阴影样式",
+        "group": "风格",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "内描边",
+            "value": "innerBorder"
+          },
+          {
+            "label": "柔和阴影",
+            "value": "soft"
+          },
+          {
+            "label": "外发光",
+            "value": "outerGlow"
+          },
+          {
+            "label": "科技叠加",
+            "value": "techStack"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowColor",
+        "label": "阴影颜色",
+        "group": "风格",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOpacity",
+        "label": "阴影透明度",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowBlur",
+        "label": "阴影模糊",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "['soft', 'outerGlow', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowSpread",
+        "label": "阴影扩散",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "['soft', 'outerGlow', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOffsetX",
+        "label": "横向偏移",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle === 'soft'"
+        ],
+        "min": -40,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOffsetY",
+        "label": "纵向偏移",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle === 'soft'"
+        ],
+        "min": -40,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowInsetWidth",
+        "label": "内描边厚度",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "['innerBorder', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 1,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowStyle",
+        "label": "光效样式",
+        "group": "风格",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "角落径向",
+            "value": "radial"
+          },
+          {
+            "label": "纵向铺光",
+            "value": "vertical"
+          },
+          {
+            "label": "径向+高光",
+            "value": "dual"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowColor",
+        "label": "光效颜色",
+        "group": "风格",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowOpacity",
+        "label": "光效透明度",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowSize",
+        "label": "光效范围",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "['radial', 'dual'].includes(optionData.option.bodyGlowStyle)"
+        ],
+        "min": 5,
+        "max": 100
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowHighlightOpacity",
+        "label": "高光透明度",
+        "group": "风格",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyGlowStyle === 'dual'"
+        ],
+        "min": 0,
+        "max": 0.2,
+        "step": 0.005
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showInnerBorder",
+        "label": "显示内描边",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderColor",
+        "label": "内描边颜色",
+        "group": "装饰",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderWidth",
+        "label": "内描边宽度",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "innerBorderInset",
+        "label": "内描边内缩",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showInnerBorder"
+        ],
+        "min": 0,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showBottomGlowLine",
+        "label": "显示底部光线",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bottomGlowLineColor",
+        "label": "光线颜色",
+        "group": "装饰",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showBottomGlowLine"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bottomGlowLineHeight",
+        "label": "光线高度",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showBottomGlowLine"
+        ],
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showCorners",
+        "label": "显示边角",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerColor",
+        "label": "边角颜色",
+        "group": "装饰",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showCorners"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerSize",
+        "label": "边角大小",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 8,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerOffset",
+        "label": "边角偏移",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "cornerThickness",
+        "label": "边角粗细",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showCorners"
+        ],
+        "min": 1,
+        "max": 6
+      }
+    ],
+    "actions": [
+      {
+        "label": "一键透明",
+        "handler": "setBodyTransparent"
+      }
+    ]
+  },
+  "ScreenPanelBase": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "themePreset",
+        "label": "风格预设",
+        "group": "预设",
+        "kind": "select",
+        "options": [
+          {
+            "label": "工业蓝",
+            "value": "industrialBlue"
+          },
+          {
+            "label": "深海青",
+            "value": "deepSea"
+          },
+          {
+            "label": "科技辉光",
+            "value": "techGlow"
+          },
+          {
+            "label": "琥珀金",
+            "value": "amber"
+          }
+        ],
+        "handler": "handlePresetChange"
+      },
+      {
+        "scope": "containerConfig",
+        "bare": false,
+        "path": "padding",
+        "label": "内容内边距",
+        "group": "预设",
+        "kind": "number",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBackground",
+        "label": "背景",
+        "group": "底板",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderColor",
+        "label": "边框颜色",
+        "group": "底板",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderWidth",
+        "label": "边框宽度",
+        "group": "底板",
+        "kind": "number",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyBorderStyle",
+        "label": "边框样式",
+        "group": "底板",
+        "kind": "select",
+        "options": [
+          {
+            "label": "实线",
+            "value": "solid"
+          },
+          {
+            "label": "虚线",
+            "value": "dashed"
+          },
+          {
+            "label": "点线",
+            "value": "dotted"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyRadius",
+        "label": "圆角",
+        "group": "底板",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowStyle",
+        "label": "阴影样式",
+        "group": "阴影与光效",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "内描边",
+            "value": "innerBorder"
+          },
+          {
+            "label": "柔和阴影",
+            "value": "soft"
+          },
+          {
+            "label": "外发光",
+            "value": "outerGlow"
+          },
+          {
+            "label": "科技叠加",
+            "value": "techStack"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowColor",
+        "label": "阴影颜色",
+        "group": "阴影与光效",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowOpacity",
+        "label": "阴影透明度",
+        "group": "阴影与光效",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyShadowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyShadowBlur",
+        "label": "阴影模糊",
+        "group": "阴影与光效",
+        "kind": "number",
+        "conditions": [
+          "['soft', 'outerGlow', 'techStack'].includes(optionData.option.bodyShadowStyle)"
+        ],
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowStyle",
+        "label": "光效样式",
+        "group": "阴影与光效",
+        "kind": "select",
+        "options": [
+          {
+            "label": "无",
+            "value": "none"
+          },
+          {
+            "label": "角落径向",
+            "value": "radial"
+          },
+          {
+            "label": "纵向铺光",
+            "value": "vertical"
+          },
+          {
+            "label": "径向+高光",
+            "value": "dual"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowColor",
+        "label": "光效颜色",
+        "group": "阴影与光效",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "bodyGlowOpacity",
+        "label": "光效透明度",
+        "group": "阴影与光效",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.bodyGlowStyle !== 'none'"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showTopLight",
+        "label": "显示顶部亮区",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "topLightColor",
+        "label": "顶部亮区颜色",
+        "group": "装饰",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showTopLight"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "topLightHeight",
+        "label": "顶部亮区高度",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showTopLight"
+        ],
+        "min": 0,
+        "max": 200
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showSideGlow",
+        "label": "显示侧边辉光",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "sideGlowColor",
+        "label": "侧边辉光颜色",
+        "group": "装饰",
+        "kind": "color",
+        "conditions": [
+          "optionData.option.showSideGlow"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "sideGlowWidth",
+        "label": "侧边辉光宽度",
+        "group": "装饰",
+        "kind": "number",
+        "conditions": [
+          "optionData.option.showSideGlow"
+        ],
+        "min": 0,
+        "max": 240
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showInnerBorder",
+        "label": "显示内描边",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showBottomGlowLine",
+        "label": "显示底部光线",
+        "group": "装饰",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": false,
+        "path": "showCorners",
+        "label": "显示边角",
+        "group": "装饰",
+        "kind": "boolean"
+      }
+    ],
+    "actions": []
+  },
+  "ScreenBorderDecor": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "direction",
+        "label": "边框方向",
+        "group": "方向",
+        "kind": "select",
+        "options": [
+          {
+            "label": "横向",
+            "value": "horizontal"
+          },
+          {
+            "label": "纵向",
+            "value": "vertical"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "align",
+        "label": "发光对齐",
+        "group": "方向",
+        "kind": "select",
+        "options": [
+          {
+            "label": "起点",
+            "value": "start"
+          },
+          {
+            "label": "中间",
+            "value": "center"
+          },
+          {
+            "label": "终点",
+            "value": "end"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "opacity",
+        "label": "透明度",
+        "group": "方向",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "color",
+        "label": "主线颜色",
+        "group": "主线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "innerColor",
+        "label": "内亮线颜色",
+        "group": "主线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowColor",
+        "label": "辉光颜色",
+        "group": "主线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "thickness",
+        "label": "线条粗细",
+        "group": "主线",
+        "kind": "number",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showInnerLine",
+        "label": "显示内亮线",
+        "group": "主线",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "innerThickness",
+        "label": "内亮线粗细",
+        "group": "主线",
+        "kind": "number",
+        "conditions": [
+          "optionData.showInnerLine"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showGlow",
+        "label": "显示辉光",
+        "group": "主线",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowWidth",
+        "label": "辉光宽度",
+        "group": "主线",
+        "kind": "number",
+        "conditions": [
+          "optionData.showGlow"
+        ],
+        "min": 20,
+        "max": 800
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowOpacity",
+        "label": "辉光透明度",
+        "group": "主线",
+        "kind": "number",
+        "conditions": [
+          "optionData.showGlow"
+        ],
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTail",
+        "label": "显示尾迹",
+        "group": "尾迹",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailColor",
+        "label": "尾迹颜色",
+        "group": "尾迹",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTail"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailLength",
+        "label": "尾迹长度",
+        "group": "尾迹",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTail"
+        ],
+        "min": 0,
+        "max": 200
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailThickness",
+        "label": "尾迹粗细",
+        "group": "尾迹",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTail"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "splitCount",
+        "label": "分隔数量",
+        "group": "分段",
+        "kind": "number",
+        "min": 0,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "splitGap",
+        "label": "分隔间距",
+        "group": "分段",
+        "kind": "number",
+        "conditions": [
+          "optionData.splitCount > 0"
+        ],
+        "min": 10,
+        "max": 240
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "splitWidth",
+        "label": "分隔宽度",
+        "group": "分段",
+        "kind": "number",
+        "conditions": [
+          "optionData.splitCount > 0"
+        ],
+        "min": 4,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "splitThickness",
+        "label": "分隔粗细",
+        "group": "分段",
+        "kind": "number",
+        "conditions": [
+          "optionData.splitCount > 0"
+        ],
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "actions": []
+  },
+  "ScreenCornerDecor": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "position",
+        "label": "角标位置",
+        "group": "位置",
+        "kind": "select",
+        "options": [
+          {
+            "label": "左上",
+            "value": "top-left"
+          },
+          {
+            "label": "右上",
+            "value": "top-right"
+          },
+          {
+            "label": "左下",
+            "value": "bottom-left"
+          },
+          {
+            "label": "右下",
+            "value": "bottom-right"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "opacity",
+        "label": "透明度",
+        "group": "位置",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "color",
+        "label": "主色",
+        "group": "主线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowColor",
+        "label": "辉光色",
+        "group": "主线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "horizontalLength",
+        "label": "横向长度",
+        "group": "主线",
+        "kind": "number",
+        "min": 10,
+        "max": 400
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "verticalLength",
+        "label": "纵向长度",
+        "group": "主线",
+        "kind": "number",
+        "min": 10,
+        "max": 400
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "thickness",
+        "label": "主线粗细",
+        "group": "主线",
+        "kind": "number",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showInnerLine",
+        "label": "显示内亮线",
+        "group": "主线",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "innerThickness",
+        "label": "内亮线粗细",
+        "group": "主线",
+        "kind": "number",
+        "conditions": [
+          "optionData.showInnerLine"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showGlow",
+        "label": "显示辉光",
+        "group": "主线",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTail",
+        "label": "显示尾迹",
+        "group": "尾迹与折角",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailColor",
+        "label": "尾迹颜色",
+        "group": "尾迹与折角",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTail"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailLength",
+        "label": "尾迹长度",
+        "group": "尾迹与折角",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTail"
+        ],
+        "min": 0,
+        "max": 160
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tailThickness",
+        "label": "尾迹粗细",
+        "group": "尾迹与折角",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTail"
+        ],
+        "min": 1,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "notchLength",
+        "label": "折角长度",
+        "group": "尾迹与折角",
+        "kind": "number",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "notchAngle",
+        "label": "折角角度",
+        "group": "尾迹与折角",
+        "kind": "number",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showDot",
+        "label": "显示节点点",
+        "group": "节点",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "dotSize",
+        "label": "节点大小",
+        "group": "节点",
+        "kind": "number",
+        "conditions": [
+          "optionData.showDot"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "dotOffset",
+        "label": "节点偏移",
+        "group": "节点",
+        "kind": "number",
+        "conditions": [
+          "optionData.showDot"
+        ],
+        "min": 0,
+        "max": 60
+      }
+    ],
+    "actions": []
+  },
+  "ScreenFadeMask": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "preset",
+        "label": "预设",
+        "group": "方向",
+        "kind": "select",
+        "options": [
+          {
+            "label": "自定义",
+            "value": "custom"
+          },
+          {
+            "label": "顶部压暗",
+            "value": "topDark"
+          },
+          {
+            "label": "底部压暗",
+            "value": "bottomDark"
+          },
+          {
+            "label": "左侧压暗",
+            "value": "leftDark"
+          },
+          {
+            "label": "右侧压暗",
+            "value": "rightDark"
+          },
+          {
+            "label": "顶部蓝辉光",
+            "value": "topBlueFade"
+          }
+        ],
+        "handler": "handlePresetChange"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "direction",
+        "label": "渐隐方向",
+        "group": "方向",
+        "kind": "select",
+        "options": [
+          {
+            "label": "顶部",
+            "value": "top"
+          },
+          {
+            "label": "底部",
+            "value": "bottom"
+          },
+          {
+            "label": "左侧",
+            "value": "left"
+          },
+          {
+            "label": "右侧",
+            "value": "right"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "opacity",
+        "label": "透明度",
+        "group": "方向",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "blendMode",
+        "label": "混合模式",
+        "group": "方向",
+        "kind": "select",
+        "options": [
+          {
+            "label": "正常",
+            "value": "normal"
+          },
+          {
+            "label": "正片叠底",
+            "value": "multiply"
+          },
+          {
+            "label": "滤色",
+            "value": "screen"
+          },
+          {
+            "label": "叠加",
+            "value": "overlay"
+          },
+          {
+            "label": "柔光",
+            "value": "soft-light"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "startColor",
+        "label": "起始颜色",
+        "group": "颜色",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "middleColor",
+        "label": "中间颜色",
+        "group": "颜色",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "endColor",
+        "label": "结束颜色",
+        "group": "颜色",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "stop1",
+        "label": "起始位置",
+        "group": "颜色",
+        "kind": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "stopMiddle",
+        "label": "中间位置",
+        "group": "颜色",
+        "kind": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "stop2",
+        "label": "结束位置",
+        "group": "颜色",
+        "kind": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "actions": []
+  },
+  "ScreenMainTitle": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "title",
+        "label": "主标题",
+        "group": "文案",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitle",
+        "label": "副标题",
+        "group": "文案",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontSize",
+        "label": "主标题字号",
+        "group": "文案",
+        "kind": "number",
+        "min": 16,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleFontSize",
+        "label": "副标题字号",
+        "group": "文案",
+        "kind": "number",
+        "min": 8,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "autoScaleFontByHeight",
+        "label": "字号跟随高度",
+        "group": "文案",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "fontHeightScaleMin",
+        "label": "最小缩放",
+        "group": "文案",
+        "kind": "number",
+        "conditions": [
+          "optionData.autoScaleFontByHeight !== false"
+        ],
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "fontHeightScaleMax",
+        "label": "最大缩放",
+        "group": "文案",
+        "kind": "number",
+        "conditions": [
+          "optionData.autoScaleFontByHeight !== false"
+        ],
+        "min": 0.1,
+        "max": 3,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleLetterSpacing",
+        "label": "主标题字距",
+        "group": "文案",
+        "kind": "number",
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleLetterSpacing",
+        "label": "副标题字距",
+        "group": "文案",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleColor",
+        "label": "主标题颜色",
+        "group": "文字样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleColorEnd",
+        "label": "主标题渐变尾色",
+        "group": "文字样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleColor",
+        "label": "副标题颜色",
+        "group": "文字样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleStrokeColor",
+        "label": "描边颜色",
+        "group": "文字样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleStrokeWidth",
+        "label": "描边宽度",
+        "group": "文字样式",
+        "kind": "number",
+        "min": 0,
+        "max": 3,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleShadowColor",
+        "label": "阴影颜色",
+        "group": "文字样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleShadowBlur",
+        "label": "阴影模糊",
+        "group": "文字样式",
+        "kind": "number",
+        "min": 0,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleShadowOffsetY",
+        "label": "阴影纵向偏移",
+        "group": "文字样式",
+        "kind": "number",
+        "min": -20,
+        "max": 20
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTitleUnderline",
+        "label": "显示标题下线",
+        "group": "文字样式",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineColor",
+        "label": "下线颜色",
+        "group": "文字样式",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTitleUnderline"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineGlowColor",
+        "label": "下线辉光",
+        "group": "文字样式",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTitleUnderline"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineWidth",
+        "label": "下线宽度",
+        "group": "文字样式",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTitleUnderline"
+        ],
+        "min": 20,
+        "max": 400
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineHeight",
+        "label": "下线粗细",
+        "group": "文字样式",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTitleUnderline"
+        ],
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineGap",
+        "label": "下线间距",
+        "group": "文字样式",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTitleUnderline"
+        ],
+        "min": 0,
+        "max": 20
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowColor",
+        "label": "辉光颜色",
+        "group": "顶部辉光",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowOpacity",
+        "label": "辉光透明度",
+        "group": "顶部辉光",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowWidth",
+        "label": "辉光宽度",
+        "group": "顶部辉光",
+        "kind": "number",
+        "min": 200,
+        "max": 1800
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowHeight",
+        "label": "辉光高度",
+        "group": "顶部辉光",
+        "kind": "number",
+        "min": 20,
+        "max": 300
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTopCorners",
+        "label": "显示顶部角饰",
+        "group": "顶部辉光",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "topCornerColor",
+        "label": "角饰颜色",
+        "group": "顶部辉光",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTopCorners"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "topCornerGlowColor",
+        "label": "角饰辉光",
+        "group": "顶部辉光",
+        "kind": "color",
+        "conditions": [
+          "optionData.showTopCorners"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "topCornerSize",
+        "label": "角饰大小",
+        "group": "顶部辉光",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTopCorners"
+        ],
+        "min": 6,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "topCornerOffsetX",
+        "label": "角饰横向偏移",
+        "group": "顶部辉光",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTopCorners"
+        ],
+        "min": 20,
+        "max": 600
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "topCornerOffsetY",
+        "label": "角饰纵向偏移",
+        "group": "顶部辉光",
+        "kind": "number",
+        "conditions": [
+          "optionData.showTopCorners"
+        ],
+        "min": 0,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoColor",
+        "label": "装饰颜色",
+        "group": "底部装饰线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoGlowColor",
+        "label": "辉光颜色",
+        "group": "底部装饰线",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoWidth",
+        "label": "装饰总宽",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 100,
+        "max": 1600
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoGap",
+        "label": "中间间距",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoThickness",
+        "label": "线条粗细",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoInnerThickness",
+        "label": "内亮线粗细",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 6
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoWingWidth",
+        "label": "侧翼长度",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 30,
+        "max": 600
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoNotchWidth",
+        "label": "中心折线宽",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 10,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoCenterDotWidth",
+        "label": "中心亮点宽",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoTailWidth",
+        "label": "尾迹长度",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 160
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoTailOpacity",
+        "label": "尾迹透明度",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "decoOffsetTop",
+        "label": "装饰上偏移",
+        "group": "底部装饰线",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      }
+    ],
+    "actions": []
+  },
+  "ScreenTitleBar": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "title",
+        "label": "标题文本",
+        "group": "标题",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "themePreset",
+        "label": "风格预设",
+        "group": "标题",
+        "kind": "select",
+        "options": [
+          {
+            "label": "工业蓝",
+            "value": "industrialBlue"
+          },
+          {
+            "label": "深海青",
+            "value": "deepSea"
+          },
+          {
+            "label": "科技辉光",
+            "value": "techGlow"
+          }
+        ],
+        "handler": "handlePresetChange"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "headerPreset",
+        "label": "标题预设",
+        "group": "标题",
+        "kind": "select",
+        "options": [
+          {
+            "label": "经典",
+            "value": "classic"
+          },
+          {
+            "label": "紧凑",
+            "value": "compact"
+          },
+          {
+            "label": "发光",
+            "value": "glow"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitle",
+        "label": "副标题",
+        "group": "标题",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleColor",
+        "label": "标题颜色",
+        "group": "标题样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleColor",
+        "label": "副标题颜色",
+        "group": "标题样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontSize",
+        "label": "标题字号",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 12,
+        "max": 36
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontWeight",
+        "label": "标题字重",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 400,
+        "max": 900,
+        "step": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleLetterSpacing",
+        "label": "标题字距",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleFontSize",
+        "label": "副标题字号",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 10,
+        "max": 24
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subTitleLetterSpacing",
+        "label": "副标题字距",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showIcon",
+        "label": "显示图标",
+        "group": "图标与线条",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconUrl",
+        "label": "图标图片",
+        "group": "图标与线条",
+        "kind": "text",
+        "conditions": [
+          "optionData.showIcon"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconSize",
+        "label": "图标尺寸",
+        "group": "图标与线条",
+        "kind": "number",
+        "conditions": [
+          "optionData.showIcon"
+        ],
+        "min": 12,
+        "max": 48
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconRotate",
+        "label": "图标旋转",
+        "group": "图标与线条",
+        "kind": "number",
+        "conditions": [
+          "optionData.showIcon"
+        ],
+        "min": 0,
+        "max": 360
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconBackground",
+        "label": "图标背景",
+        "group": "图标与线条",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconBorderColor",
+        "label": "图标边框",
+        "group": "图标与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "iconCoreColor",
+        "label": "图标核心",
+        "group": "图标与线条",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "accentColor",
+        "label": "强调线颜色",
+        "group": "图标与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "accentWidth",
+        "label": "强调线宽度",
+        "group": "图标与线条",
+        "kind": "number",
+        "min": 20,
+        "max": 200
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "accentHeight",
+        "label": "强调线高度",
+        "group": "图标与线条",
+        "kind": "number",
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "lineColor",
+        "label": "装饰线颜色",
+        "group": "图标与线条",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "lineHeight",
+        "label": "装饰线高度",
+        "group": "图标与线条",
+        "kind": "number",
+        "min": 1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showRightMeta",
+        "label": "显示状态标签",
+        "group": "右侧扩展",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightMetaText",
+        "label": "状态文本",
+        "group": "右侧扩展",
+        "kind": "text",
+        "conditions": [
+          "optionData.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightMetaColor",
+        "label": "状态文字色",
+        "group": "右侧扩展",
+        "kind": "color",
+        "conditions": [
+          "optionData.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightMetaBackground",
+        "label": "状态背景",
+        "group": "右侧扩展",
+        "kind": "text",
+        "conditions": [
+          "optionData.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightMetaBorderColor",
+        "label": "状态边框",
+        "group": "右侧扩展",
+        "kind": "color",
+        "conditions": [
+          "optionData.showRightMeta"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showRightAction",
+        "label": "显示操作按钮",
+        "group": "右侧扩展",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightActionText",
+        "label": "按钮文本",
+        "group": "右侧扩展",
+        "kind": "text",
+        "conditions": [
+          "optionData.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightActionColor",
+        "label": "按钮文字色",
+        "group": "右侧扩展",
+        "kind": "color",
+        "conditions": [
+          "optionData.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightActionBackground",
+        "label": "按钮背景",
+        "group": "右侧扩展",
+        "kind": "text",
+        "conditions": [
+          "optionData.showRightAction"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightActionBorderColor",
+        "label": "按钮边框",
+        "group": "右侧扩展",
+        "kind": "color",
+        "conditions": [
+          "optionData.showRightAction"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "右侧背景透明",
+        "handler": "setRightAreaTransparent"
+      }
+    ]
+  },
+  "ScreenNavTabs": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "activeKey",
+        "label": "激活项",
+        "group": "标签",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "gap",
+        "label": "标签间距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "paddingX",
+        "label": "水平内边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "paddingY",
+        "label": "垂直内边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "radius",
+        "label": "圆角",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "textSize",
+        "label": "文字大小",
+        "group": "布局",
+        "kind": "number",
+        "min": 10,
+        "max": 32
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "letterSpacing",
+        "label": "字距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "navBackground",
+        "label": "整体背景",
+        "group": "整体样式",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "navBorderColor",
+        "label": "整体边框",
+        "group": "整体样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "navGlowColor",
+        "label": "整体辉光",
+        "group": "整体样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "itemBackground",
+        "label": "背景",
+        "group": "普通项",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "itemBorderColor",
+        "label": "边框",
+        "group": "普通项",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "itemTextColor",
+        "label": "文字色",
+        "group": "普通项",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "activeBackground",
+        "label": "激活背景",
+        "group": "激活项",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "activeBorderColor",
+        "label": "激活边框",
+        "group": "激活项",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "activeTextColor",
+        "label": "激活文字色",
+        "group": "激活项",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "activeGlowColor",
+        "label": "激活辉光",
+        "group": "激活项",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showBottomLine",
+        "label": "显示底部亮线",
+        "group": "激活项",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bottomLineColor",
+        "label": "亮线颜色",
+        "group": "激活项",
+        "kind": "color",
+        "conditions": [
+          "optionData.showBottomLine"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bottomLineWidth",
+        "label": "亮线宽度",
+        "group": "激活项",
+        "kind": "number",
+        "conditions": [
+          "optionData.showBottomLine"
+        ],
+        "min": 6,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bottomLineHeight",
+        "label": "亮线高度",
+        "group": "激活项",
+        "kind": "number",
+        "conditions": [
+          "optionData.showBottomLine"
+        ],
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "actions": []
+  },
+  "ScreenTopInfoBar": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "leftLabel",
+        "label": "左侧标签",
+        "group": "左侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTime",
+        "label": "显示时间",
+        "group": "左侧信息",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "leftTagText",
+        "label": "左侧角标",
+        "group": "左侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightLabel",
+        "label": "右侧标签",
+        "group": "右侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightValue",
+        "label": "右侧主值",
+        "group": "右侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightSubValue",
+        "label": "右侧副值",
+        "group": "右侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rightTagText",
+        "label": "右侧角标",
+        "group": "右侧信息",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "centerReserveWidth",
+        "label": "中间预留宽度",
+        "group": "布局",
+        "kind": "number",
+        "min": 300,
+        "max": 1200
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "barHeight",
+        "label": "栏高度",
+        "group": "布局",
+        "kind": "number",
+        "min": 28,
+        "max": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "paddingX",
+        "label": "左右内边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showCorners",
+        "label": "显示边角",
+        "group": "布局",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showBottomLine",
+        "label": "显示底线",
+        "group": "布局",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "background",
+        "label": "背景",
+        "group": "样式",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "borderColor",
+        "label": "边框颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "glowColor",
+        "label": "辉光颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "splitColor",
+        "label": "分隔线颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "labelColor",
+        "label": "标签颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueColor",
+        "label": "主值颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "subValueColor",
+        "label": "副值颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "timeColor",
+        "label": "时间颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tagTextColor",
+        "label": "角标文字色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tagBackground",
+        "label": "角标背景",
+        "group": "样式",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "tagBorderColor",
+        "label": "角标边框",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleUnderlineColor",
+        "label": "底线颜色",
+        "group": "样式",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "cornerColor",
+        "label": "边角颜色",
+        "group": "样式",
+        "kind": "color"
+      }
+    ],
+    "actions": []
+  },
+  "ScreenMetricValue": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "useInsightTheme",
+        "label": "useInsightTheme",
+        "group": "使用主题",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "themePreset",
+        "label": "themePreset",
+        "group": "主题",
+        "kind": "select",
+        "conditions": [
+          "optionData.useInsightTheme"
+        ],
+        "options": [
+          {
+            "label": "浅色 BI",
+            "value": "bi-light"
+          },
+          {
+            "label": "深色工业",
+            "value": "industrial-dark"
+          },
+          {
+            "label": "深色指挥",
+            "value": "command-dark"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "density",
+        "label": "density",
+        "group": "密度",
+        "kind": "select",
+        "conditions": [
+          "optionData.useInsightTheme"
+        ],
+        "options": [
+          {
+            "label": "紧凑",
+            "value": "compact"
+          },
+          {
+            "label": "标准",
+            "value": "standard"
+          },
+          {
+            "label": "宽松",
+            "value": "comfortable"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "dataTimeField",
+        "label": "dataTimeField",
+        "group": "数据时间字段",
+        "kind": "text",
+        "conditions": [
+          "optionData.useInsightTheme"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "timeZone",
+        "label": "timeZone",
+        "group": "显示时区",
+        "kind": "select",
+        "conditions": [
+          "optionData.useInsightTheme"
+        ],
+        "options": [
+          {
+            "label": "Asia/Shanghai",
+            "value": "Asia/Shanghai"
+          },
+          {
+            "label": "UTC",
+            "value": "UTC"
+          },
+          {
+            "label": "Asia/Tokyo",
+            "value": "Asia/Tokyo"
+          },
+          {
+            "label": "Europe/London",
+            "value": "Europe/London"
+          },
+          {
+            "label": "America/New_York",
+            "value": "America/New_York"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleField",
+        "label": "标题字段",
+        "group": "数据",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueField",
+        "label": "数值字段",
+        "group": "数据",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitField",
+        "label": "单位字段",
+        "group": "数据",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "title",
+        "label": "标题",
+        "group": "文案",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "value",
+        "label": "数值",
+        "group": "文案",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unit",
+        "label": "单位",
+        "group": "文案",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "align",
+        "label": "横向对齐",
+        "group": "布局",
+        "kind": "select",
+        "options": [
+          {
+            "label": "左对齐",
+            "value": "left"
+          },
+          {
+            "label": "居中",
+            "value": "center"
+          },
+          {
+            "label": "右对齐",
+            "value": "right"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "verticalAlign",
+        "label": "纵向对齐",
+        "group": "布局",
+        "kind": "select",
+        "options": [
+          {
+            "label": "顶部",
+            "value": "top"
+          },
+          {
+            "label": "居中",
+            "value": "center"
+          },
+          {
+            "label": "底部",
+            "value": "bottom"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "paddingX",
+        "label": "左右内边距",
+        "group": "布局",
+        "kind": "number",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ],
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "paddingY",
+        "label": "上下内边距",
+        "group": "布局",
+        "kind": "number",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ],
+        "min": 0,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "gap",
+        "label": "标题间距",
+        "group": "布局",
+        "kind": "number",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ],
+        "min": 0,
+        "max": 40
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleColor",
+        "label": "标题颜色",
+        "group": "标题样式",
+        "kind": "color",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontSize",
+        "label": "标题字号",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 10,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontWeight",
+        "label": "标题字重",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 100,
+        "max": 900,
+        "step": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleLetterSpacing",
+        "label": "标题字距",
+        "group": "标题样式",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueColor",
+        "label": "数值颜色",
+        "group": "数值样式",
+        "kind": "color",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueFontSize",
+        "label": "数值字号",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 16,
+        "max": 120
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueFontWeight",
+        "label": "数值字重",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 100,
+        "max": 900,
+        "step": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valueLetterSpacing",
+        "label": "数值字距",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitColor",
+        "label": "单位颜色",
+        "group": "数值样式",
+        "kind": "color",
+        "conditions": [
+          "!optionData.useInsightTheme"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitFontSize",
+        "label": "单位字号",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 10,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitFontWeight",
+        "label": "单位字重",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 100,
+        "max": 900,
+        "step": 100
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitLetterSpacing",
+        "label": "单位字距",
+        "group": "数值样式",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "filterAggregate",
+        "label": "filterAggregate",
+        "group": "统计规则",
+        "kind": "select",
+        "options": [
+          {
+            "label": "不启用",
+            "value": ""
+          },
+          {
+            "label": "求和",
+            "value": "sum"
+          },
+          {
+            "label": "实体去重",
+            "value": "distinct"
+          },
+          {
+            "label": "最后状态在线率",
+            "value": "onlineRate"
+          },
+          {
+            "label": "总量比率",
+            "value": "ratio"
+          },
+          {
+            "label": "总量偏差",
+            "value": "difference"
+          },
+          {
+            "label": "实体最新快照合计",
+            "value": "latestSum"
+          },
+          {
+            "label": "最新容量占用率",
+            "value": "capacityRatio"
+          }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "filterMeasureField",
+        "label": "filterMeasureField",
+        "group": "求和／去重字段",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "valuePrecision",
+        "label": "valuePrecision",
+        "group": "小数位（-1 自动）",
+        "kind": "number",
+        "min": -1,
+        "max": 8
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "filterKnownStates",
+        "label": "filterKnownStates",
+        "group": "有效状态",
+        "kind": "select",
+        "conditions": [
+          "optionData.filterAggregate === 'onlineRate'"
+        ],
+        "options": []
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "filterRunningStates",
+        "label": "filterRunningStates",
+        "group": "在线状态",
+        "kind": "select",
+        "conditions": [
+          "optionData.filterAggregate === 'onlineRate'"
+        ],
+        "options": []
+      }
+    ],
+    "actions": []
+  },
+  "ScreenDataTable": {
+    "fields": [
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "title",
+        "label": "标题文本",
+        "group": "标题",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "showTitleIcon",
+        "label": "显示图标",
+        "group": "标题",
+        "kind": "boolean"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleIconType",
+        "label": "图标类型",
+        "group": "标题",
+        "kind": "select",
+        "conditions": [
+          "optionData.showTitleIcon"
+        ],
+        "options": [
+          { "label": "内置图标", "value": "builtin" },
+          { "label": "图片", "value": "image" }
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleIconUrl",
+        "label": "图标图片",
+        "group": "标题",
+        "kind": "text",
+        "handler": "applyTitleIconUrl",
+        "conditions": [
+          "optionData.showTitleIcon"
+        ]
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleHeight",
+        "label": "标题高度",
+        "group": "标题",
+        "kind": "number",
+        "min": 24,
+        "max": 80
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleFontSize",
+        "label": "标题字号",
+        "group": "标题",
+        "kind": "number",
+        "min": 12,
+        "max": 36
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bodyPaddingX",
+        "label": "左右边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bodyPaddingTop",
+        "label": "上内边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "bodyPaddingBottom",
+        "label": "下内边距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowHeight",
+        "label": "行高",
+        "group": "布局",
+        "kind": "number",
+        "min": 20,
+        "max": 60
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowGap",
+        "label": "行间距",
+        "group": "布局",
+        "kind": "number",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowFontSize",
+        "label": "行字号",
+        "group": "布局",
+        "kind": "number",
+        "min": 12,
+        "max": 28
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleColor",
+        "label": "标题文字",
+        "group": "标题栏",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleBackground",
+        "label": "标题背景",
+        "group": "标题栏",
+        "kind": "text"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleBorderColor",
+        "label": "标题边线",
+        "group": "标题栏",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "titleAccentColor",
+        "label": "强调色",
+        "group": "标题栏",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "headerColor",
+        "label": "表头颜色",
+        "group": "表格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowTextColor",
+        "label": "文字颜色",
+        "group": "表格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "unitColor",
+        "label": "单位颜色",
+        "group": "表格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowOddBackground",
+        "label": "奇数行背景",
+        "group": "表格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowEvenBackground",
+        "label": "偶数行背景",
+        "group": "表格",
+        "kind": "color"
+      },
+      {
+        "scope": "option",
+        "bare": true,
+        "path": "rowHoverBackground",
+        "label": "悬停背景",
+        "group": "表格",
+        "kind": "color"
+      }
+    ],
+    "actions": [
+      {
+        "label": "应用列配置",
+        "handler": "applyColumns"
+      },
+      {
+        "label": "应用状态规则",
+        "handler": "applyStatusRules"
+      },
+      {
+        "label": "应用数据",
+        "handler": "applyDataset"
+      },
+      {
+        "label": "重置",
+        "handler": "resetDataset"
+      }
+    ]
+  },
+  "Container": {
+    "fields": [],
+    "actions": []
+  },
+  "FlexContainer": {
+    "fields": [],
+    "actions": []
+  },
+  "GridContainer": {
+    "fields": [],
+    "actions": []
+  }
+}

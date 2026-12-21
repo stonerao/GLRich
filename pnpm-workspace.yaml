@@ -1,0 +1,31 @@
+packages:
+  - 'apps/web/react'
+  - 'packages/*'
+  - 'services/*'
+
+shamefullyHoist: true
+autoInstallPeers: true
+strictPeerDependencies: false
+storeDir: .pnpm-store
+verifyDepsBeforeRun: error
+
+allowBuilds:
+  '@nestjs/core': false
+  '@parcel/watcher': false
+  '@scarf/scarf': false
+  esbuild: true
+  nx: false
+  unrs-resolver: true
+  vue-demi: true
+
+overrides:
+  three: 0.187.0
+  '@types/three': 0.187.0
+  browserslist: 4.28.2
+  caniuse-lite: 1.0.30001791
+  baseline-browser-mapping: 2.10.23
+  update-browserslist-db: 1.2.3
+  multer: 2.2.0
+
+patchedDependencies:
+  html2canvas@1.4.1: patches/html2canvas@1.4.1.patch

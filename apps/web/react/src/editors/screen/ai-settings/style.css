@@ -1,0 +1,16 @@
+.screen-settings-ai {
+    display: grid;
+    gap: 8px;
+    flex: none;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--mogl-border);
+    border-radius: var(--mogl-radius-md);
+    background: var(--mogl-surface-subtle, transparent);
+}
+.screen-settings-ai p { margin: 0; }
+.screen-settings-ai-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.screen-settings-ai ul { display: grid; gap: 5px; padding: 0; margin: 0 0 8px; max-height: 148px; overflow: auto; }
+.screen-settings-ai li { display: grid; grid-template-columns: minmax(80px, 1fr) 2fr; gap: 8px; overflow-wrap: anywhere; }
+.screen-general-ai-dialog { width: min(620px, calc(100vw - 32px)); overflow: auto; }
+.screen-general-ai-preview { width: min(100%, 380px); margin-bottom: 12px; }

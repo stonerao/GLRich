@@ -1,0 +1,10 @@
+.database-shares-dialog { width: min(720px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain; }
+.database-shares-dialog h3 { margin-block: var(--mogl-space-4) var(--mogl-space-2); font-size: 14px; }
+.database-shares-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.database-shares-list li { display: flex; align-items: center; gap: var(--mogl-space-2); padding-block: var(--mogl-space-3); border-bottom: 1px solid var(--mogl-border); }
+.database-shares-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.database-shares-list small { display: block; margin-top: var(--mogl-space-1); color: var(--mogl-text-muted); }
+.database-shares-form { display: grid; gap: var(--mogl-space-3); }
+.database-shares-selection { display: flex; align-items: center; gap: var(--mogl-space-2); }
+.database-shares-targets { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); margin: 0; padding: 0; list-style: none; }
+.database-shares-targets li { display: flex; align-items: center; gap: var(--mogl-space-1); padding-inline-start: var(--mogl-space-2); background: var(--mogl-surface-raised); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }

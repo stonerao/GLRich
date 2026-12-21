@@ -1,0 +1,20 @@
+.screen-event-dialog { width: min(1200px, calc(100vw - 64px)); max-height: calc(100dvh - 48px); overflow: auto; }
+.screen-event-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; min-width: 0; }
+.screen-event-source, .screen-event-help { min-width: 0; }
+.screen-event-source .mogl-tabs-list { max-width: 100%; overflow-x: auto; justify-content: flex-start; }
+.screen-event-source [role=tab] { display: inline-flex; align-items: center; flex-shrink: 0; gap: 6px; }
+.screen-event-signature { display: block; padding: 14px 0; font-size: 12px; overflow-wrap: anywhere; color: var(--mogl-text-secondary); }
+.screen-event-help { padding-left: 18px; border-left: 1px solid var(--mogl-border); overflow-wrap: anywhere; }
+.screen-event-help h3 { font-size: 14px; margin: 18px 0 10px; }
+.screen-event-help dl { font-size: 12px; line-height: 1.7; }
+.screen-event-help dt { font-weight: 600; margin-top: 14px; }
+.screen-event-help dd { margin: 4px 0 0; color: var(--mogl-text-secondary); white-space: pre-wrap; }
+.screen-event-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.screen-event-actions > span { margin-right: auto; font-size: 12px; }
+.screen-event-phase { font-size: 12px; margin: 0 0 10px; }
+.screen-event-dialog--advanced .screen-event-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+.screen-event-help > [role=tabpanel] { max-height: 545px; overflow: auto; overscroll-behavior: contain; }
+.screen-event-example { font-size: 12px; margin: 10px 0; }
+.screen-event-example summary { cursor: pointer; line-height: 1.6; }
+.screen-event-example pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.6; }
+@media (max-width: 880px) { .screen-event-layout, .screen-event-dialog--advanced .screen-event-layout { grid-template-columns: minmax(0, 1fr); } .screen-event-help { padding-left: 0; border-left: 0; } }

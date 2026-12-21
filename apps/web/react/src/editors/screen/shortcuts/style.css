@@ -1,0 +1,8 @@
+.screen-shortcut-help { width: min(920px, calc(100vw - 32px)); overscroll-behavior: contain; }
+.screen-shortcut-help table { width: 100%; border-collapse: collapse; text-align: left; }
+.screen-shortcut-help th, .screen-shortcut-help td { padding: 8px 12px; border-bottom: 1px solid var(--mogl-border); }
+.screen-shortcut-help thead th { color: var(--mogl-text-secondary); font-size: var(--mogl-font-small); }
+.screen-shortcut-help tbody th { width: 28%; font-weight: 500; }
+.screen-shortcut-help td { width: 36%; }
+.screen-shortcut-help kbd { font: inherit; font-size: var(--mogl-font-small); overflow-wrap: anywhere; }
+.screen-shortcut-note { margin: var(--mogl-space-4) 0 0; color: var(--mogl-text-secondary); font-size: var(--mogl-font-small); }

@@ -1,0 +1,73 @@
+export const option = {
+    "dataset": [
+        {
+            "name": "荣成",
+            "value": 26700
+        },
+        {
+            "name": "河南",
+            "value": 20700
+        },
+        {
+            "name": "河北",
+            "value": 18700
+        },
+        {
+            "name": "徐州",
+            "value": 17800
+        },
+        {
+            "name": "漯河",
+            "value": 16756
+        },
+        {
+            "name": "三门峡",
+            "value": 12343
+        },
+        {
+            "name": "郑州",
+            "value": 9822
+        },
+        {
+            "name": "周口",
+            "value": 8912
+        },
+        {
+            "name": "濮阳",
+            "value": 6834
+        },
+        {
+            "name": "信阳",
+            "value": 5875
+        },
+        {
+            "name": "新乡",
+            "value": 3832
+        },
+        {
+            "name": "大同",
+            "value": 1811
+        }
+    ],
+    "rowNum": 5,
+    "waitTime": 2,
+    "unit": "",
+    "sort": true,
+    "color": "#1370fb",
+    "textColor": "#CDD2F8FF",
+    "borderColor": "#1370fb80",
+    "carousel": "single",
+    "indexFontSize": 12,
+    "leftFontSize": 12,
+    "rightFontSize": 12
+};
+export const attr = {
+    "x": 50,
+    "y": 50,
+    "w": 500,
+    "h": 300,
+    "offsetX": 0,
+    "offsetY": 0,
+    "zIndex": 1
+};
+export const createDefaults = () => ({ option: structuredClone(option), attr: structuredClone(attr) });

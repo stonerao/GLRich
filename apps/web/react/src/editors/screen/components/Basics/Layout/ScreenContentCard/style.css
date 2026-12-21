@@ -1,0 +1,47 @@
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__inner-border {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__bottom-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner::before, [data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(111, 190, 235, 0.18);
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner::before {
+  width: 100%;
+  height: var(--corner-thickness);
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner::after {
+  width: var(--corner-thickness);
+  height: 100%;
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner--rt {
+  transform: rotate(90deg);
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner--lb {
+  transform: rotate(-90deg);
+}
+[data-layout-kind=ScreenContentCard] .screen-content-card .screen-content-card__corner--rb {
+  transform: rotate(180deg);
+}

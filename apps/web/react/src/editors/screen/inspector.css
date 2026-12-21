@@ -1,0 +1,214 @@
+.screen-component-config {
+    padding: var(--mogl-space-3);
+}
+
+.screen-component-config > .inspector-section {
+    padding: 0;
+}
+
+.screen-inspector-inset {
+    padding-inline: var(--mogl-space-3);
+}
+
+.screen-inspector-panel-body {
+    display: grid;
+    gap: var(--mogl-space-3);
+}
+
+.screen-inspector-panel-body :is(.muted, .form-error) { margin: 0; }
+.screen-data-source .screen-request-summary dl { margin-block-end: 0; }
+
+.screen-data-source-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mogl-space-2);
+}
+
+.screen-data-source-actions > .mogl-button {
+    flex: 1 1 calc((100% - var(--mogl-space-2)) / 2);
+}
+
+.screen-data-source-actions > .screen-inspector-primary-action { flex-basis: 100%; }
+
+.mogl-button.screen-inspector-primary-action {
+    justify-content: flex-start;
+    color: var(--mogl-accent);
+    background: var(--mogl-accent-subtle);
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.mogl-button.screen-inspector-primary-action:hover:not(:disabled) {
+    border-color: var(--mogl-accent);
+}
+
+.screen-data-source-ai {
+    padding-block-start: var(--mogl-space-2);
+    border-top: 1px solid var(--mogl-border);
+}
+
+.screen-data-source-ai p {
+    display: flex;
+    align-items: center;
+    gap: var(--mogl-space-2);
+    line-height: 1.5;
+}
+
+.screen-data-source-ai svg { flex: none; }
+
+.screen-inspector-data > .screen-variable-bindings {
+    padding: 0;
+    border: 1px solid var(--mogl-border);
+    border-radius: var(--mogl-radius-panel);
+}
+
+.screen-data-source + .screen-variable-bindings { margin-block-start: var(--mogl-space-3); }
+
+.screen-inspector-data .screen-variable-bindings > summary {
+    padding: var(--mogl-space-3);
+    border-radius: inherit;
+    cursor: pointer;
+    font-size: var(--mogl-font-small);
+    font-weight: 600;
+}
+
+.screen-inspector-data .screen-variable-bindings > summary:hover { background: var(--mogl-surface-hover); }
+.screen-inspector-data .screen-variable-bindings > summary:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: -2px; }
+.screen-inspector-data .screen-variable-bindings > summary::marker { color: var(--mogl-text-muted); }
+
+.screen-inspector-data .variable-bindings {
+    padding: var(--mogl-space-3);
+    border-top: 1px solid var(--mogl-border);
+}
+
+.screen-inspector-data .variable-bindings .mogl-field { margin: 0; }
+
+.screen-component-properties {
+    --screen-property-label-width: 40px;
+    container-type: inline-size;
+}
+
+.screen-component-properties > * + * {
+    border-top: 1px solid var(--mogl-border);
+}
+
+.screen-component-properties .inspector-section {
+    display: grid;
+    gap: var(--mogl-space-2);
+    padding: var(--mogl-space-2) var(--mogl-space-3);
+}
+
+.screen-component-properties .mogl-field {
+    gap: var(--mogl-space-2);
+    margin: 0;
+}
+
+.screen-component-properties .mogl-field:not([data-unlabelled]) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+}
+
+.screen-component-properties .mogl-field.screen-property-row {
+    grid-template-columns: var(--screen-property-label-width) minmax(0, 1fr);
+}
+
+@container (max-width: 320px) {
+    .screen-component-properties .screen-geometry .mogl-field.screen-property-row {
+        grid-template-columns: 28px minmax(0, 1fr);
+    }
+}
+
+.screen-component-properties .mogl-panel-header {
+    min-height: var(--mogl-control-height);
+    padding-inline: var(--mogl-space-3);
+    border-bottom: 0;
+}
+
+.screen-component-properties .mogl-panel-header + .inspector-section {
+    padding-top: 0;
+}
+
+.screen-component-properties .muted {
+    margin: 0;
+    font-size: var(--mogl-font-small);
+    line-height: 1.5;
+}
+
+.screen-property-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mogl-space-2);
+    min-width: 0;
+}
+
+.screen-component-properties .mogl-numeric:has(.mogl-numeric-unit) .mogl-input {
+    padding-inline: var(--mogl-space-2) var(--mogl-space-6);
+}
+
+.screen-geometry-value {
+    display: flex;
+    align-items: center;
+    padding-inline-start: var(--mogl-space-1);
+    min-width: 0;
+    border: 1px solid var(--mogl-border);
+    border-radius: var(--mogl-radius);
+    background: var(--mogl-bg);
+}
+
+.screen-geometry-value:focus-within { border-color: var(--mogl-accent); }
+.screen-geometry-value:has([aria-invalid="true"]) { border-color: var(--mogl-danger); }
+
+.screen-geometry-value > label {
+    color: var(--mogl-text-secondary);
+    font-size: var(--mogl-font-small);
+    white-space: nowrap;
+}
+
+.screen-geometry-value .mogl-numeric {
+    flex: 1;
+    min-width: 0;
+}
+
+.screen-geometry-value .mogl-input {
+    height: calc(var(--mogl-control-height) - 2px);
+    padding-inline: var(--mogl-space-1) 0;
+    border: 0;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+}
+
+.screen-geometry-value .mogl-input::-webkit-inner-spin-button,
+.screen-geometry-value .mogl-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.screen-geometry-value > .mogl-icon-button[data-size="sm"] {
+    width: var(--mogl-space-5);
+    min-height: var(--mogl-space-6);
+}
+
+.screen-geometry-align {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--mogl-space-2);
+    padding-top: var(--mogl-space-2);
+    border-top: 1px solid var(--mogl-border);
+}
+
+.screen-geometry-align > .mogl-icon-button[data-size="sm"] { width: 100%; }
+
+.screen-layer-fields {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mogl-space-2);
+}
+
+.screen-layer-fields > .mogl-numeric { flex: 0 1 76px; min-width: 48px; }
+.screen-layer-fields .screen-layer-presets { flex: 1; min-width: 0; gap: var(--mogl-space-1); }
+.screen-layer-fields .screen-layer-presets .mogl-button { min-height: var(--mogl-control-height); }
+
+.screen-component-properties .screen-component-effects summary { padding-block: var(--mogl-space-1); }
+.screen-component-effects details[open] > .screen-property-pair { margin-block: var(--mogl-space-2); }

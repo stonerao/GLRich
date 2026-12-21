@@ -1,0 +1,27 @@
+.component-access-parameter-tabs, .component-access-parameter-toolbar, .component-access-parameter-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--mogl-space-2);
+}
+.component-access-parameter-tabs > .mogl-tabs-list { flex: 1; min-width: 0; }
+.component-access-parameter-toolbar { justify-content: space-between; margin-bottom: var(--mogl-space-2); }
+.component-access-parameter-toolbar > button, .component-access-parameter-actions { flex-shrink: 0; }
+.component-access-parameter-row {
+    display: grid;
+    grid-template-columns: minmax(96px, 160px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--mogl-space-2);
+    padding-block: var(--mogl-space-2);
+    border-bottom: 1px solid var(--mogl-border);
+}
+.component-access-parameter-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.component-access-parameter-value { display: flex; align-items: center; min-width: 0; gap: var(--mogl-space-2); }
+.component-access-parameter-value > :first-child { min-width: 0; flex: 1; }
+.component-access-parameter-row .model-parameter-value { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.component-access-parameter-row .model-parameter-value > button { flex-shrink: 0; }
+.component-access-parameter-row .model-parameter-value > :is(.mogl-input:not(.mogl-textarea), .mogl-select-trigger) {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+}
+.component-access-parameter-add > .form-error { grid-column: 1 / -1; margin: 0; }

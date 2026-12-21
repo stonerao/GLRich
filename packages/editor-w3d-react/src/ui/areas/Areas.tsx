@@ -1,0 +1,28 @@
+import { useState } from 'react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Plus, Trash2, X } from 'lucide-react';
+import { Button, ColorField, EmptyState, FieldRow, IconButton, Input, NumericField, Select } from '@w3d/ui';
+import type { Config } from '../../core/index.js';
+import { AreaPointsEditor } from './Points.js';
+import { areaStyle, createArea, moveItem, type AreaPoint, type AreaRow } from './data.js';
+
+export function AreasEditor({ rows, onChange, showStyleConfig = true, disabled, expanded = false, triangle = false, minimumPoints = 0, buildingPoints, onPick }: { rows: AreaRow[]; onChange(rows: AreaRow[]): void; showStyleConfig?: boolean; disabled?: boolean; expanded?: boolean; triangle?: boolean; minimumPoints?: number; buildingPoints?: Config[]; onPick?(rowKey: string, pointIndex: number): void }) {
+    const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(expanded || rows.length === 1 ? [] : rows.map(row => row.key))), [error, setError] = useState('');
+    const change = (key: string, value: Config) => onChange(rows.map(row => row.key === key ? { ...row, value } : row));
+    return <div className="w3dr-areas-editor"><div className="w3dr-area-tools"><Button disabled={disabled} onClick={() => { const value = createArea(rows.map(row => row.value), triangle); onChange([...rows, { key: crypto.randomUUID(), value }]); }}><Plus size={14} />新增区域块</Button><Button size="sm" onClick={() => setCollapsed(new Set())}>全部展开</Button><Button size="sm" onClick={() => setCollapsed(new Set(rows.map(row => row.key)))}>全部收起</Button></div>
+        {error && <p role="alert" className="w3dr-error">{error}</p>}{!rows.length && <EmptyState title="暂无区域块" description="点击新增区域块开始。" />}{rows.map((row, index) => {
+            const area = row.value, points = Array.isArray(area.points) ? area.points as AreaPoint[] : [], label = '区域' + (index + 1), hidden = collapsed.has(row.key);
+            const style = (key: string, value: unknown) => change(row.key, areaStyle(area, key, value));
+            return <section className="w3dr-area-row" key={row.key}><header><Button variant="ghost" onClick={() => setCollapsed(previous => { const next = new Set(previous); if (next.has(row.key)) next.delete(row.key); else next.add(row.key); return next; })} aria-expanded={!hidden}>{hidden ? <ChevronRight size={14} /> : <ChevronDown size={14} />}{label} · {String(area.id)} · {points.length} 个点</Button><div><IconButton label={label + '上移'} disabled={disabled || index === 0} onClick={() => onChange(moveItem(rows, index, -1))}><ArrowUp size={14} /></IconButton><IconButton label={label + '下移'} disabled={disabled || index === rows.length - 1} onClick={() => onChange(moveItem(rows, index, 1))}><ArrowDown size={14} /></IconButton><IconButton label={'删除' + label} disabled={disabled} onClick={() => onChange(rows.filter(item => item.key !== row.key))}><Trash2 size={14} /></IconButton></div></header>
+                {!hidden && <div className="w3dr-area-body"><FieldRow label="区域 ID"><Input aria-label={label + ' ID'} key={String(area.id)} defaultValue={String(area.id ?? '')} disabled={disabled} onBlur={event => {
+                    const id = event.target.value.trim(); if (id === String(area.id)) return;
+                    if (!id || rows.some(item => item.key !== row.key && String(item.value.id) === id)) { setError(id ? '该 ID 已存在，请使用其他 ID' : '区域 ID 不能为空'); event.target.value = String(area.id ?? ''); return; }
+                    change(row.key, { ...area, id }); setError('');
+                }} /></FieldRow><AreaPointsEditor points={points} label={label} minimum={minimumPoints} copyLast={triangle} sortable disabled={disabled} buildingPoints={buildingPoints} onChange={next => change(row.key, { ...area, points: next })} onPick={onPick ? pointIndex => onPick(row.key, pointIndex) : undefined} />
+                    {showStyleConfig && <fieldset className="w3dr-area-styles" disabled={disabled}><legend>区域样式 · 留空继承全局配置</legend><FieldRow label="颜色"><div className="w3dr-area-override"><ColorField label={label + '颜色'} value={String(area.color ?? '')} disabled={disabled} onValueChange={value => style('color', value)} />{area.color !== undefined && <IconButton label={label + '清除颜色'} onClick={() => style('color', undefined)}><X size={13} /></IconButton>}</div></FieldRow>
+                        {([['wallHeight', '墙壁高度'], ['wallOpacity', '墙壁透明度'], ['bottomOpacity', '底部透明度']] as const).map(([key, title]) => <FieldRow key={key} label={title}><div className="w3dr-area-override"><NumericField aria-label={label + title} value={area[key] === undefined || area[key] === null ? null : Number(area[key])} nullable placeholder="继承全局" min={key === 'wallHeight' ? undefined : 0} max={key === 'wallHeight' ? undefined : 1} step={key === 'wallHeight' ? 0.1 : 0.05} disabled={disabled} onValueCommit={value => style(key, value)} />{area[key] !== undefined && <IconButton label={label + '清除' + title} onClick={() => style(key, undefined)}><X size={13} /></IconButton>}</div></FieldRow>)}
+                        {([['showWall', '显示墙壁'], ['showBottom', '显示底部'], ['showBorder', '显示边框']] as const).map(([key, title]) => <FieldRow key={key} label={title}><Select label={label + title} disabled={disabled} value={area[key] === undefined ? 'inherit' : area[key] === false ? 'false' : 'true'} options={[{ value: 'inherit', label: '继承全局' }, { value: 'true', label: '显示' }, { value: 'false', label: '隐藏' }]} onValueChange={value => style(key, value === 'inherit' ? undefined : value === 'true')} /></FieldRow>)}
+                    </fieldset>}
+                </div>}
+            </section>;
+        })}</div>;
+}

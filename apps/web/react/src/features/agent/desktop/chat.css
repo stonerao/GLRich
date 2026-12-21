@@ -1,0 +1,84 @@
+.desktop-agent {
+    --agent-muted: color-mix(in srgb, var(--mogl-text-muted) 78%, var(--mogl-text));
+    color: var(--mogl-text);
+    font: var(--mogl-font-size)/1.55 var(--mogl-font);
+}
+.desktop-agent [hidden] { display: none !important; }
+.desktop-agent .react-agent-panel { --mogl-agent-width: 488px; --mogl-agent-height: 660px; }
+.desktop-agent.is-docked, .desktop-agent.is-docked > .react-agent-panel {
+    display: flex; flex: 1; min-height: 0; width: 100%; flex-direction: column; overflow: hidden;
+}
+.desktop-agent.is-docked .agent-session-layout { flex: 1; min-height: 0; height: auto; }
+.desktop-agent .mogl-floating-panel-header { min-height: 48px; padding-inline: 13px 8px; gap: 0; }
+.desktop-agent .mogl-floating-panel-handle { min-width: 0; font-size: 14px; gap: 8px; }
+.agent-header-actions { display: flex; align-items: center; margin-left: auto; gap: 2px; }
+.agent-header-actions .mogl-icon-button { width: 31px; height: 31px; padding: 0; color: var(--mogl-text-secondary); }
+.agent-header-actions .mogl-icon-button[aria-expanded=true] { background: var(--mogl-surface-hover); color: var(--mogl-accent); }
+.agent-header-actions .mogl-icon-button:has(span) { position: relative; }
+.agent-header-actions span { position: absolute; top: 0; right: 0; background: var(--mogl-accent); color: var(--mogl-accent-ink); font-size: 10px; line-height: 14px; min-width: 14px; border-radius: 10px; }
+.agent-open-tasks .mogl-menu-item { display: flex; justify-content: space-between; gap: 18px; min-width: 210px; max-width: 350px; }
+.agent-open-tasks span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-open-tasks small { flex-shrink: 0; color: var(--mogl-text-secondary); }
+.desktop-agent .agent-session-sidebar { position: static; height: 100%; flex: 1; width: auto; min-width: 0; border: 0; box-shadow: none; }
+.desktop-agent .agent-conversations { gap: 12px; padding: 16px 20px; box-sizing: border-box; }
+.desktop-agent .agent-conversation-row { padding-block: 4px; }
+.desktop-agent .agent-conversation-row > button:first-child { min-height: 34px; font-size: 14px; }
+.desktop-agent .agent-session-main > .react-agent-body { padding: 0; overflow-anchor: none; scrollbar-gutter: stable; }
+.desktop-agent .agent-thread { max-width: 740px; padding: 20px 15px 20px 21px; margin-inline: auto; min-width: 0; }
+.desktop-agent .react-agent-welcome { margin: clamp(20px, 7vh, 84px) auto 0; max-width: 338px; padding-block: 12px; }
+.desktop-agent .react-agent-welcome h2 { margin: 0 0 19px 5px; font-size: 19px; color: var(--mogl-text); font-weight: 550; }
+.desktop-agent .react-agent-shortcuts { flex-direction: column; align-items: stretch; gap: 3px; }
+.desktop-agent .react-agent-shortcuts .mogl-button { justify-content: start; padding: 11px 8px; height: auto; color: var(--mogl-text-secondary); font-size: 14px; gap: 11px; text-align: left; white-space: normal; }
+.desktop-agent .react-agent-shortcuts .mogl-button svg { color: var(--agent-muted); flex: none; }
+.desktop-agent .react-agent-shortcuts .mogl-button svg:last-child { margin-left: auto; }
+.desktop-agent .react-agent-message { margin: 0; display: flex; flex-direction: column; font: 15px/1.75 var(--mogl-font); }
+.desktop-agent .react-agent-message.is-user { background: transparent; padding: 0; align-items: end; margin-block: 12px 0; }
+.desktop-agent .react-agent-message.is-user:first-child { margin-top: 0; }
+.desktop-agent .react-agent-message.is-user > p { background: var(--mogl-surface-hover); border-radius: 15px 15px 4px 15px; padding: 10px 15px; margin: 0; max-width: 88%; text-wrap: pretty; }
+.desktop-agent .react-agent-message.is-assistant { margin-block: 3px 0; }
+.desktop-agent .react-agent-markdown p { margin: 0 0 7px; white-space: normal; line-height: 1.75; text-wrap: pretty; }
+.desktop-agent .react-agent-markdown p:last-child { margin-bottom: 0; }
+.desktop-agent .react-agent-markdown { font-size: 15px; line-height: 1.75; min-width: 0; }
+.desktop-agent .react-agent-message img { align-self: flex-start; object-fit: contain; }
+.desktop-agent .react-agent-message.is-user img { align-self: end; }
+.agent-message-end, .agent-message-actions { display: flex; align-items: center; gap: 2px; }
+.agent-message-end { margin-top: 3px; }
+.agent-message-end .mogl-button { color: var(--agent-muted); min-height: 25px; height: 25px; font-size: 12px; }
+.agent-message-actions { opacity: 0; transition: opacity var(--mogl-transition); }
+.react-agent-message:is(:hover, :focus-within) .agent-message-actions, .react-agent-message.is-assistant:last-child .agent-message-actions { opacity: 1; }
+.desktop-agent .react-agent-progress { color: var(--agent-muted); font-size: 13px; margin-block: 10px; }
+.desktop-agent .mogl-floating-panel-footer { flex: none; padding: 6px 16px 14px; border-top: 0; min-width: 0; }
+.agent-context-line { display: flex; align-items: center; gap: 6px; color: var(--agent-muted); font-size: 12px; padding: 0 4px 6px; min-height: 24px; }
+.agent-context-target { flex: 1; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.agent-context-line .mogl-button { color: inherit; min-height: 23px; height: 23px; padding: 0 3px; font-size: 12px; gap: 4px; }
+.agent-context-info { display: grid; gap: 8px; max-width: 290px; padding: 14px; font-size: 13px; }
+.agent-context-info p { margin: 0; }
+.agent-context-info small { line-height: 1.65; color: var(--mogl-text-secondary); }
+.desktop-agent .react-agent-composer { background: var(--mogl-surface-raised); border: 1px solid var(--mogl-border-strong); padding: 10px; border-radius: 15px; min-width: 0; }
+.desktop-agent .react-agent-composer:focus-within { border-color: color-mix(in srgb, var(--mogl-accent) 78%, var(--mogl-border)); }
+.desktop-agent .react-agent-composer textarea { background: transparent; outline: 0; resize: none; padding: 4px 5px; width: 100%; border: 0; box-shadow: none; font-size: 14px; line-height: 1.6; field-sizing: content; min-height: 56px; max-height: min(140px, 18vh); display: block; }
+.desktop-agent textarea::placeholder { font-size: 13px; color: var(--agent-muted); }
+.desktop-agent .agent-skill-chips { padding: 0 3px 6px; gap: 5px; }
+.desktop-agent .agent-skill-chips :is(.mogl-button, span) { font-size: 12px; min-height: 25px; height: auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.desktop-agent .agent-skill-chips .mogl-button svg { flex-shrink: 0; }
+.desktop-agent .agent-skill-chips .mogl-button svg:first-child:not(:only-child) { color: var(--mogl-accent); }
+.agent-composer-bar { display: flex; align-items: center; gap: 3px; min-width: 0; padding-top: 4px; }
+.agent-composer-bar .mogl-select-trigger { max-width: 44%; width: auto; min-width: 0; background: transparent; border-color: transparent; box-shadow: none; padding: 3px 6px; font-size: 13px; height: 30px; color: var(--mogl-text-secondary); gap: 5px; }
+.agent-composer-bar .mogl-select-trigger:is(:hover,[data-state=open]) { background: var(--mogl-surface-hover); }
+.agent-composer-bar .mogl-select-trigger:focus-visible { border-color: var(--mogl-accent); }
+.agent-composer-bar .mogl-select-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-composer-bar .agent-mode-select { flex: none; }
+.agent-composer-bar .agent-submit.mogl-button { margin-left: auto; border-radius: 50%; width: 32px; height: 32px; background: var(--mogl-accent); color: var(--mogl-accent-ink); border: 0; flex-shrink: 0; }
+.desktop-agent .react-agent-attachments { display: flex; gap: 6px; flex-wrap: wrap; }
+.desktop-agent .react-agent-attachments li { flex: 1 1 165px; width: 0; max-width: 100%; min-width: 0; }
+.desktop-agent .react-agent-attachments img { width: 36px; height: 36px; }
+.desktop-agent .agent-command-feedback { margin-bottom: 5px; }
+.desktop-agent .react-agent-history { margin-block: 2px; }
+.desktop-agent .react-chat-history-row > button:first-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-height: 780px) {
+    .desktop-agent .agent-thread { padding-block: 14px; }
+    .desktop-agent .react-agent-composer textarea { min-height: 46px; }
+    .desktop-agent .mogl-floating-panel-footer { padding-bottom: 9px; }
+    .desktop-agent .react-agent-welcome { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .agent-message-actions { transition: none; } }

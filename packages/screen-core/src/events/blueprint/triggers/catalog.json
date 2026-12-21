@@ -1,0 +1,2507 @@
+{
+  "global": [
+    {
+      "key": "click",
+      "label": "单击",
+      "category": "dom",
+      "global": true,
+      "order": 1,
+      "params": [
+        {
+          "key": "event",
+          "label": "事件对象",
+          "type": "object"
+        },
+        {
+          "key": "event.clientX",
+          "label": "鼠标X坐标",
+          "type": "number"
+        },
+        {
+          "key": "event.clientY",
+          "label": "鼠标Y坐标",
+          "type": "number"
+        },
+        {
+          "key": "event.timeStamp",
+          "label": "事件时间戳",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "dblclick",
+      "label": "双击",
+      "category": "dom",
+      "global": true,
+      "order": 2,
+      "params": [
+        {
+          "key": "event",
+          "label": "事件对象",
+          "type": "object"
+        },
+        {
+          "key": "event.clientX",
+          "label": "鼠标X坐标",
+          "type": "number"
+        },
+        {
+          "key": "event.clientY",
+          "label": "鼠标Y坐标",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "mouseenter",
+      "label": "鼠标移入",
+      "category": "dom",
+      "global": true,
+      "order": 3,
+      "params": [
+        {
+          "key": "event",
+          "label": "事件对象",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "mouseleave",
+      "label": "鼠标移出",
+      "category": "dom",
+      "global": true,
+      "order": 4,
+      "params": [
+        {
+          "key": "event",
+          "label": "事件对象",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "mounted",
+      "label": "组件初始化",
+      "description": "组件挂载完成时触发",
+      "category": "lifecycle",
+      "global": true,
+      "order": 5,
+      "params": [
+        {
+          "key": "componentId",
+          "label": "组件ID",
+          "type": "string"
+        },
+        {
+          "key": "componentKey",
+          "label": "组件类型",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "key": "dataChange",
+      "label": "数据变化",
+      "description": "当组件数据发生变化时触发",
+      "category": "data",
+      "global": true,
+      "order": 10,
+      "params": [
+        {
+          "key": "value",
+          "label": "当前值",
+          "type": "any",
+          "description": "变化后的值"
+        },
+        {
+          "key": "oldValue",
+          "label": "旧值",
+          "type": "any",
+          "description": "变化前的值"
+        },
+        {
+          "key": "componentId",
+          "label": "组件ID",
+          "type": "string"
+        },
+        {
+          "key": "source",
+          "label": "触发来源",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "components": {
+    "VBarCommon": [
+      {
+        "key": "click",
+        "label": "点击柱子",
+        "description": "当用户点击柱状图的柱子时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VBarCrossrange": [
+      {
+        "key": "click",
+        "label": "点击柱子",
+        "description": "当用户点击横向柱状图的柱子时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "Y轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "X轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      }
+    ],
+    "VBar25D": [
+      {
+        "key": "click",
+        "label": "点击柱子",
+        "description": "当用户点击2.5D柱状图的柱子时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      }
+    ],
+    "VMixed25D": [
+      {
+        "key": "click",
+        "label": "点击柱子/数据点",
+        "description": "当用户点击2.5D混合图的柱子或折线数据点时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "数据标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "数据数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          },
+          {
+            "key": "type",
+            "label": "图表类型",
+            "type": "string",
+            "description": "柱状图或折线图"
+          }
+        ]
+      }
+    ],
+    "VCapsuleChart": [
+      {
+        "key": "click",
+        "label": "点击胶囊",
+        "description": "当用户点击胶囊柱图的胶囊时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "胶囊标签",
+            "type": "string",
+            "description": "类别名称"
+          },
+          {
+            "key": "value",
+            "label": "胶囊数值",
+            "type": "number",
+            "description": "数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          }
+        ]
+      }
+    ],
+    "VBarStacked": [
+      {
+        "key": "click",
+        "label": "点击柱体",
+        "description": "当用户点击堆叠柱状图的柱体时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VTriangleBar": [
+      {
+        "key": "click",
+        "label": "点击三角柱",
+        "description": "当用户点击三角柱状图的柱体时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VBar3D": [
+      {
+        "key": "click",
+        "label": "点击",
+        "description": "当点击3D柱体时触发",
+        "category": "custom",
+        "params": [
+          {
+            "key": "name",
+            "label": "坐标名称",
+            "type": "string"
+          },
+          {
+            "key": "value",
+            "label": "数值",
+            "type": "number"
+          },
+          {
+            "key": "xValue",
+            "label": "X轴值",
+            "type": "any"
+          },
+          {
+            "key": "yValue",
+            "label": "Y轴值",
+            "type": "any"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "VLineCommon": [
+      {
+        "key": "click",
+        "label": "点击数据点",
+        "description": "当用户点击折线图的数据点时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "数据点标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "数据点数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VLineGradientSingle": [
+      {
+        "key": "click",
+        "label": "点击数据点",
+        "description": "当用户点击面积图的数据点时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "数据点标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "数据点数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      }
+    ],
+    "VPieCommon": [
+      {
+        "key": "click",
+        "label": "点击扇区",
+        "description": "当用户点击饼图的扇区时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "扇区名称",
+            "type": "string",
+            "description": "扇区的类别名称"
+          },
+          {
+            "key": "value",
+            "label": "扇区数值",
+            "type": "number",
+            "description": "扇区的数值"
+          },
+          {
+            "key": "percent",
+            "label": "占比",
+            "type": "number",
+            "description": "扇区占总数的百分比"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VPie25D": [
+      {
+        "key": "click",
+        "label": "点击扇区",
+        "description": "当用户点击2.5D饼图的扇区时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "扇区名称",
+            "type": "string",
+            "description": "扇区的类别名称"
+          },
+          {
+            "key": "value",
+            "label": "扇区数值",
+            "type": "number",
+            "description": "扇区的数值"
+          },
+          {
+            "key": "percent",
+            "label": "占比",
+            "type": "number",
+            "description": "扇区占总数的百分比"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          }
+        ]
+      }
+    ],
+    "VFunnel": [
+      {
+        "key": "click",
+        "label": "点击漏斗块",
+        "description": "当用户点击漏斗图的漏斗块时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "漏斗块名称",
+            "type": "string",
+            "description": "漏斗块的类别名称"
+          },
+          {
+            "key": "value",
+            "label": "漏斗块数值",
+            "type": "number",
+            "description": "漏斗块的数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          }
+        ]
+      }
+    ],
+    "VRadar": [
+      {
+        "key": "click",
+        "label": "点击数据点",
+        "description": "当用户点击雷达图的数据点时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "数据点名称",
+            "type": "string",
+            "description": "数据点的名称"
+          },
+          {
+            "key": "value",
+            "label": "数据点数值",
+            "type": "array",
+            "description": "数据点的数值数组"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          }
+        ]
+      }
+    ],
+    "VSurface3D": [
+      {
+        "key": "click",
+        "label": "点击",
+        "description": "点击曲面时触发",
+        "category": "custom",
+        "params": [
+          {
+            "key": "name",
+            "label": "坐标名称",
+            "type": "string"
+          },
+          {
+            "key": "value",
+            "label": "数值",
+            "type": "number"
+          },
+          {
+            "key": "xValue",
+            "label": "X轴值",
+            "type": "number"
+          },
+          {
+            "key": "yValue",
+            "label": "Y轴值",
+            "type": "number"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "VDynamicWordCloud": [
+      {
+        "key": "click",
+        "label": "点击",
+        "description": "点击词语时触发",
+        "category": "custom",
+        "params": [
+          {
+            "key": "name",
+            "label": "词语",
+            "type": "string"
+          },
+          {
+            "key": "value",
+            "label": "数值",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "VInputsSelect": [
+      {
+        "key": "dataChange",
+        "label": "选择完成",
+        "description": "当用户选择下拉选项时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "value",
+            "label": "选中值",
+            "type": "any",
+            "description": "选中项的值"
+          },
+          {
+            "key": "label",
+            "label": "选中标题",
+            "type": "string",
+            "description": "选中项的显示文本"
+          }
+        ]
+      }
+    ],
+    "VInputsDate": [
+      {
+        "key": "dataChange",
+        "label": "选择完成",
+        "description": "当用户选择日期时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "date",
+            "label": "日期",
+            "type": "string",
+            "description": "格式化后的日期字符串"
+          },
+          {
+            "key": "dateStart",
+            "label": "开始时间",
+            "type": "string",
+            "description": "范围选择时的开始日期"
+          },
+          {
+            "key": "dateEnd",
+            "label": "结束时间",
+            "type": "string",
+            "description": "范围选择时的结束日期"
+          },
+          {
+            "key": "daterange",
+            "label": "日期范围",
+            "type": "any",
+            "description": "日期范围数组"
+          }
+        ]
+      }
+    ],
+    "VInputsTab": [
+      {
+        "key": "dataChange",
+        "label": "选择完成",
+        "description": "当用户切换标签页时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "data",
+            "label": "选择项",
+            "type": "any",
+            "description": "选中的标签页数据"
+          }
+        ]
+      }
+    ],
+    "VInputsPagination": [
+      {
+        "key": "dataChange",
+        "label": "选择完成",
+        "description": "当用户切换分页时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "data",
+            "label": "页数",
+            "type": "number",
+            "description": "当前页码"
+          },
+          {
+            "key": "data2",
+            "label": "每页条数",
+            "type": "number",
+            "description": "每页显示的条数"
+          }
+        ]
+      }
+    ],
+    "VInputsNavigation": [
+      {
+        "key": "dataChange",
+        "label": "切换导航",
+        "description": "当用户切换导航项时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "componentId",
+            "label": "选中按钮ID",
+            "type": "string",
+            "description": "被选中的导航按钮ID"
+          },
+          {
+            "key": "url",
+            "label": "页面地址",
+            "type": "string",
+            "description": "导航目标页面地址"
+          },
+          {
+            "key": "index",
+            "label": "按钮索引",
+            "type": "number",
+            "description": "按钮在导航中的索引"
+          }
+        ]
+      }
+    ],
+    "VInputsInput": [
+      {
+        "key": "dataChange",
+        "label": "输入完成",
+        "description": "当用户输入内容后触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "data",
+            "label": "输入值",
+            "type": "string",
+            "description": "输入框的当前值"
+          }
+        ]
+      }
+    ],
+    "VInputsButton": [
+      {
+        "key": "click",
+        "label": "点击按钮",
+        "description": "当用户点击按钮时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "value",
+            "label": "按钮值",
+            "type": "string",
+            "description": "按钮的值"
+          }
+        ]
+      }
+    ],
+    "VInputsTimeline": [
+      {
+        "key": "dataChange",
+        "label": "时间点变化",
+        "description": "当时间轴节点变化时触发（包括点击、播放、快进等）",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "value",
+            "label": "时间值",
+            "type": "string",
+            "description": "当前时间点的值"
+          },
+          {
+            "key": "label",
+            "label": "显示文本",
+            "type": "string",
+            "description": "当前时间点的显示文本"
+          },
+          {
+            "key": "index",
+            "label": "节点索引",
+            "type": "number",
+            "description": "当前节点的索引"
+          }
+        ]
+      },
+      {
+        "key": "playStateChange",
+        "label": "播放状态变化",
+        "description": "当播放/暂停状态变化时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "isPlaying",
+            "label": "是否播放中",
+            "type": "boolean",
+            "description": "当前是否正在播放"
+          }
+        ]
+      }
+    ],
+    "VTextCommon": [
+      {
+        "key": "click",
+        "label": "点击文本",
+        "description": "当用户点击文本时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "value",
+            "label": "文本值",
+            "type": "string",
+            "description": "当前文本内容"
+          }
+        ]
+      }
+    ],
+    "VTextParagraph": [
+      {
+        "key": "click",
+        "label": "点击文本",
+        "description": "当用户点击文本段落时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "value",
+            "label": "文本值",
+            "type": "string",
+            "description": "当前文本内容"
+          }
+        ]
+      },
+      {
+        "key": "dataChange",
+        "label": "数据变化",
+        "description": "当文本数据发生变化时触发",
+        "category": "custom",
+        "order": 30,
+        "params": [
+          {
+            "key": "value",
+            "label": "新值",
+            "type": "string",
+            "description": "变化后的文本内容"
+          },
+          {
+            "key": "oldValue",
+            "label": "旧值",
+            "type": "string",
+            "description": "变化前的文本内容"
+          }
+        ]
+      }
+    ],
+    "VDataSourceNew": [
+      {
+        "key": "onDataLoaded",
+        "label": "数据加载完成",
+        "description": "当数据源成功加载数据后触发",
+        "category": "data",
+        "params": [
+          {
+            "key": "data",
+            "label": "数据",
+            "type": "array",
+            "description": "加载的数据数组"
+          },
+          {
+            "key": "rowCount",
+            "label": "数据行数",
+            "type": "number",
+            "description": "数据总行数"
+          }
+        ]
+      },
+      {
+        "key": "onDataError",
+        "label": "数据加载失败",
+        "description": "当数据源加载数据失败时触发",
+        "category": "data",
+        "params": [
+          {
+            "key": "error",
+            "label": "错误信息",
+            "type": "string",
+            "description": "错误描述"
+          }
+        ]
+      }
+    ],
+    "VW3DEditor": [
+      {
+        "key": "w3dClick",
+        "label": "三维对象点击",
+        "description": "点击三维对象时触发，event.data 为业务数据。",
+        "category": "custom",
+        "order": 30,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "w3dDblClick",
+        "label": "三维对象双击",
+        "description": "双击三维对象时触发，event.data 为业务数据。",
+        "category": "custom",
+        "order": 31,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "w3dHover",
+        "label": "三维对象悬停",
+        "description": "鼠标进入三维对象时触发。",
+        "category": "custom",
+        "order": 32,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "w3dHoverOut",
+        "label": "三维对象移出",
+        "description": "鼠标离开三维对象时触发。",
+        "category": "custom",
+        "order": 33,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "w3dSelectionChange",
+        "label": "三维选择变化",
+        "description": "三维对象选择状态变化时触发。",
+        "category": "custom",
+        "order": 34,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "w3dDataChange",
+        "label": "三维数据变化",
+        "description": "三维项目或业务数据变化时触发。",
+        "category": "custom",
+        "order": 35,
+        "params": [
+          {
+            "key": "data",
+            "label": "业务数据",
+            "type": "object",
+            "description": "三维对象携带的业务数据"
+          },
+          {
+            "key": "data.id",
+            "label": "业务ID",
+            "type": "string"
+          },
+          {
+            "key": "data.name",
+            "label": "业务名称",
+            "type": "string"
+          },
+          {
+            "key": "data.longitude",
+            "label": "经度",
+            "type": "number"
+          },
+          {
+            "key": "data.latitude",
+            "label": "纬度",
+            "type": "number"
+          },
+          {
+            "key": "data.plateNo",
+            "label": "车牌号",
+            "type": "string"
+          },
+          {
+            "key": "data.driverName",
+            "label": "驾驶员",
+            "type": "string"
+          },
+          {
+            "key": "meta.targetName",
+            "label": "目标名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.meshName",
+            "label": "Mesh 名称",
+            "type": "string"
+          },
+          {
+            "key": "meta.nodePath",
+            "label": "模型节点路径",
+            "type": "string"
+          },
+          {
+            "key": "meta.point",
+            "label": "三维坐标",
+            "type": "object"
+          },
+          {
+            "key": "meta.point.x",
+            "label": "三维坐标 X",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.y",
+            "label": "三维坐标 Y",
+            "type": "number"
+          },
+          {
+            "key": "meta.point.z",
+            "label": "三维坐标 Z",
+            "type": "number"
+          },
+          {
+            "key": "meta.longitude",
+            "label": "辅助经度",
+            "type": "number"
+          },
+          {
+            "key": "meta.latitude",
+            "label": "辅助纬度",
+            "type": "number"
+          },
+          {
+            "key": "target",
+            "label": "当前对象",
+            "type": "object",
+            "description": "当前命中的三维内部对象"
+          },
+          {
+            "key": "target.id",
+            "label": "对象ID",
+            "type": "string"
+          },
+          {
+            "key": "target.type",
+            "label": "对象类型",
+            "type": "string"
+          },
+          {
+            "key": "target.name",
+            "label": "对象名称",
+            "type": "string"
+          },
+          {
+            "key": "target.path",
+            "label": "对象路径",
+            "type": "string"
+          },
+          {
+            "key": "target.uuid",
+            "label": "对象 UUID",
+            "type": "string"
+          },
+          {
+            "key": "component",
+            "label": "三维组件",
+            "type": "object",
+            "description": "触发事件的三维组件实例"
+          },
+          {
+            "key": "component.id",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "component.type",
+            "label": "三维组件类型",
+            "type": "string"
+          },
+          {
+            "key": "component.name",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentId",
+            "label": "三维组件ID",
+            "type": "string"
+          },
+          {
+            "key": "componentName",
+            "label": "三维组件名称",
+            "type": "string"
+          },
+          {
+            "key": "componentType",
+            "label": "三维组件类型",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "VTableList": [
+      {
+        "key": "rowClick",
+        "label": "行单击",
+        "description": "当用户点击表格行时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "rowData",
+            "label": "行数据",
+            "type": "object",
+            "description": "当前行的完整数据对象"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前行的索引"
+          },
+          {
+            "key": "name",
+            "label": "名称",
+            "type": "string",
+            "description": "排名项的名称"
+          },
+          {
+            "key": "value",
+            "label": "数值",
+            "type": "any",
+            "description": "排名的数值"
+          },
+          {
+            "key": "ranking",
+            "label": "排名",
+            "type": "number",
+            "description": "当前排名"
+          }
+        ]
+      }
+    ],
+    "VTablesBasic": [
+      {
+        "key": "rowClick",
+        "label": "行单击",
+        "description": "当用户点击表格行时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "rowData",
+            "label": "行数据",
+            "type": "object",
+            "description": "当前行的完整数据对象"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前行的索引"
+          }
+        ]
+      }
+    ],
+    "VTableScrollBoard": [
+      {
+        "key": "rowClick",
+        "label": "行单击",
+        "description": "当用户点击表格行时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "rowData",
+            "label": "行数据",
+            "type": "object",
+            "description": "当前行的完整数据对象"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前行的索引"
+          },
+          {
+            "key": "ceils",
+            "label": "单元格数组",
+            "type": "array",
+            "description": "当前行的单元格数据数组"
+          }
+        ]
+      }
+    ],
+    "VTableScrollBoardPro": [
+      {
+        "key": "rowClick",
+        "label": "单元格单击",
+        "description": "当用户点击表格单元格时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "cellValue",
+            "label": "单元格值",
+            "type": "any",
+            "description": "点击的单元格的值"
+          },
+          {
+            "key": "cellIndex",
+            "label": "列索引",
+            "type": "number",
+            "description": "单元格所在列的索引"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前行的索引"
+          },
+          {
+            "key": "cells",
+            "label": "行数据数组",
+            "type": "array",
+            "description": "当前行的所有单元格数据"
+          }
+        ]
+      }
+    ],
+    "VDataCardList": [
+      {
+        "key": "rowClick",
+        "label": "行单击",
+        "description": "当用户点击卡片时触发",
+        "category": "dom",
+        "order": 20,
+        "params": [
+          {
+            "key": "rowData",
+            "label": "行数据",
+            "type": "object",
+            "description": "当前卡片的完整数据对象"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前卡片的索引"
+          }
+        ]
+      },
+      {
+        "key": "slotClick",
+        "label": "槽位点击",
+        "description": "当用户点击卡片内的槽位时触发",
+        "category": "dom",
+        "order": 21,
+        "params": [
+          {
+            "key": "slotValue",
+            "label": "槽位值",
+            "type": "any",
+            "description": "点击槽位的显示值"
+          },
+          {
+            "key": "slotField",
+            "label": "槽位字段",
+            "type": "string",
+            "description": "槽位绑定的字段名"
+          },
+          {
+            "key": "slotType",
+            "label": "槽位类型",
+            "type": "string",
+            "description": "槽位的类型（text/number/image/progress/button）"
+          },
+          {
+            "key": "slotId",
+            "label": "槽位ID",
+            "type": "string",
+            "description": "槽位的唯一标识"
+          },
+          {
+            "key": "rowData",
+            "label": "行数据",
+            "type": "object",
+            "description": "当前卡片的完整数据对象"
+          },
+          {
+            "key": "rowIndex",
+            "label": "行索引",
+            "type": "number",
+            "description": "当前卡片的索引"
+          }
+        ]
+      }
+    ],
+    "EBarComparative": [
+      {
+        "key": "click",
+        "label": "点击柱子",
+        "description": "当用户点击对比柱状图的柱子时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "柱体标签",
+            "type": "string",
+            "description": "X轴类别名称"
+          },
+          {
+            "key": "value",
+            "label": "柱体数值",
+            "type": "number",
+            "description": "Y轴数值"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VKLine": [
+      {
+        "key": "click",
+        "label": "点击K线",
+        "description": "当用户点击K线图的数据点时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "时间",
+            "type": "string",
+            "description": "K线时间"
+          },
+          {
+            "key": "value",
+            "label": "K线数据",
+            "type": "array",
+            "description": "[开盘, 收盘, 最低, 最高]"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据在数组中的索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "所属系列的名称（K线/MA/成交量）"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列在数组中的索引"
+          }
+        ]
+      },
+      {
+        "key": "legendClick",
+        "label": "点击图例",
+        "description": "当用户点击图例时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "图例名称",
+            "type": "string",
+            "description": "被点击的图例名称"
+          },
+          {
+            "key": "selected",
+            "label": "选中状态",
+            "type": "object",
+            "description": "所有图例的选中状态"
+          }
+        ]
+      }
+    ],
+    "VArea25D": [
+      {
+        "key": "click",
+        "label": "点击面积图",
+        "description": "当用户点击2.5D面积图时触发",
+        "category": "custom",
+        "order": 20,
+        "params": [
+          {
+            "key": "name",
+            "label": "类目名称",
+            "type": "string",
+            "description": "类目名称（维度值）"
+          },
+          {
+            "key": "value",
+            "label": "数值",
+            "type": "number",
+            "description": "数值（度量值）"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据索引"
+          },
+          {
+            "key": "seriesName",
+            "label": "系列名称",
+            "type": "string",
+            "description": "系列名称"
+          },
+          {
+            "key": "seriesIndex",
+            "label": "系列索引",
+            "type": "number",
+            "description": "系列索引"
+          },
+          {
+            "key": "dimensionValue",
+            "label": "维度值",
+            "type": "string",
+            "description": "维度值（类目值）"
+          },
+          {
+            "key": "measureValue",
+            "label": "度量值",
+            "type": "number",
+            "description": "度量值（数值）"
+          },
+          {
+            "key": "dimensionName",
+            "label": "维度名称",
+            "type": "string",
+            "description": "维度名称（类目字段名）"
+          },
+          {
+            "key": "measureName",
+            "label": "度量名称",
+            "type": "string",
+            "description": "度量名称（数值字段名）"
+          },
+          {
+            "key": "allMeasureValues",
+            "label": "所有度量值",
+            "type": "object",
+            "description": "所有度量值对象"
+          },
+          {
+            "key": "categoryField",
+            "label": "类目字段名",
+            "type": "string",
+            "description": "类目字段名"
+          },
+          {
+            "key": "valueFields",
+            "label": "数值字段名数组",
+            "type": "array",
+            "description": "数值字段名数组"
+          }
+        ]
+      },
+      {
+        "key": "hover",
+        "label": "悬停面积图",
+        "description": "当用户悬停在2.5D面积图上时触发",
+        "category": "custom",
+        "order": 21,
+        "params": [
+          {
+            "key": "name",
+            "label": "类目名称",
+            "type": "string",
+            "description": "类目名称（维度值）"
+          },
+          {
+            "key": "dataIndex",
+            "label": "数据索引",
+            "type": "number",
+            "description": "数据索引"
+          },
+          {
+            "key": "dimensionValue",
+            "label": "维度值",
+            "type": "string",
+            "description": "维度值（类目值）"
+          },
+          {
+            "key": "dimensionName",
+            "label": "维度名称",
+            "type": "string",
+            "description": "维度名称（类目字段名）"
+          }
+        ]
+      }
+    ]
+  }
+}

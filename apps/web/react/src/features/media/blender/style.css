@@ -1,0 +1,14 @@
+.mogl-dialog.blender-control { width: min(680px, 94vw); }
+.blender-control__header, .blender-control__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.blender-control__header { justify-content: space-between; }
+.blender-control__target { padding: 12px; border: 1px solid var(--mogl-border); border-radius: 6px; color: var(--mogl-text-secondary); }
+.blender-control__connection { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-top: 12px; }
+.blender-control__actions { margin-top: 12px; }
+.blender-control__automatic { display: inline-flex; align-items: center; gap: 8px; }
+.blender-control__queue { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; }
+.blender-control__entry { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--mogl-border); }
+.blender-control__entry p { margin: 4px 0; }
+@media (max-width: 520px) {
+    .blender-control__connection { grid-template-columns: 1fr; }
+    .blender-control__entry { align-items: flex-start; flex-direction: column; }
+}

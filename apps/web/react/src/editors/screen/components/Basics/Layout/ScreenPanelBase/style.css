@@ -1,0 +1,64 @@
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__glow,
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__top-light,
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__side-glow,
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__inner-border,
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__bottom-line {
+  position: absolute;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__glow {
+  inset: 0;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__top-light {
+  left: 0;
+  right: 0;
+  top: 0;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__side-glow {
+  top: 0;
+  bottom: 0;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__side-glow--left {
+  left: 0;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__side-glow--right {
+  right: 0;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__inner-border {
+  box-sizing: border-box;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__bottom-line {
+  left: 18px;
+  right: 18px;
+  bottom: 10px;
+  border-radius: 999px;
+  opacity: 0.92;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner::before, [data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(111, 190, 235, 0.18);
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner::before {
+  width: 100%;
+  height: var(--corner-thickness);
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner::after {
+  width: var(--corner-thickness);
+  height: 100%;
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner--rt {
+  transform: rotate(90deg);
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner--lb {
+  transform: rotate(-90deg);
+}
+[data-layout-kind=ScreenPanelBase] .screen-panel-base .screen-panel-base__corner--rb {
+  transform: rotate(180deg);
+}

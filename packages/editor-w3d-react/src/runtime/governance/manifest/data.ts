@@ -1,0 +1,33 @@
+import { asRecord, type Config } from '../../../core/index.js';
+
+export interface ManifestSource extends Config { mode: 'inline' | 'url'; url: string; useProjectApiBase: boolean; autoReload: boolean; cacheEnabled: boolean; preferCacheOnError: boolean; versionTag: string; etag: string; lastModified: string; cachedAt: string; cacheStatus: string }
+export interface ManifestResource extends Config { id: string; name: string; componentType: string; resourceUrl: string; pickable: boolean; bimBinding: Config; organization: { zone: string; floor: string; chunk: string }; center: number[]; stats: { vertices: number; triangles: number; meshCount: number; geometries: number; textures: number; boundsMaxDim: number }; config: Config }
+export interface ManifestChunk extends Config { key: string; label: string; center: number[]; organization: { zone: string; floor: string; chunk: string }; resources: ManifestResource[] }
+export interface GovernanceManifest extends Config { version: number; source: ManifestSource; chunks: ManifestChunk[] }
+const extension = (value: Config, keys: string[]) => Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
+const text = (value: unknown, fallback = '') => String(value ?? '').trim() || fallback;
+const finite = (value: unknown, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+const vector = (value: unknown, fallback = [0, 0, 0]) => Array.isArray(value) && value.length === 3 ? value.map((entry, index) => finite(entry, fallback[index] || 0)) : [...fallback];
+const positive = (value: unknown, fallback = 0) => Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : fallback;
+export function manifestSource(value: unknown): ManifestSource {
+    const raw = asRecord(value);
+    return { mode: raw.mode === 'url' ? 'url' : 'inline', url: text(raw.url), useProjectApiBase: raw.useProjectApiBase !== false, autoReload: raw.autoReload === true, cacheEnabled: raw.cacheEnabled !== false, preferCacheOnError: raw.preferCacheOnError !== false, versionTag: text(raw.versionTag), etag: text(raw.etag), lastModified: text(raw.lastModified), cachedAt: text(raw.cachedAt), cacheStatus: text(raw.cacheStatus, 'idle'), ...extension(raw, ['mode', 'url', 'useProjectApiBase', 'autoReload', 'cacheEnabled', 'preferCacheOnError', 'versionTag', 'etag', 'lastModified', 'cachedAt', 'cacheStatus']) };
+}
+export function normalizeManifest(value: unknown): GovernanceManifest {
+    const raw = asRecord(value), chunks = Array.isArray(raw.chunks) ? raw.chunks : [];
+    return { version: 1, source: manifestSource(raw.source), chunks: chunks.map((value, index) => {
+        const chunk = asRecord(value), key = text(chunk.key || chunk.chunkKey, `chunk-${index + 1}`), organization = asRecord(chunk.organization), tags = { zone: text(organization.zone || chunk.zone), floor: text(organization.floor || chunk.floor), chunk: key, ...extension(organization, ['zone', 'floor', 'chunk']) };
+        const resources = (Array.isArray(chunk.resources) ? chunk.resources : []).map((value, index): ManifestResource => {
+            const resource = asRecord(value), config = asRecord(resource.config), stats = asRecord(resource.stats || config.stats), position = vector(resource.position || config.position), rotation = vector(resource.rotation || config.rotation), org = asRecord(resource.organization), name = text(resource.name || config.name, `${key}-resource-${index + 1}`), resourceUrl = text(resource.resourceUrl || resource.url || resource.modelUrl || config.url), scaleValue = resource.scale ?? config.scale;
+            return { id: text(resource.id, `${key}-resource-${index + 1}`), name, componentType: text(resource.componentType || resource.type || config.type, 'ModelLoader'), resourceUrl, pickable: resource.pickable !== false, bimBinding: asRecord(resource.bimBinding), organization: { zone: text(org.zone || tags.zone), floor: text(org.floor || tags.floor), chunk: key, ...extension(org, ['zone', 'floor', 'chunk']) }, center: vector(resource.center, position), stats: { vertices: Math.max(0, Math.round(finite(stats.vertices))), triangles: Math.max(0, Math.round(finite(stats.triangles))), meshCount: Math.max(0, Math.round(finite(stats.meshCount))), geometries: Math.max(0, Math.round(finite(stats.geometries, Number(stats.meshCount) || 0))), textures: Math.max(0, Math.round(finite(stats.textures))), boundsMaxDim: positive(stats.boundsMaxDim), ...extension(stats, ['vertices', 'triangles', 'meshCount', 'geometries', 'textures', 'boundsMaxDim']) }, config: { ...config, url: resourceUrl || text(config.url), name, position, rotation, scale: Number.isFinite(Number(scaleValue)) ? Number(scaleValue) : 1, castShadow: config.castShadow === true, receiveShadow: config.receiveShadow === true, animations: config.animations !== false, autoPlayAnimation: config.autoPlayAnimation === true, interactiveMeshes: config.interactiveMeshes ?? false }, ...extension(resource, ['id', 'name', 'componentType', 'type', 'resourceUrl', 'url', 'modelUrl', 'pickable', 'bimBinding', 'organization', 'center', 'stats', 'config', 'position', 'rotation', 'scale']) };
+        }).filter(resource => resource.resourceUrl);
+        return { key, label: text(chunk.label || chunk.name, key), center: vector(chunk.center), organization: tags, resources, ...extension(chunk, ['key', 'chunkKey', 'label', 'name', 'center', 'organization', 'zone', 'floor', 'resources']) };
+    }), ...extension(raw, ['version', 'source', 'chunks']) };
+}
+export const stringifyManifest = (value: unknown) => JSON.stringify(normalizeManifest(value), null, 2);
+export const manifestResourceId = (chunk: string, resource: string) => `manifest:${chunk.trim()}:${resource.trim()}`;
+export function resolveManifestUrl(value: unknown, apiBaseUrl = '') {
+    const source = manifestSource(value), url = source.url, base = apiBaseUrl.trim();
+    return !url || /^https?:\/\//i.test(url) || !source.useProjectApiBase || !base ? url : `${base.endsWith('/') ? base : base + '/'}${url.startsWith('/') ? url.slice(1) : url}`;
+}
+export const manifestExample = stringifyManifest({ source: { mode: 'inline', url: '' }, chunks: [{ key: 'plant-west-01', label: '西区子场景 01', center: [120, 8, -36], organization: { zone: '西区', floor: '1F' }, resources: [{ id: 'west-01-structure', name: '西区结构', resourceUrl: '/models/plant/west-01-structure.glb', position: [120, 0, -36], rotation: [0, 0, 0], scale: 1, stats: { triangles: 320000, meshCount: 480, boundsMaxDim: 96 } }, { id: 'west-01-pipeline', name: '西区管线', resourceUrl: '/models/plant/west-01-pipeline.glb', position: [118, 0, -40], scale: 1, stats: { triangles: 180000, meshCount: 220, boundsMaxDim: 64 } }] }] });

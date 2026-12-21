@@ -1,0 +1,19 @@
+.embedded-scene{position:relative;width:100%;height:100%;overflow:hidden}.embedded-scene-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;font-size:13px;color:#a4b0c2}.embedded-scene-empty strong{color:#e2e8f0;font-weight:500}.embedded-scene-toolbar{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:rgba(15,23,42,.72);border-radius:6px;color:#e2e8f0;font-size:12px;pointer-events:none}.embedded-scene-toolbar button{pointer-events:auto}
+.mogl-dialog.embedded-scene-dialog {
+    inset: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+.embedded-scene-editor{flex:1;min-height:0;overflow:hidden}.embedded-scene-editor .w3dr-editor{height:100%}
+.embedded-scene-inspector{display:grid;gap:12px}.embedded-scene-inspector .scene-source-actions{display:flex;flex-wrap:wrap;gap:6px}.embedded-scene-inspector .scene-layer-row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center}.embedded-scene-inspector .scene-layer-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.embedded-scene-inspector p{margin:0;overflow-wrap:anywhere}
+.embedded-inline-editor{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}.embedded-inline-editor>.w3dr-editor{flex:1;min-height:0}.embedded-inline-editor>.w3dr-error{flex:none}
+.embedded-industrial-status { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; color: var(--mogl-text-secondary); background: var(--mogl-surface); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius-sm); font: 12px var(--mogl-font); pointer-events: auto; }
+.embedded-scene-inspector .scene-layer-binding { display: grid; gap: 8px; padding: 8px 0; border-top: 1px solid var(--mogl-border); }

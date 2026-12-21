@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "framework": "react",
+  "components": {
+    "SceneTimeController": {
+      "renderer": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneTimeController/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneTimeController/inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneTimeController/defaults.ts"
+    },
+    "SceneViewPanel": {
+      "renderer": "apps/web/react/src/editors/screen/components/Informations/Mores/SceneViewPanel/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/components/Informations/Mores/SceneViewPanel/inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/SceneViewPanel/defaults.ts"
+    },
+    "W3DEditor": {
+      "renderer": "apps/web/react/src/editors/screen/components/Webgl/Editors/W3DEditor/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/components/Webgl/Editors/W3DEditor/inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Editors/W3DEditor/defaults.ts"
+    },
+    "BarCommon": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/BarCommon/defaults.ts"
+    },
+    "BarCrossrange": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/BarCrossrange/defaults.ts"
+    },
+    "BarStacked": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/BarStacked/defaults.ts"
+    },
+    "TextCommon": {
+      "renderer": "apps/web/react/src/editors/screen/basics/text/Common.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Texts/TextCommon/defaults.ts"
+    },
+    "TextParagraph": {
+      "renderer": "apps/web/react/src/editors/screen/basics/text/Paragraph.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Texts/TextParagraph/defaults.ts"
+    },
+    "TextGradient": {
+      "renderer": "apps/web/react/src/editors/screen/basics/text/Gradient.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Texts/TextGradient/defaults.ts"
+    },
+    "TextBarrage": {
+      "renderer": "apps/web/react/src/editors/screen/basics/text/Barrage.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Texts/TextBarrage/defaults.ts"
+    },
+    "Image": {
+      "renderer": "apps/web/react/src/editors/screen/basics/media/Image.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/Image/defaults.ts"
+    },
+    "ImageCarousel": {
+      "renderer": "apps/web/react/src/editors/screen/basics/media/carousel/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/ImageCarousel/defaults.ts"
+    },
+    "Iframe": {
+      "renderer": "apps/web/react/src/editors/screen/basics/media/Iframe.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/Iframe/defaults.ts"
+    },
+    "Video": {
+      "renderer": "apps/web/react/src/editors/screen/basics/media/Video.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/Video/defaults.ts"
+    },
+    "FlvPlayer": {
+      "renderer": "apps/web/react/src/editors/screen/basics/media/Video.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/FlvPlayer/defaults.ts"
+    },
+    "Clock": {
+      "renderer": "apps/web/react/src/editors/screen/basics/time/Clock.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/Clock/defaults.ts"
+    },
+    "CountDown": {
+      "renderer": "apps/web/react/src/editors/screen/basics/time/countdown/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/CountDown/defaults.ts"
+    },
+    "TimeCommon": {
+      "renderer": "apps/web/react/src/editors/screen/basics/time/Time.tsx",
+      "inspector": "apps/web/react/src/editors/screen/basics/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/TimeCommon/defaults.ts"
+    },
+    "LineCommon": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Lines/LineCommon/defaults.ts"
+    },
+    "LineGradientSingle": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Lines/LineGradientSingle/defaults.ts"
+    },
+    "PieCommon": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Pies/PieCommon/defaults.ts"
+    },
+    "ScatterCommon": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Scatters/ScatterCommon/defaults.ts"
+    },
+    "BubbleCommon": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Scatters/BubbleCommon/defaults.ts"
+    },
+    "Radar": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Radar/defaults.ts"
+    },
+    "Funnel": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Funnel/defaults.ts"
+    },
+    "Dial": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Dial/defaults.ts"
+    },
+    "TreeMap": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/TreeMap/defaults.ts"
+    },
+    "BoxPlot": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/BoxPlot/defaults.ts"
+    },
+    "BulletChart": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/BulletChart/defaults.ts"
+    },
+    "CalendarHeatmap": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/CalendarHeatmap/defaults.ts"
+    },
+    "CohortMatrix": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/CohortMatrix/defaults.ts"
+    },
+    "ContributionTree": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/ContributionTree/defaults.ts"
+    },
+    "GanttChart": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/GanttChart/defaults.ts"
+    },
+    "Histogram": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/Histogram/defaults.ts"
+    },
+    "ParallelCoordinates": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/ParallelCoordinates/defaults.ts"
+    },
+    "RangeBandChart": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/RangeBandChart/defaults.ts"
+    },
+    "StateTimeline": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/StateTimeline/defaults.ts"
+    },
+    "Sunburst": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Analysis/Sunburst/defaults.ts"
+    },
+    "PivotTable": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Analysis/PivotTable/defaults.ts"
+    },
+    "Graph": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Graph/defaults.ts"
+    },
+    "Heatmap": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Heatmap/defaults.ts"
+    },
+    "Sankey": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Sankey/defaults.ts"
+    },
+    "BarLine": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/BarLine/defaults.ts"
+    },
+    "ScreenSectionCard": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenSectionCard/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenSectionCard/defaults.ts"
+    },
+    "ScreenContentCard": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenContentCard/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenContentCard/defaults.ts"
+    },
+    "ScreenPanelBase": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenPanelBase/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenPanelBase/defaults.ts"
+    },
+    "ScreenBorderDecor": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenBorderDecor/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenBorderDecor/defaults.ts"
+    },
+    "ScreenCornerDecor": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenCornerDecor/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenCornerDecor/defaults.ts"
+    },
+    "ScreenFadeMask": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenFadeMask/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenFadeMask/defaults.ts"
+    },
+    "ScreenMainTitle": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenMainTitle/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenMainTitle/defaults.ts"
+    },
+    "ScreenTitleBar": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenTitleBar/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenTitleBar/defaults.ts"
+    },
+    "ScreenNavTabs": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenNavTabs/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenNavTabs/defaults.ts"
+    },
+    "ScreenTopInfoBar": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenTopInfoBar/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenTopInfoBar/defaults.ts"
+    },
+    "ScreenMetricValue": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenMetricValue/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/ScreenMetricValue/defaults.ts"
+    },
+    "ScreenDataTable": {
+      "renderer": "apps/web/react/src/editors/screen/components/Tables/Tables/ScreenDataTable/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/ScreenDataTable/defaults.ts"
+    },
+    "Container": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/Container/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/Container/defaults.ts"
+    },
+    "FlexContainer": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/FlexContainer/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/FlexContainer/defaults.ts"
+    },
+    "GridContainer": {
+      "renderer": "apps/web/react/src/editors/screen/components/Basics/Layout/GridContainer/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/GridContainer/defaults.ts"
+    },
+    "Number": {
+      "renderer": "apps/web/react/src/editors/screen/indicators/number/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/indicators/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/Number/defaults.ts"
+    },
+    "FlipperNumber": {
+      "renderer": "apps/web/react/src/editors/screen/indicators/flipper/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/indicators/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/FlipperNumber/defaults.ts"
+    },
+    "RadarCoordinate": {
+      "renderer": "apps/web/react/src/editors/screen/indicators/radar/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/indicators/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/RadarCoordinate/defaults.ts"
+    },
+    "Icon": {
+      "renderer": "apps/web/react/src/editors/screen/icons/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/indicators/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Icons/Default/Icon/defaults.ts"
+    },
+    "BorderCommon": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Borders/BorderCommon/defaults.ts"
+    },
+    "Decorates01": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates01/defaults.ts"
+    },
+    "Decorates02": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates02/defaults.ts"
+    },
+    "Decorates03": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates03/defaults.ts"
+    },
+    "Decorates04": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates04/defaults.ts"
+    },
+    "Decorates05": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates05/defaults.ts"
+    },
+    "Decorates06": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Decorates/Decorates06/defaults.ts"
+    },
+    "CirclePoint": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/CirclePoint/defaults.ts"
+    },
+    "PipelineH": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/PipelineH/defaults.ts"
+    },
+    "PipelineV": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/PipelineV/defaults.ts"
+    },
+    "FlowChartLine": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/FlowChart/FlowChartLine/defaults.ts"
+    },
+    "FullScreen": {
+      "renderer": "apps/web/react/src/editors/screen/decorations/FullScreen.tsx",
+      "inspector": "apps/web/react/src/editors/screen/decorations/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Mores/FullScreen/defaults.ts"
+    },
+    "Area25D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Lines/Area25D/defaults.ts"
+    },
+    "Bar25D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/Bar25D/defaults.ts"
+    },
+    "Bar3D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/Bar3D/defaults.ts"
+    },
+    "Mixed25D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/Mixed25D/defaults.ts"
+    },
+    "Pie25D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Pies/Pie25D/defaults.ts"
+    },
+    "Surface3D": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Surface3D/defaults.ts"
+    },
+    "TriangleBar": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/TriangleBar/defaults.ts"
+    },
+    "BarComparative": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/BarComparative/defaults.ts"
+    },
+    "CapsuleChart": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/CapsuleChart/defaults.ts"
+    },
+    "Waterfall": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Bars/Waterfall/defaults.ts"
+    },
+    "ScatterLogarithmicRegression": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Scatters/ScatterLogarithmicRegression/defaults.ts"
+    },
+    "PieCircle": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Pies/PieCircle/defaults.ts"
+    },
+    "RingGroup": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Pies/RingGroup/defaults.ts"
+    },
+    "Process": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/Process/defaults.ts"
+    },
+    "WaterPolo": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/WaterPolo/defaults.ts"
+    },
+    "DynamicWordCloud": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/DynamicWordCloud/defaults.ts"
+    },
+    "KLine": {
+      "renderer": "apps/web/react/src/editors/screen/charts/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Mores/KLine/defaults.ts"
+    },
+    "DataCardList": {
+      "renderer": "apps/web/react/src/editors/screen/tables/cards/index.tsx",
+      "inspector": "apps/web/react/src/editors/screen/tables/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/DataCardList/defaults.ts"
+    },
+    "TableList": {
+      "renderer": "apps/web/react/src/editors/screen/tables/Legacy.tsx",
+      "inspector": "apps/web/react/src/editors/screen/tables/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/TableList/defaults.ts"
+    },
+    "TableScrollBoard": {
+      "renderer": "apps/web/react/src/editors/screen/tables/Legacy.tsx",
+      "inspector": "apps/web/react/src/editors/screen/tables/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/TableScrollBoard/defaults.ts"
+    },
+    "TableScrollBoardPro": {
+      "renderer": "apps/web/react/src/editors/screen/tables/Pro.tsx",
+      "inspector": "apps/web/react/src/editors/screen/tables/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/TableScrollBoardPro/defaults.ts"
+    },
+    "TablesBasic": {
+      "renderer": "apps/web/react/src/editors/screen/tables/basic/index.tsx",
+      "inspector": "apps/web/react/src/editors/screen/tables/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Tables/Tables/TablesBasic/defaults.ts"
+    },
+    "EntityTree": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/EntityTree.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Monitor/EntityTree/defaults.ts"
+    },
+    "StatusMatrix": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/StatusMatrix.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Monitor/StatusMatrix/defaults.ts"
+    },
+    "EventFeed": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/EventFeed.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Monitor/EventFeed/defaults.ts"
+    },
+    "StatusIndicator": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/StatusIndicator.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Monitor/StatusIndicator/defaults.ts"
+    },
+    "VideoWall": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/video/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/video/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/VideoWall/defaults.ts"
+    },
+    "CameraBrowser": {
+      "renderer": "apps/web/react/src/editors/screen/monitor/camera/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/monitor/camera/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/CameraBrowser/defaults.ts"
+    },
+    "TaskWorkbench": {
+      "renderer": "apps/web/react/src/editors/screen/industrial/business/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/industrial/business/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/TaskWorkbench/defaults.ts"
+    },
+    "BusinessActionPanel": {
+      "renderer": "apps/web/react/src/editors/screen/industrial/business/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/industrial/business/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/BusinessActionPanel/defaults.ts"
+    },
+    "InputsButton": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Basic.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsButton/defaults.ts"
+    },
+    "InputsInput": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Basic.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsInput/defaults.ts"
+    },
+    "InputsSelect": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Select.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsSelect/defaults.ts"
+    },
+    "InputsRadioGroup": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Basic.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsRadioGroup/defaults.ts"
+    },
+    "InputsTab": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Tab.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsTab/defaults.ts"
+    },
+    "InputsTreeSelect": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Tree.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsTreeSelect/defaults.ts"
+    },
+    "InputsPagination": {
+      "renderer": "apps/web/react/src/editors/screen/controls/Basic.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsPagination/defaults.ts"
+    },
+    "InputsDate": {
+      "renderer": "apps/web/react/src/editors/screen/controls/dates/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsDate/defaults.ts"
+    },
+    "InputsTimeline": {
+      "renderer": "apps/web/react/src/editors/screen/controls/timeline/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsTimeline/defaults.ts"
+    },
+    "InputsNavigation": {
+      "renderer": "apps/web/react/src/editors/screen/controls/navigation/Controller.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/InputsNavigation/defaults.ts"
+    },
+    "PageNav": {
+      "renderer": "apps/web/react/src/editors/screen/controls/navigation/PageNav.tsx",
+      "inspector": "apps/web/react/src/editors/screen/controls/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Inputs/PageNav/defaults.ts"
+    },
+    "SubrouteViewport": {
+      "renderer": "apps/web/react/src/editors/screen/subroutes/Viewport.tsx",
+      "inspector": "apps/web/react/src/editors/screen/subroutes/Viewport.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/SubrouteViewport/defaults.ts"
+    },
+    "TabsContainer": {
+      "renderer": "apps/web/react/src/editors/screen/layout/containers/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/containers/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/TabsContainer/defaults.ts"
+    },
+    "OverlayContainer": {
+      "renderer": "apps/web/react/src/editors/screen/layout/containers/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/layout/containers/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Basics/Layout/OverlayContainer/defaults.ts"
+    },
+    "BuildingFloorSelector": {
+      "renderer": "apps/web/react/src/editors/screen/w3d/controls/ui/Building.tsx",
+      "inspector": "apps/web/react/src/editors/screen/w3d/controls/ui/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/BuildingFloorSelector/defaults.ts"
+    },
+    "SceneLayerControl": {
+      "renderer": "apps/web/react/src/editors/screen/w3d/controls/ui/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/w3d/controls/ui/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneLayerControl/defaults.ts"
+    },
+    "SceneViewNavigator": {
+      "renderer": "apps/web/react/src/editors/screen/w3d/controls/ui/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/w3d/controls/ui/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneViewNavigator/defaults.ts"
+    },
+    "ProductionFlowController": {
+      "renderer": "apps/web/react/src/editors/screen/industrial/production/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/industrial/production/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/ProductionFlowController/defaults.ts"
+    },
+    "SceneToolbar": {
+      "renderer": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneToolbar/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/industrial/workspace/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneToolbar/defaults.ts"
+    },
+    "SceneLegend": {
+      "renderer": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneLegend/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneLegend/inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/SceneLegend/defaults.ts"
+    },
+    "WordCloud": {
+      "renderer": "apps/web/react/src/editors/screen/components/Informations/Mores/WordCloud/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/WordCloud/defaults.ts"
+    },
+    "MapAmap": {
+      "renderer": "apps/web/react/src/editors/screen/components/Charts/Maps/MapAmap/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/components/Charts/Maps/MapAmap/inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Maps/MapAmap/defaults.ts"
+    },
+    "ProcessDiagram": {
+      "renderer": "apps/web/react/src/editors/screen/process/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/process/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/ProcessDiagram/defaults.ts"
+    },
+    "IndicatorCard": {
+      "renderer": "apps/web/react/src/editors/screen/cards/indicator/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/cards/indicator/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/IndicatorCard/defaults.ts"
+    },
+    "MapBase": {
+      "renderer": "apps/web/react/src/editors/screen/components/Charts/Maps/MapBase/renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/charts/StyleEditor.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Maps/MapBase/defaults.ts"
+    },
+    "FloorPlanView": {
+      "renderer": "apps/web/react/src/editors/screen/plan/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/plan/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/FloorPlanView/defaults.ts"
+    },
+    "GeofencePanel": {
+      "renderer": "apps/web/react/src/editors/screen/geofence/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/geofence/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Webgl/Controls/GeofencePanel/defaults.ts"
+    },
+    "ThreeEarth01": {
+      "renderer": "apps/web/react/src/editors/screen/earth/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/earth/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Decorates/Three/ThreeEarth01/defaults.ts"
+    },
+    "DataSourceNew": {
+      "renderer": "apps/web/react/src/editors/screen/data/distributor/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/data/distributor/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Informations/Mores/DataSourceNew/defaults.ts"
+    },
+    "SvgMap3D": {
+      "renderer": "apps/web/react/src/editors/screen/maps/svg3d/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/maps/svg3d/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/Charts/Maps/SvgMap3D/defaults.ts"
+    },
+    "CustomComponentRenderer": {
+      "renderer": "apps/web/react/src/editors/screen/custom/Renderer.tsx",
+      "inspector": "apps/web/react/src/editors/screen/custom/Inspector.tsx",
+      "defaults": "apps/web/react/src/editors/screen/components/CustomComponents/Custom/CustomComponentRenderer/defaults.ts"
+    }
+  }
+}

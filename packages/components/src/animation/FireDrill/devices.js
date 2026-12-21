@@ -1,0 +1,17 @@
+export const deviceDefinitions = {
+    beam: {"category":"detection","name":"线性光束感烟探测器","id":"红外1-07／构件 2767439","positions":[[41.8356463,16.0499831,87.7610688]],"source":"台账点位 · 模拟回执"},
+    image: {"category":"detection","name":"图像型火灾探测器","id":"图探1-07／构件 2767489","positions":[[41.8177869,15.9267162,109.8284846]],"source":"台账点位 · 模拟回执"},
+    broadcast: {"category":"alarm","name":"消防广播","id":"构件 2614584","positions":[[55.9078664,12.4000001,120.3713202]],"source":"台账点位 · 模拟回执"},
+    phone: {"category":"alarm","name":"消防电话","id":"1-46／构件 2603110","positions":[[60.4468266,11.4232405,125.892639]],"source":"台账点位 · 模拟回执"},
+    north: {"category":"lighting","name":"北侧地面导流灯","id":"构件 2753196、构件 2753195","positions":[[13.977849,9.8725003,87.8469426],[16.3778514,9.8725003,87.8469612]],"source":"台账点位 · 模拟回执"},
+    center: {"category":"lighting","name":"中央地面导流灯","id":"构件 2753184、构件 2753182","positions":[[11.5825348,9.8725003,102.8585287],[11.5825348,9.8725003,105.8584944]],"source":"台账点位 · 模拟回执"},
+    west: {"category":"lighting","name":"西向地面导流灯","id":"构件 2753375、构件 2753199","positions":[[-2.8174793,9.8725003,102.8585659],[-2.8174793,9.8725003,105.8585688]],"source":"台账点位 · 模拟回执"},
+    south: {"category":"lighting","name":"南侧地面导流灯","id":"构件 2753178、构件 2753345","positions":[[11.589232,9.8725003,114.5819805],[11.5781071,9.8725003,111.625361]],"source":"台账点位 · 模拟回执"},
+    exit: {"category":"lighting","name":"疏散出口标志灯","id":"构件 2753664","positions":[[40.6219901,12.7750005,87.4840997]],"source":"台账点位 · 模拟回执"},
+    network: {"category":"monitoring","name":"消防交换机","id":"24／构件 2678804","positions":[[60.5580756,10.182,64.9599489]],"source":"台账点位 · 模拟回执"},
+    pressure: {"category":"monitoring","name":"末端压力监测装置","id":"24-2／构件 2678792","positions":[[50.6179939,10.7292992,13.8013972]],"source":"台账点位 · 模拟回执"},
+    video: {"category":"video","name":"周边三维监控","id":"模拟机位 01–04","positions":[],"source":"演练虚拟点位"},
+    thermal: {"category":"video","name":"热成像复核机位","id":"模拟热成像 T-01","positions":[],"source":"演练虚拟点位"},
+    extinguisher: {"category":"control","name":"4–21 导视柱内灭火器","id":"演练器材 01、02","positions":[],"source":"演练虚拟点位"},
+    access: {"category":"control","name":"南侧电动门按钮点位","id":"13-153／构件 2606622","positions":[[41.0703721,11.3000004,115.0135821]],"source":"台账点位 · 模拟回执"},
+};

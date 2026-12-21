@@ -1,0 +1,169 @@
+.react-agent-launcher { position: fixed; right: var(--mogl-space-5); bottom: var(--mogl-space-5); z-index: var(--mogl-z-floating); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--mogl-border-strong); border-radius: 50%; color: var(--mogl-accent-ink); background: var(--mogl-accent); box-shadow: 0 6px 28px #0005; cursor: pointer; }
+.react-agent-launcher:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: 4px; }
+.react-agent-launcher-status { position: absolute; right: 0; top: 0; width: 10px; height: 10px; background: var(--mogl-success); border: 2px solid var(--mogl-surface); border-radius: 50%; }
+.workspace-main main.workspace-agent-clearance { padding-bottom: calc(52px + 2 * var(--mogl-space-5)); }
+.react-agent-body { padding: var(--mogl-space-4); min-width: 0; }
+.react-agent-controls, .react-agent-actions, .react-agent-composer-actions { display: flex; align-items: center; gap: var(--mogl-space-2); flex-wrap: wrap; }
+.react-agent-controls { margin-bottom: var(--mogl-space-4); }
+.react-agent-controls > :last-child { margin-left: auto; }
+.react-agent-welcome { padding-block: var(--mogl-space-5); color: var(--mogl-text-muted); }
+.react-agent-welcome h2 { font-size: var(--mogl-font-size); color: var(--mogl-text); }
+.react-agent-welcome p { margin-block: var(--mogl-space-2); }
+.react-agent-message { margin-block: var(--mogl-space-4); overflow-wrap: anywhere; }
+.react-agent-message > small { color: var(--mogl-text-muted); font-size: 11px; }
+.react-agent-message p { margin-block: var(--mogl-space-1); white-space: pre-wrap; }
+.react-agent-message.is-user { padding: var(--mogl-space-3); background: var(--mogl-surface-raised); border-radius: var(--mogl-radius); }
+.react-agent-message img { display: block; max-width: 100%; max-height: 200px; object-fit: contain; margin-block: var(--mogl-space-2); }
+.react-agent-clarification { margin-top: var(--mogl-space-2); padding: var(--mogl-space-3); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface-raised); }
+.react-agent-clarification fieldset { display: grid; gap: var(--mogl-space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.react-agent-clarification legend { margin-bottom: var(--mogl-space-2); padding: 0; font-weight: 600; }
+.react-agent-clarification-options { display: grid; gap: var(--mogl-space-1); }
+.react-agent-clarification-options label { display: flex; align-items: baseline; gap: var(--mogl-space-2); padding: var(--mogl-space-2); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); cursor: pointer; }
+.react-agent-clarification-options label:has(:checked) { border-color: var(--mogl-accent); }
+.react-agent-clarification-options input { margin: 0; accent-color: var(--mogl-accent); }
+.react-agent-clarification-options input:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: 2px; }
+.react-agent-clarification textarea { resize: vertical; }
+.react-agent-clarification-actions { justify-self: end; }
+.react-agent-plan { margin-block: var(--mogl-space-4); }
+.react-agent-artifact { margin-block: var(--mogl-space-4); padding: var(--mogl-space-3); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); overflow-wrap: anywhere; }
+.react-agent-execution ol { padding-left: var(--mogl-space-5); }
+.react-agent-execution li { margin-block: var(--mogl-space-2); }
+.react-agent-execution li > div { display: flex; align-items: start; gap: var(--mogl-space-2); justify-content: space-between; }
+.react-agent-plan pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.react-agent-plan summary, .react-agent-artifact summary { cursor: pointer; margin-block: var(--mogl-space-2); }
+.react-agent-artifact .access-form-grid { grid-template-columns: minmax(0, 1fr); }
+.react-agent-code-review { white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0; font: 11px/1.6 monospace; }
+.react-agent-artifact .access-pair { grid-template-columns: 20px minmax(0, 1fr); }
+.react-agent-artifact .access-http-address { grid-template-columns: minmax(0, 1fr); }
+.react-agent-history { display: grid; gap: var(--mogl-space-1); margin-block: var(--mogl-space-3); }
+.react-agent-history button { justify-content: space-between; text-align: left; white-space: normal; }
+.react-agent-history small { flex-shrink: 0; color: var(--mogl-text-muted); }
+.react-agent-progress { display: flex; align-items: center; gap: var(--mogl-space-2); color: var(--mogl-text-muted); }
+.react-agent-composer textarea { resize: vertical; min-height: 68px; max-height: 160px; }
+.react-agent-reference-menu {
+    display: flex; flex-direction: column; box-sizing: border-box;
+    width: min(var(--radix-popover-trigger-width), var(--radix-popover-content-available-width));
+    max-height: min(392px, var(--radix-popover-content-available-height)); overflow: hidden;
+    padding: 6px; color: var(--mogl-text); background: var(--mogl-surface-raised);
+    border: 1px solid var(--mogl-border); border-radius: 17px; box-shadow: 0 6px 28px #00000018, 0 1px 5px #0000000a;
+    font: 14px/1.45 var(--mogl-font);
+}
+.react-agent-reference-status { display: flex; align-items: center; gap: 8px; padding: 10px; margin: 0; color: var(--mogl-text-muted); }
+.react-agent-reference-options {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--mogl-text) 16%, transparent) transparent;
+}
+.react-agent-reference-option, .react-agent-reference-back {
+    display: flex; align-items: center; width: 100%; min-width: 0; min-height: 34px; padding: 6px 10px; gap: 9px;
+    border: 0; border-radius: 12px; color: inherit; background: transparent; text-align: left; font: inherit; cursor: pointer;
+}
+.react-agent-reference-option[aria-selected=true], .react-agent-reference-back:hover {
+    background: color-mix(in srgb, var(--mogl-text) 7%, transparent);
+}
+.react-agent-reference-option:disabled { opacity: .48; cursor: default; }
+.react-agent-reference-option :is(span, small) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.react-agent-reference-option span { max-width: 54%; flex: 0 0 auto; }
+.react-agent-reference-option svg, .react-agent-reference-back svg { flex: none; opacity: .88; }
+.react-agent-reference-option small, .react-agent-reference-back small, .react-agent-reference-option > svg:last-child {
+    font: inherit; color: color-mix(in srgb, var(--mogl-text) 58%, var(--mogl-surface-raised));
+}
+.react-agent-reference-option > svg:last-child, .react-agent-reference-back small { margin-left: auto; }
+.react-agent-reference-back { flex: none; margin-bottom: 4px; }
+.agent-instructions { display: grid; gap: 6px; min-width: 0; }
+.agent-instructions textarea { resize: vertical; min-height: 140px; max-height: 50vh; line-height: 1.65; }
+.agent-instructions > div, .agent-command-actions, .agent-command-feedback {
+    display: flex; align-items: center; gap: 8px; justify-content: space-between;
+}
+.agent-command-actions { justify-content: flex-end; }
+.agent-command-feedback { font-size: var(--mogl-font-small); overflow-wrap: anywhere; margin-bottom: 6px; }
+.agent-command-feedback[role=alert] { color: var(--mogl-danger); }
+.react-agent-composer-actions { margin-top: var(--mogl-space-2); }
+.react-agent-composer-actions > :last-child { margin-left: auto; }
+.react-agent-composer-actions [role=combobox] { max-width: 224px; min-width: 100px; width: auto; }
+.react-agent-attachments { list-style: none; margin: 0 0 var(--mogl-space-2); padding: 0; }
+.react-agent-attachments li { display: flex; align-items: center; gap: var(--mogl-space-2); margin-block: var(--mogl-space-2); }
+.react-agent-attachments li > div { flex: 1; min-width: 0; }
+.react-agent-attachments strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.react-agent-attachments small { display: block; color: var(--mogl-text-muted); font-size: 11px; }
+.react-agent-attachments img { width: 36px; height: 36px; object-fit: cover; border-radius: var(--mogl-radius); }
+.react-agent-binding-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--mogl-space-2); font-size: var(--mogl-font-small); }
+.industrial-agent-scene-choice { position: fixed; right: var(--mogl-space-5); bottom: 88px; z-index: var(--mogl-z-floating); max-width: 320px; padding: var(--mogl-space-2); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface); }
+.industrial-agent-scene-choice p { margin: 6px 0 0; font-size: 12px; }
+.react-agent-runtime-controls { padding: 8px 0; border-top: 1px solid var(--mogl-border); }
+.react-agent-runtime-controls p { margin: 6px 0; }
+
+.react-agent-shortcuts { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-4); }
+.react-agent-selection { display: flex; align-items: center; justify-content: space-between; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-2); color: var(--mogl-text-muted); font-size: var(--mogl-font-small); }
+.react-agent-selection > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.react-agent-selection > button { flex-shrink: 0; }
+.react-agent-markdown { line-height: 1.65; }
+.react-agent-markdown p { white-space: normal; }
+.react-agent-markdown h1, .react-agent-markdown h2, .react-agent-markdown h3, .react-agent-markdown h4, .react-agent-markdown h5, .react-agent-markdown h6 { margin: 12px 0 6px; font-size: 1em; font-weight: 650; }
+.react-agent-markdown ul, .react-agent-markdown ol { margin: 6px 0; padding-left: 22px; }
+.react-agent-markdown li { margin-block: 3px; }
+.react-agent-markdown pre { margin-block: 8px; padding: 10px; border-radius: var(--mogl-radius); background: var(--mogl-surface-raised); white-space: pre-wrap; overflow-wrap: anywhere; }
+.react-agent-markdown code { font-family: var(--mogl-font-mono, monospace); font-size: .92em; }
+.react-agent-markdown :not(pre) > code { padding: 1px 4px; border-radius: 3px; background: var(--mogl-surface-raised); }
+.react-agent-markdown blockquote { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--mogl-border-strong); color: var(--mogl-text-muted); }
+.react-agent-markdown a { color: var(--mogl-accent); text-decoration: underline; text-underline-offset: 3px; }
+.react-agent-markdown-table { max-width: 100%; overflow-x: auto; overscroll-behavior: contain; margin-block: 8px; }
+.react-agent-markdown table { width: 100%; border-collapse: collapse; font-size: var(--mogl-font-small); }
+.react-agent-markdown th, .react-agent-markdown td { padding: 5px 8px; border: 1px solid var(--mogl-border); text-align: left; }
+.react-agent-mode { position: sticky; top: 0; z-index: 1; display: flex; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-3); padding-block: var(--mogl-space-2); background: var(--mogl-surface); }
+.react-agent-mode [aria-pressed=true] { border-color: var(--mogl-accent); color: var(--mogl-accent); }
+.react-chat-history-row { display: flex; gap: var(--mogl-space-1); min-width: 0; }
+.react-chat-history-row > :first-child { min-width: 0; flex: 1; }
+.react-scene-design { display: grid; gap: var(--mogl-space-3); }
+.react-scene-design p { margin: 0; font-size: var(--mogl-font-small); }
+.react-scene-design-choices { display: grid; gap: var(--mogl-space-2); }
+.react-scene-design-choices [aria-pressed=true] { border-color: var(--mogl-accent); color: var(--mogl-accent); }
+.react-scene-design-preview { height: 220px; min-width: 0; overflow: hidden; background: var(--mogl-canvas, #030518); }
+.react-scene-design-preview > .w3dr-viewport { height: 100%; }
+.react-agent-composer-fields { padding: 0; margin: 0; border: 0; min-width: 0; }
+.react-agent-availability { padding: var(--mogl-space-2); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }
+.react-runtime-agent-entry { position: fixed; max-width: min(320px, calc(100vw - 48px)); }
+.react-runtime-agent-entry p { margin: 8px 0 0; padding: 8px; background: var(--mogl-surface); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); font-size: var(--mogl-font-small); }
+.react-runtime-agent-entry.is-menu { position: static; max-width: none; }
+.react-runtime-agent-entry.is-menu > button { width: 100%; justify-content: start; }
+.react-runtime-agent-portal { position: fixed; inset: 0; pointer-events: none; }
+.react-runtime-agent-portal > * { pointer-events: auto; }
+.industrial-agent-scene-choice { bottom: 128px; }
+.react-agent-execution { display: grid; gap: 10px; margin-top: 12px; }
+.react-agent-execution > ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.react-agent-step-result { padding: 8px; border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); min-width: 0; }
+.react-agent-step-result > div { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; }
+.react-agent-step-result pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.react-agent-message.is-error { color: var(--mogl-danger); }
+.react-agent-step-result details { margin-top: 8px; }
+
+.react-agent-panel { --mogl-agent-width: 710px; }
+.react-agent-panel > .mogl-floating-panel-body { overflow: hidden; }
+.agent-session-layout { position: relative; height: 100%; display: flex; }
+.agent-session-sidebar { width: 186px; flex: none; border-right: 1px solid var(--mogl-border); background: var(--mogl-surface); }
+.agent-session-main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.agent-session-heading, .agent-archive-note { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-bottom: 1px solid var(--mogl-border); }
+.agent-session-heading strong, .agent-conversation-row > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-session-heading strong { flex: 1; }
+.agent-session-main > .react-agent-body { flex: 1; overflow: auto; min-height: 0; overscroll-behavior: contain; }
+.agent-conversations { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px 8px; }
+.agent-conversations select { font: inherit; color: inherit; background: var(--mogl-surface); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }
+.agent-conversation-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.agent-conversation-tabs [aria-pressed=true], .agent-conversation-row[data-current] { background: var(--mogl-surface-raised); box-shadow: inset 2px 0 var(--mogl-accent); }
+.agent-conversation-rows { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; }
+.agent-conversation-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; border-radius: var(--mogl-radius); margin-bottom: 3px; }
+.agent-conversation-row > button:first-child { justify-content: start; min-width: 0; }
+.agent-conversation-menu { display: grid; gap: var(--mogl-space-1); min-width: 128px; }
+.agent-conversation-menu .mogl-menu-item { justify-content: flex-start; gap: var(--mogl-space-2); }
+.agent-conversation-menu .mogl-menu-item > svg { flex-shrink: 0; }
+.react-agent-panel { container-type: inline-size; }
+@container (max-width: 570px) {
+    .agent-session-sidebar { position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(186px, 65%); box-shadow: 6px 0 16px #0004; }
+    .with-sidebar .agent-session-heading { padding-left: min(186px, 65%); }
+}
+
+.agent-repair-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-model-card { display: grid; gap: .55rem; margin: .75rem 0; padding: .8rem; border: 1px solid var(--mogl-border-strong); border-radius: 8px; }
+.agent-model-card img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 5px; background: #26323a; }
+.agent-model-card small { color: var(--mogl-text-muted); }
+.agent-model-prompt { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-skill-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "purpose": "具名主题的区块面板，承载标题和正文子组件。",
+  "keywords": [
+    "区块",
+    "容器",
+    "面板",
+    "主题"
+  ],
+  "configuration": [
+    {
+      "path": "option.title",
+      "type": "string",
+      "description": "区块标题"
+    },
+    {
+      "path": "option.subTitle",
+      "type": "string",
+      "description": "副标题"
+    },
+    {
+      "path": "option.themePreset",
+      "type": "enum",
+      "description": "具名主题",
+      "values": [
+        "industrialBlue",
+        "businessLight",
+        "deepSea",
+        "techGlow"
+      ]
+    },
+    {
+      "path": "option.framePreset",
+      "type": "enum",
+      "description": "边框预设",
+      "values": [
+        "classic",
+        "industrialCenter",
+        "leftRail",
+        "glassPanel",
+        "minimalLine"
+      ]
+    },
+    {
+      "path": "option.headerPreset",
+      "type": "enum",
+      "description": "标题预设",
+      "values": [
+        "classic",
+        "compact",
+        "glow"
+      ]
+    }
+  ],
+  "data": {
+    "shape": "none",
+    "description": "仅布局和标题；数据属于子组件。",
+    "ownedPaths": []
+  },
+  "dependencies": [],
+  "limitations": [
+    "主题展开顺序为默认配置、具名预设、草稿补丁。"
+  ]
+}

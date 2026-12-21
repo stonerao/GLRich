@@ -1,0 +1,183 @@
+.mogl-dialog.screen-media-picker {
+    width: min(1100px, 94vw);
+}
+.screen-media-picker-tools {
+    display: grid;
+    grid-template-columns: 140px 100px 1fr auto auto;
+    gap: 10px;
+}
+.screen-media-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    max-height: 440px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin-top: 16px;
+}
+.screen-media-resource {
+    border: 1px solid var(--mogl-border);
+    border-radius: 6px;
+    min-width: 0;
+}
+.media-resource-choice {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    color: var(--mogl-text-primary);
+    background: var(--mogl-surface);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.media-resource-choice[aria-pressed='true'] {
+    outline: 2px solid var(--mogl-accent, #6b9bad);
+}
+.media-resource-thumbnail {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+}
+.media-resource-thumbnail img,
+.media-resource-thumbnail video {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+}
+.media-resource-choice strong,
+.media-resource-choice small {
+    font-size: 12px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.screen-media-picker-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+.screen-media-picker-footer > span {
+    font-size: 12px;
+    color: var(--mogl-text-secondary);
+}
+.media-resource-actions {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding: 6px;
+}
+.media-resource-choice small,
+.media-file-error {
+    color: var(--mogl-text-secondary);
+}
+.media-file-error {
+    white-space: normal;
+    font-size: 12px;
+}
+.screen-media-picker-footer > span:first-child {
+    margin-right: auto;
+}
+.screen-media-picker-footer [role='combobox'] {
+    width: 110px;
+}
+.mogl-dialog.screen-media-manage {
+    width: min(580px, 92vw);
+}
+.screen-media-manage form {
+    display: grid;
+    gap: 14px;
+}
+.media-upload-list {
+    max-height: 160px;
+    overflow: auto;
+}
+.media-upload-zone {
+    padding: 20px;
+    border: 1px dashed var(--mogl-border);
+    border-radius: 8px;
+    background: var(--mogl-surface);
+}
+.mogl-dialog.screen-media-preview {
+    width: min(1100px, 94vw);
+}
+.screen-media-preview img,
+.screen-media-preview video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+}
+@media (max-width: 760px) {
+    .screen-media-picker-tools {
+        grid-template-columns: 1fr 1fr;
+    }
+    .screen-media-picker-tools input {
+        grid-column: 1/-1;
+    }
+}
+
+.screen-media-library {
+    padding: 6px 8px 12px;
+}
+.screen-media-library .screen-media-picker-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+}
+.screen-media-library .screen-media-picker-tools [role='combobox'] {
+    min-width: 0;
+    width: 100%;
+}
+.screen-media-library .screen-media-picker-tools > :last-child:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+.screen-media-library .screen-media-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 6px;
+    max-height: none;
+    overflow: visible;
+    margin-top: 10px;
+}
+.screen-media-library .media-resource-thumbnail,
+.screen-media-library .media-resource-thumbnail img {
+    height: 72px;
+}
+.screen-media-library .media-resource-actions {
+    padding: 2px;
+}
+.screen-media-library .media-resource-actions button {
+    padding-inline: 4px;
+}
+.media-quota, .media-quota-state {
+    padding: 6px 8px;
+    margin: 8px 0;
+    font-size: 12px;
+    border: 1px solid var(--mogl-border);
+    border-radius: 4px;
+}
+.media-quota summary {
+    cursor: pointer;
+}
+.media-quota progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-block: 8px;
+    accent-color: var(--mogl-accent);
+}
+.media-quota__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block: 4px;
+}

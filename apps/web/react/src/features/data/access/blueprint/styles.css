@@ -1,0 +1,34 @@
+.result-blueprint { height: clamp(360px, 52vh, 620px); min-width: 0; overflow: hidden; border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius-panel); }
+.result-blueprint .react-flow { --xy-background-color: var(--mogl-bg); --xy-background-pattern-color: var(--mogl-border); --xy-edge-stroke: var(--mogl-accent); --xy-edge-stroke-width: 1.6; --xy-connectionline-stroke: var(--mogl-accent); --xy-connectionline-stroke-width: 1.6; }
+.result-blueprint-card { width: 260px; box-sizing: border-box; border: 1px solid var(--mogl-border-strong); border-radius: var(--mogl-radius-panel); background: var(--mogl-surface); color: var(--mogl-text); overflow-wrap: anywhere; pointer-events: auto; }
+.result-blueprint-card > header, .result-blueprint-field { display: flex; align-items: center; gap: var(--mogl-space-2); }
+.result-blueprint-card > header { min-height: 32px; padding: 4px 10px; background: var(--mogl-surface-raised); border-radius: inherit; color: var(--mogl-accent); }
+.result-blueprint-card > header strong { flex: 1; color: var(--mogl-text); }
+.result-blueprint .react-flow__node.draggable .result-blueprint-drag-handle { cursor: grab; user-select: none; }
+.result-blueprint .react-flow__node.draggable .result-blueprint-drag-handle:active { cursor: grabbing; }
+.result-blueprint-card > header strong, .result-blueprint-path, .result-blueprint-field :is(code, span) { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.result-blueprint-path, .result-blueprint-summary { display: block; margin: 6px 10px; font-size: 11px; color: var(--mogl-text-muted); }
+.result-blueprint-field-row { position: relative; }
+.result-blueprint-field { width: 100%; height: 29px; padding: 0 35px 0 10px; border: 0; border-top: 1px solid var(--mogl-border); background: transparent; color: inherit; cursor: pointer; text-align: left; }
+.result-blueprint-field code { flex: 1; }
+.result-blueprint-field span { max-width: 45%; color: var(--mogl-text-muted); font-size: 11px; }
+.result-blueprint-field-row:hover .result-blueprint-field, .result-blueprint-field[aria-expanded="true"] { background: var(--mogl-accent-subtle); }
+.result-blueprint-field:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: -2px; }
+.result-blueprint-value { margin: 8px 10px 12px; max-height: 145px; overflow: auto; white-space: pre-wrap; user-select: text; }
+.result-blueprint-card .react-flow__handle { background: var(--mogl-accent); border-color: var(--mogl-surface); }
+.result-blueprint-card .result-blueprint-port { display: grid; place-items: center; width: 24px; height: 24px; right: 3px; transform: translateY(-50%); border: 0; background: transparent; color: var(--mogl-accent); }
+.result-blueprint-port svg { pointer-events: none; }
+.result-blueprint-port.connectablestart { cursor: grab; }
+.result-blueprint-port.connectablestart:hover, .result-blueprint-port.connectingfrom { background: var(--mogl-accent-subtle); }
+.result-blueprint-port.connectingfrom { cursor: grabbing; }
+.result-blueprint-port-missing { visibility: hidden; }
+.result-blueprint-menu-anchor { position: fixed; width: 0; height: 0; padding: 0; border: 0; pointer-events: none; }
+.result-blueprint-details.mogl-dialog { width: min(720px, calc(100vw - 48px)); }
+.result-blueprint-details .mogl-dialog-description { overflow-wrap: anywhere; }
+.result-blueprint-node-preview .access-result-json { max-height: min(250px, 40vh); }
+.result-blueprint-program-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-2); }
+.result-blueprint-program-actions > .mogl-input { width: min(220px, 100%); }
+.result-blueprint-program-input { position: relative; padding: 5px 10px; min-height: 26px; border-top: 1px solid var(--mogl-border); }
+.result-blueprint-program-input span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-blueprint-binding { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(90px, 1fr) auto auto auto; gap: var(--mogl-space-2); margin-block: var(--mogl-space-2); }
+.result-blueprint-binding span { min-width: 0; overflow-wrap: anywhere; }

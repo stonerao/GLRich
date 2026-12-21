@@ -1,0 +1,18 @@
+.screen-custom-component { width: 100%; height: 100%; position: relative; overflow: hidden; box-sizing: border-box; }
+.screen-custom-frame { width: 100%; height: 100%; display: block; border: 0; background: transparent; }
+.screen-custom-error { position: absolute; bottom: 8px; left: 8px; right: 8px; max-height: 110px; overflow: auto; overscroll-behavior: contain; background: #32080ce8; border: 1px solid #ff4d4d52; border-radius: 6px; color: #ffb4b4; padding: 8px; font-size: 12px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.mogl-dialog.custom-settings-dialog { width: min(1280px, calc(100vw - 40px)); height: min(880px, calc(100dvh - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+.custom-settings-dialog > fieldset { flex: 1; min-height: 0; min-width: 0; padding: 0; margin: 0; border: 0; }
+.custom-settings-columns { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.custom-preview { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.custom-scaled-preview > .chart-style-preview-surface { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.custom-scaled-preview .chart-style-preview-native { position: absolute; transform-origin: 0 0; }
+.custom-editor { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.custom-settings-fields { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 8px 16px 0; }
+.custom-section { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--mogl-border, #293440); }
+.custom-section h3 { margin: 0; font-size: 14px; }
+.custom-actions, .custom-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.custom-dialog-actions { justify-content: flex-end; padding-top: 16px; }
+.mogl-dialog.custom-migration-dialog { width: min(640px, calc(100vw - 40px)); }
+.custom-migration-dialog .custom-scaled-preview { width: 100%; max-height: 260px; }
+@media (max-width: 850px) { .custom-settings-columns { grid-template-columns: 1fr; grid-template-rows: minmax(180px, .6fr) minmax(0, 1fr); } }

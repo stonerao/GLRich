@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "purpose": "运行明细与台账表格。",
+  "keywords": [
+    "表格",
+    "明细",
+    "台账",
+    "设备"
+  ],
+  "configuration": [
+    {
+      "path": "option.title",
+      "type": "string",
+      "description": "表格标题"
+    },
+    {
+      "path": "option.showTitleIcon",
+      "type": "boolean",
+      "description": "显示标题图标"
+    }
+  ],
+  "data": {
+    "shape": "rows",
+    "description": "行记录来自已绑定数据或显式示例；字段映射和单位须与真实数据一致。",
+    "ownedPaths": [
+      "option.dataset",
+      "option.columns",
+      "option.statusRules"
+    ]
+  },
+  "dependencies": [],
+  "limitations": [
+    "列、状态映射由数据契约提供。"
+  ],
+  "dashboard": {
+    "kind": "table",
+    "title": "明细表格",
+    "description": "运行明细/台账表格（设备/工单/槽状态等）",
+    "minBody": {
+      "w": 400,
+      "h": 220
+    },
+    "recommendedBody": {
+      "w": 560,
+      "h": 304
+    }
+  }
+}

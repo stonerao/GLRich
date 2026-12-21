@@ -1,0 +1,12 @@
+.layout-inspector > details { padding-block: var(--mogl-space-2); border-bottom: 1px solid var(--mogl-border); }
+.layout-metric-analysis { min-width: 0; margin: 0; padding: 0; border: 0; }
+.layout-metric-analysis > details { padding-block: var(--mogl-space-2); border-bottom: 1px solid var(--mogl-border); }
+.layout-inspector summary { cursor: pointer; font-weight: 600; padding-block: var(--mogl-space-2); }
+.layout-structured { display: grid; gap: var(--mogl-space-2); min-width: 0; padding-inline-start: var(--mogl-space-2); }
+.layout-structured > details { min-width: 0; border-inline-start: 1px solid var(--mogl-border); padding-inline-start: var(--mogl-space-2); }
+.layout-array-tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.layout-array-tools > input { width: 130px; }
+.screen-table-static-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.layout-image-source { display: grid; gap: 4px; min-width: 0; }
+.layout-image-source > button { justify-self: end; }

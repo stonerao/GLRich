@@ -1,0 +1,520 @@
+[
+  {
+    "key": "common",
+    "label": "通用",
+    "icons": [
+      {
+        "icon": "uim:adobe",
+        "title": "adobe"
+      },
+      {
+        "icon": "uim:airplay",
+        "title": "airplay"
+      },
+      {
+        "icon": "uim:align",
+        "title": "align"
+      },
+      {
+        "icon": "uim:angle-double-down",
+        "title": "angle-double-down"
+      },
+      {
+        "icon": "uim:angle-double-left",
+        "title": "angle-double-left"
+      },
+      {
+        "icon": "uim:angle-double-right",
+        "title": "angle-double-right"
+      },
+      {
+        "icon": "uim:angle-double-up",
+        "title": "angle-double-up"
+      },
+      {
+        "icon": "uim:angle-down",
+        "title": "angle-down"
+      },
+      {
+        "icon": "uim:angle-left",
+        "title": "angle-left"
+      },
+      {
+        "icon": "uim:angle-right",
+        "title": "angle-right"
+      },
+      {
+        "icon": "uim:angle-up",
+        "title": "angle-up"
+      },
+      {
+        "icon": "uim:android-alt",
+        "title": "android-alt"
+      },
+      {
+        "icon": "uim:apple",
+        "title": "apple"
+      },
+      {
+        "icon": "uim:apps",
+        "title": "apps"
+      },
+      {
+        "icon": "uim:bag",
+        "title": "bag"
+      },
+      {
+        "icon": "uim:battery-bolt",
+        "title": "battery-bolt"
+      },
+      {
+        "icon": "uim:bing",
+        "title": "bing"
+      },
+      {
+        "icon": "uim:box",
+        "title": "box"
+      },
+      {
+        "icon": "uim:briefcase",
+        "title": "briefcase"
+      },
+      {
+        "icon": "uim:calender",
+        "title": "calender"
+      },
+      {
+        "icon": "uim:chart",
+        "title": "chart"
+      },
+      {
+        "icon": "uim:chart-pie",
+        "title": "chart-pie"
+      },
+      {
+        "icon": "uim:circle-layer",
+        "title": "circle-layer"
+      },
+      {
+        "icon": "uim:clinic-medical",
+        "title": "clinic-medical"
+      },
+      {
+        "icon": "uim:clock",
+        "title": "clock"
+      },
+      {
+        "icon": "uim:comment-alt",
+        "title": "comment-alt"
+      },
+      {
+        "icon": "uim:comment-alt-dots",
+        "title": "comment-alt-dots"
+      },
+      {
+        "icon": "uim:docker",
+        "title": "docker"
+      },
+      {
+        "icon": "uim:download-alt",
+        "title": "download-alt"
+      },
+      {
+        "icon": "uim:dribbble",
+        "title": "dribbble"
+      },
+      {
+        "icon": "uim:dropbox",
+        "title": "dropbox"
+      },
+      {
+        "icon": "uim:entry",
+        "title": "entry"
+      },
+      {
+        "icon": "uim:exclamation-circle",
+        "title": "exclamation-circle"
+      },
+      {
+        "icon": "uim:exclamation-triangle",
+        "title": "exclamation-triangle"
+      },
+      {
+        "icon": "uim:exit",
+        "title": "exit"
+      },
+      {
+        "icon": "uim:facebook",
+        "title": "facebook"
+      },
+      {
+        "icon": "uim:facebook-messenger",
+        "title": "facebook-messenger"
+      },
+      {
+        "icon": "uim:facebook-messenger-alt",
+        "title": "facebook-messenger-alt"
+      },
+      {
+        "icon": "uim:google-drive",
+        "title": "google-drive"
+      },
+      {
+        "icon": "uim:google-play",
+        "title": "google-play"
+      },
+      {
+        "icon": "uim:graph-bar",
+        "title": "graph-bar"
+      },
+      {
+        "icon": "uim:head-side-mask",
+        "title": "head-side-mask"
+      },
+      {
+        "icon": "uim:horizontal-align-left",
+        "title": "horizontal-align-left"
+      },
+      {
+        "icon": "uim:hospital",
+        "title": "hospital"
+      },
+      {
+        "icon": "uim:house-user",
+        "title": "house-user"
+      },
+      {
+        "icon": "uim:image-v",
+        "title": "image-v"
+      },
+      {
+        "icon": "uim:key-skeleton",
+        "title": "key-skeleton"
+      },
+      {
+        "icon": "uim:layer-group",
+        "title": "layer-group"
+      },
+      {
+        "icon": "uim:layers-alt",
+        "title": "layers-alt"
+      },
+      {
+        "icon": "uim:link-h",
+        "title": "link-h"
+      },
+      {
+        "icon": "uim:microscope",
+        "title": "microscope"
+      },
+      {
+        "icon": "uim:microsoft",
+        "title": "microsoft"
+      },
+      {
+        "icon": "uim:object-group",
+        "title": "object-group"
+      },
+      {
+        "icon": "uim:object-ungroup",
+        "title": "object-ungroup"
+      },
+      {
+        "icon": "uim:paypal",
+        "title": "paypal"
+      },
+      {
+        "icon": "uim:refresh",
+        "title": "refresh"
+      },
+      {
+        "icon": "uim:repeat",
+        "title": "repeat"
+      },
+      {
+        "icon": "uim:right-indent-alt",
+        "title": "right-indent-alt"
+      },
+      {
+        "icon": "uim:rocket",
+        "title": "rocket"
+      },
+      {
+        "icon": "uim:shield-plus",
+        "title": "shield-plus"
+      },
+      {
+        "icon": "uim:social-distancing",
+        "title": "social-distancing"
+      },
+      {
+        "icon": "uim:telegram-alt",
+        "title": "telegram-alt"
+      },
+      {
+        "icon": "uim:user-md",
+        "title": "user-md"
+      },
+      {
+        "icon": "uim:toilet-paper",
+        "title": "toilet-paper"
+      },
+      {
+        "icon": "uim:youtube",
+        "title": "youtube"
+      }
+    ]
+  },
+  {
+    "key": "material",
+    "label": "动画",
+    "icons": [
+      {
+        "icon": "line-md:beer-alt-filled-loop",
+        "title": "beer-alt-filled-loop"
+      },
+      {
+        "icon": "line-md:beer-alt-twotone-loop",
+        "title": "beer-alt-twotone-loop"
+      },
+      {
+        "icon": "line-md:cloud-braces-loop",
+        "title": "cloud-braces-loop"
+      },
+      {
+        "icon": "line-md:cloud-download-loop",
+        "title": "cloud-download-loop"
+      },
+      {
+        "icon": "line-md:cloud-download-outline-loop",
+        "title": "cloud-download-outline-loop"
+      },
+      {
+        "icon": "line-md:cloud-upload-loop",
+        "title": "cloud-upload-loop"
+      },
+      {
+        "icon": "line-md:cloud-upload-outline-loop",
+        "title": "cloud-upload-outline-loop"
+      },
+      {
+        "icon": "line-md:coffee-half-empty-twotone-loop",
+        "title": "coffee-half-empty-twotone-loop"
+      },
+      {
+        "icon": "line-md:coffee-loop",
+        "title": "coffee-loop"
+      },
+      {
+        "icon": "line-md:coffee-twotone-loop",
+        "title": "coffee-twotone-loop"
+      },
+      {
+        "icon": "line-md:downloading-loop",
+        "title": "downloading-loop"
+      },
+      {
+        "icon": "line-md:github-loop",
+        "title": "github-loop"
+      },
+      {
+        "icon": "line-md:light-dark-loop",
+        "title": "light-dark-loop"
+      },
+      {
+        "icon": "line-md:loading-alt-loop",
+        "title": "loading-alt-loop"
+      },
+      {
+        "icon": "line-md:loading-loop",
+        "title": "loading-loop"
+      },
+      {
+        "icon": "line-md:loading-twotone-loop",
+        "title": "loading-twotone-loop"
+      },
+      {
+        "icon": "line-md:moon-alt-loop",
+        "title": "moon-alt-loop"
+      },
+      {
+        "icon": "line-md:moon-alt-to-sunny-outline-loop-transition",
+        "title": "moon-alt-to-sunny-outline-loop-transition"
+      },
+      {
+        "icon": "line-md:moon-filled-loop",
+        "title": "moon-filled-loop"
+      },
+      {
+        "icon": "line-md:moon-filled-to-sunny-filled-loop-transition",
+        "title": "moon-filled-to-sunny-filled-loop-transition"
+      },
+      {
+        "icon": "line-md:star-pulsating-filled-loop",
+        "title": "star-pulsating-filled-loop"
+      },
+      {
+        "icon": "line-md:star-pulsating-loop",
+        "title": "star-pulsating-loop"
+      },
+      {
+        "icon": "line-md:star-pulsating-twotone-loop",
+        "title": "star-pulsating-twotone-loop"
+      },
+      {
+        "icon": "line-md:upload-loop",
+        "title": "upload-loop"
+      },
+      {
+        "icon": "line-md:upload-outline-loop",
+        "title": "upload-outline-loop"
+      },
+      {
+        "icon": "line-md:uploading-loop",
+        "title": "uploading-loop"
+      }
+    ]
+  },
+  {
+    "key": "weather",
+    "label": "天气",
+    "icons": [
+      {
+        "icon": "wi:cloud",
+        "title": "cloud"
+      },
+      {
+        "icon": "wi:cloudy",
+        "title": "cloudy"
+      },
+      {
+        "icon": "wi:cloudy-gusts",
+        "title": "cloudy-gusts"
+      },
+      {
+        "icon": "wi:cloudy-windy",
+        "title": "cloudy-windy"
+      },
+      {
+        "icon": "wi:day-cloudy",
+        "title": "day-cloudy"
+      },
+      {
+        "icon": "wi:day-cloudy-high",
+        "title": "day-cloudy-high"
+      },
+      {
+        "icon": "wi:day-hail",
+        "title": "day-hail"
+      },
+      {
+        "icon": "wi:day-haze",
+        "title": "day-haze"
+      },
+      {
+        "icon": "wi:day-light-wind",
+        "title": "day-light-wind"
+      },
+      {
+        "icon": "wi:day-lightning",
+        "title": "day-lightning"
+      },
+      {
+        "icon": "wi:day-rain",
+        "title": "day-rain"
+      },
+      {
+        "icon": "wi:day-rain-mix",
+        "title": "day-rain-mix"
+      },
+      {
+        "icon": "wi:day-rain-wind",
+        "title": "day-rain-wind"
+      },
+      {
+        "icon": "wi:day-showers",
+        "title": "day-showers"
+      },
+      {
+        "icon": "wi:day-sleet",
+        "title": "day-sleet"
+      },
+      {
+        "icon": "wi:day-sleet-storm",
+        "title": "day-sleet-storm"
+      },
+      {
+        "icon": "wi:day-snow",
+        "title": "day-snow"
+      },
+      {
+        "icon": "wi:day-snow-thunderstorm",
+        "title": "day-snow-thunderstorm"
+      },
+      {
+        "icon": "wi:day-snow-wind",
+        "title": "day-snow-wind"
+      },
+      {
+        "icon": "wi:day-sprinkle",
+        "title": "day-sprinkle"
+      },
+      {
+        "icon": "wi:day-storm-showers",
+        "title": "day-storm-showers"
+      },
+      {
+        "icon": "wi:day-sunny",
+        "title": "day-sunny"
+      },
+      {
+        "icon": "wi:day-sunny-overcast",
+        "title": "day-sunny-overcast"
+      },
+      {
+        "icon": "wi:hail",
+        "title": "hail"
+      },
+      {
+        "icon": "wi:horizon",
+        "title": "horizon"
+      },
+      {
+        "icon": "wi:horizon-alt",
+        "title": "horizon-alt"
+      },
+      {
+        "icon": "wi:hot",
+        "title": "hot"
+      },
+      {
+        "icon": "wi:lightning",
+        "title": "lightning"
+      },
+      {
+        "icon": "wi:night-alt-cloudy",
+        "title": "night-alt-cloudy"
+      },
+      {
+        "icon": "wi:night-alt-cloudy-gusts",
+        "title": "night-alt-cloudy-gusts"
+      },
+      {
+        "icon": "wi:night-alt-cloudy-high",
+        "title": "night-alt-cloudy-high"
+      },
+      {
+        "icon": "wi:night-alt-hail",
+        "title": "night-alt-hail"
+      },
+      {
+        "icon": "wi:night-alt-lightning",
+        "title": "night-alt-lightning"
+      },
+      {
+        "icon": "wi:umbrella",
+        "title": "umbrella"
+      }
+    ]
+  }
+]

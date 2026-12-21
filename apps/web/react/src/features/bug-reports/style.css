@@ -1,0 +1,26 @@
+.bug-report-filters { margin-bottom: 24px; }
+.bug-report-filters fieldset, .bug-report-create fieldset, .bug-report-handle fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+.bug-report-filter-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 16px; align-items: end; }
+.bug-report-actions { display: flex; gap: 8px; align-items: center; }
+.bug-report-table-wrap { border: 1px solid var(--mogl-border); border-radius: 8px; overflow: auto; overscroll-behavior: contain; }
+.bug-report-table-wrap table { width: 100%; min-width: 1100px; text-align: left; border-collapse: collapse; font-size: 13px; }
+.bug-report-table-wrap th { padding: 14px 16px; color: var(--mogl-text-secondary); font-size: 12px; font-weight: 500; background: var(--mogl-surface); }
+.bug-report-table-wrap td { padding: 14px 16px; border-top: 1px solid var(--mogl-border); vertical-align: middle; }
+.bug-report-table-wrap th:last-child, .bug-report-table-wrap td:last-child { position: sticky; right: 0; z-index: 1; background: var(--mogl-surface); }
+.bug-report-title, .bug-report-route { max-width: 320px; }
+.bug-report-title span, .bug-report-route span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bug-report-time { white-space: nowrap; }
+.bug-report-table-wrap [data-severity=blocker], .bug-report-table-wrap [data-severity=high] { color: var(--mogl-danger); }
+.mogl-dialog.bug-report-create, .mogl-dialog.bug-report-handle { box-sizing: border-box; width: min(960px,calc(100vw - 40px)); height: min(920px,calc(100dvh - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+.mogl-dialog.bug-report-create { width: min(720px,calc(100vw - 40px)); }
+.bug-report-create > form, .bug-report-handle > form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bug-report-create form > fieldset, .bug-report-handle-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: 8px; }
+.bug-report-create .mogl-form-field + .mogl-form-field { margin-top: 20px; }
+.bug-report-metadata, .bug-report-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 16px; }
+.bug-report-metadata { margin: 0 0 24px; }
+.bug-report-metadata dt { color: var(--mogl-text-secondary); font-size: 12px; margin-bottom: 8px; }
+.bug-report-metadata dd { margin: 0; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bug-report-wide { grid-column: span 2; }
+.bug-report-handle fieldset > .mogl-form-field { margin-top: 20px; }
+@media(max-width:1100px) { .bug-report-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .bug-report-filter-grid > .workspace-list-actions { grid-column: 1 / -1; } }
+@media(max-width:650px) { .bug-report-filter-grid, .bug-report-metadata, .bug-report-form-grid { grid-template-columns: minmax(0, 1fr); } .bug-report-wide { grid-column: auto; } }

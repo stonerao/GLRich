@@ -1,0 +1,74 @@
+[
+  {
+    "key": "loaders",
+    "label": "加载器",
+    "icon": "📁",
+    "description": "模型和资源加载组件"
+  },
+  {
+    "key": "modeling",
+    "label": "建模",
+    "icon": "◇",
+    "description": "轻量参数化建模组件"
+  },
+  {
+    "key": "helpers",
+    "label": "辅助工具",
+    "icon": "🛠️",
+    "description": "场景辅助显示组件"
+  },
+  {
+    "key": "lights",
+    "label": "光源",
+    "icon": "💡",
+    "description": "场景光照组件"
+  },
+  {
+    "key": "effects",
+    "label": "特效",
+    "icon": "✨",
+    "description": "视觉特效组件"
+  },
+  {
+    "key": "animations",
+    "label": "动画",
+    "icon": "🎬",
+    "description": "动画和路径组件"
+  },
+  {
+    "key": "controls",
+    "label": "相机控制",
+    "icon": "🎮",
+    "description": "飞行相机与第一人称控制组件"
+  },
+  {
+    "key": "markers",
+    "label": "标注",
+    "icon": "📍",
+    "description": "点线面标注组件"
+  },
+  {
+    "key": "traffic",
+    "label": "交通",
+    "icon": "🚦",
+    "description": "智能交通路侧设备与设施组件"
+  },
+  {
+    "key": "production",
+    "label": "生产工艺",
+    "icon": "🏭",
+    "description": "生产工艺与物料演示"
+  },
+  {
+    "key": "landscape",
+    "label": "植被景观",
+    "icon": "🌳",
+    "description": "分块植被与地面景观"
+  },
+  {
+    "key": "inspection",
+    "label": "巡检",
+    "icon": "🤖",
+    "description": "无人机和机器人巡检组件"
+  }
+]

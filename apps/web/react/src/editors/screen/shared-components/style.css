@@ -1,0 +1,154 @@
+.screen-shared-components {
+    margin-top: auto;
+    padding: 8px 6px 4px;
+    border-top: 1px solid var(--mogl-border);
+    font-size: var(--mogl-font-small);
+}
+
+.screen-shared-components h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 4px 6px;
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.screen-shared-components h3 span,
+.screen-shared-component-row small,
+.screen-shared-component-empty {
+    color: var(--mogl-text-muted);
+}
+
+.screen-shared-component-list,
+.screen-shared-component-usage {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.screen-shared-component-list {
+    max-height: 240px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.screen-shared-component-item {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.screen-shared-component-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 36px 4px 6px;
+    border-radius: var(--mogl-radius);
+    color: var(--mogl-text);
+    list-style: none;
+    cursor: pointer;
+}
+
+.screen-shared-component-row::-webkit-details-marker { display: none; }
+.screen-shared-component-row[draggable=true] .screen-shared-component-name { cursor: grab; }
+.screen-shared-component-item details[open] .screen-shared-component-row { background: var(--mogl-surface-raised); }
+.screen-shared-component-item details[open] .screen-shared-component-chevron { transform: rotate(90deg); }
+
+.screen-shared-component-row svg,
+.screen-shared-component-page svg {
+    flex: none;
+    color: var(--mogl-text-muted);
+}
+
+.screen-shared-component-name,
+.screen-shared-component-page span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.screen-shared-component-name { flex: 1; }
+.screen-shared-component-row small { flex: none; white-space: nowrap; font-size: 11px; }
+
+.screen-shared-component-item .screen-shared-component-add {
+    position: absolute;
+    inset: 3px 3px auto auto;
+    width: 26px;
+    height: 26px;
+    min-height: 0;
+}
+
+.screen-shared-component-usage {
+    margin: 3px 0 3px 18px;
+    padding-left: 8px;
+    border-left: 1px solid var(--mogl-border);
+}
+
+.screen-shared-component-page-row {
+    display: flex;
+    align-items: center;
+    border-radius: var(--mogl-radius);
+}
+
+.screen-shared-component-page {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    min-height: 28px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--mogl-radius);
+    color: var(--mogl-text-secondary);
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.screen-shared-component-row:hover,
+.screen-shared-component-page-row:hover { background: var(--mogl-surface-hover); }
+.screen-shared-component-page-row[data-current] { background: var(--mogl-accent-subtle); }
+.screen-shared-component-page-row[data-current] .screen-shared-component-page,
+.screen-shared-component-page-row[data-current] .screen-shared-component-page svg { color: var(--mogl-accent); }
+
+.screen-shared-component-page-row .screen-shared-component-remove {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    min-height: 0;
+    margin-right: 2px;
+    color: var(--mogl-text-muted);
+}
+
+.screen-shared-component-page-row .screen-shared-component-remove:enabled:hover,
+.screen-shared-component-page-row .screen-shared-component-remove:focus-visible { color: var(--mogl-danger); }
+
+.screen-shared-component-row:focus-visible,
+.screen-shared-component-page:focus-visible {
+    outline: 2px solid var(--mogl-accent);
+    outline-offset: -2px;
+}
+
+.screen-shared-component-empty { margin: 6px 8px; }
+
+.screen-shared-page-options {
+    max-height: min(45vh, 360px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block: 1px solid var(--mogl-border);
+}
+
+.screen-shared-page-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 4px 8px;
+}
+
+.screen-shared-page-option span { overflow-wrap: anywhere; }
+.screen-shared-page-option small { flex: none; color: var(--mogl-text-muted); }

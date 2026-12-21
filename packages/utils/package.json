@@ -1,0 +1,40 @@
+{
+  "name": "@w3d/utils",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "W3D 工具函数库",
+  "main": "./dist/w3d-utils.es.js",
+  "module": "./dist/w3d-utils.es.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/w3d-utils.es.js",
+      "require": "./dist/w3d-utils.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.types.json && tsc -p tsconfig.check.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^5.1.4"
+  },
+  "keywords": [
+    "webgl",
+    "3d",
+    "utils",
+    "helpers"
+  ],
+  "author": "W3D Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stonerao/GLRich.git",
+    "directory": "packages/utils"
+  }
+}

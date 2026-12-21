@@ -1,0 +1,42 @@
+.desktop-workspace {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 44px minmax(0, 1fr);
+    background: #11181b;
+    color: #cfdbdf;
+    font: 13px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.desktop-bar, .desktop-tabs, .desktop-tab, .desktop-bar button {
+    display: flex;
+    align-items: center;
+}
+.desktop-bar { gap: 5px; padding: 0 10px; min-width: 0; border-bottom: 1px solid #334044; }
+.desktop-bar[data-native-caption="true"] { padding-right: 0; user-select: none; }
+.desktop-brand { width: 21px; height: 21px; margin: 0 4px 0 1px; flex: none; }
+.desktop-drag { flex: 1 0 24px; height: 100%; }
+.desktop-caption { display: flex; flex: none; align-self: stretch; }
+.desktop-caption button { width: 44px; border-radius: 0; }
+.desktop-caption .desktop-window-close:hover { background: #c42b35; color: white; }
+.desktop-status { background: #1b252a; color: #e3ecef; border: 1px solid #405158; border-radius: 8px; padding: 20px; min-width: 290px; }
+.desktop-status::backdrop { background: rgb(0 0 0 / 45%); }
+.desktop-status h2 { margin: 0; font-size: 16px; }
+.desktop-status p { white-space: pre-wrap; line-height: 1.8; }
+.desktop-status form { display: flex; justify-content: flex-end; }
+.desktop-status form button { background: #34434a; padding: 5px 14px; }
+.desktop-tabs { gap: 3px; min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #48565c transparent; }
+.desktop-tab { flex: none; gap: 3px; padding: 0 5px; border-radius: 5px; height: 32px; }
+.desktop-tab[data-active="true"] { background: #28363c; color: #effbfc; box-shadow: inset 0 -2px #58c5ce; }
+.desktop-bar button { justify-content: center; gap: 8px; background: transparent; color: inherit; border: 0; border-radius: 4px; padding: 5px; cursor: pointer; font: inherit; }
+.desktop-bar button:hover { background: #34434a; }
+.desktop-bar button:focus-visible { outline: 2px solid #68cbd3; outline-offset: -2px; }
+.desktop-tab [role="tab"] span { max-width: 23ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-tab .desktop-close { color: #b4c2c7; padding: 3px; }
+.desktop-add { flex: none; width: 29px; height: 29px; }
+.desktop-bar .desktop-update { flex: none; gap: 5px; padding: 5px 9px; color: #8de2e8; background: #20373c; white-space: nowrap; }
+.desktop-bar .desktop-update:hover { background: #2d484e; }
+.desktop-update-dialog progress { width: 100%; accent-color: #68cbd3; }
+.desktop-update-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.desktop-update-actions button:last-child { padding: 6px 12px; background: #6acbd3; color: #0e2428; }
+.desktop-update-actions button:disabled { opacity: .6; }
+.desktop-pages, .desktop-pages section, .desktop-pages iframe { height: 100%; min-height: 0; width: 100%; }
+.desktop-pages iframe { display: block; border: 0; }

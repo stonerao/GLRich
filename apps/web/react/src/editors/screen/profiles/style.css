@@ -1,0 +1,9 @@
+.screen-profile-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-3); }
+.screen-profile-row { padding-block: var(--mogl-space-3); margin-top: var(--mogl-space-3); border-top: 1px solid var(--mogl-border); }
+.screen-profile-select.mogl-select-trigger { width: 180px; height: 22px; min-height: 22px; font-size: 10px; padding-inline: var(--mogl-space-2); }
+.screen-profile-badge { white-space: nowrap; color: var(--mogl-accent); }
+.screen-profile-edit-note { position: absolute; top: 28px; left: 28px; right: 8px; z-index: 36; width: fit-content; padding: var(--mogl-space-2) var(--mogl-space-3); font-size: 11px; border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface); color: var(--mogl-text-secondary); pointer-events: none; }
+.screen-profile-canvas { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.screen-page-canvas { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; isolation: isolate; }
+.screen-page-canvas > .screen-canvas-host { flex: 1; }
+.screen-page-canvas-status { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; overflow: auto; background: color-mix(in srgb, var(--mogl-bg) 80%, transparent); }

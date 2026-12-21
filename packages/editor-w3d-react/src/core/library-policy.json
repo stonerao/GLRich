@@ -1,0 +1,446 @@
+{
+  "source": "packages/editor-w3d/src/config/components.js",
+  "sourceSha256": "7b5eeeb0d70cc9081e68625ae64d2b4455600ed66d39045953649ca5622e4fc3",
+  "unique": [
+    "GridHelper",
+    "HDRLoader",
+    "WeatherLighting",
+    "WeatherClouds",
+    "FireDrill",
+    "StationTicketGates",
+    "StationDepartureBoards",
+    "StationServiceDesks"
+  ],
+  "components": [
+    {
+      "type": "StationTicketGates",
+      "displayName": "站内检票口",
+      "description": "车站候车厅东西两侧检票口",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": false,
+      "hidden": true,
+      "disabled": false
+    },
+    {
+      "type": "StationDepartureBoards",
+      "displayName": "站内车次大屏",
+      "description": "候车厅和扶梯上方的车次信息屏",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": false,
+      "hidden": true,
+      "disabled": false
+    },
+    {
+      "type": "StationServiceDesks",
+      "displayName": "站内问询台",
+      "description": "车站候车厅南北旅客服务岛",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": false,
+      "hidden": true,
+      "disabled": false
+    },
+    {
+      "type": "FireDrill",
+      "displayName": "消防演练",
+      "description": "运行火情、疏散、警戒和复核演练",
+      "category": "animation",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ModelLoader",
+      "displayName": "模型加载器",
+      "description": "加载 GLTF/GLB/FBX 格式的 3D 模型",
+      "category": "loaders",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "GaussianSplatLoader",
+      "displayName": "高斯泼溅",
+      "description": "加载 PLY / SPLAT / KSPLAT / SPZ 高斯泼溅资源",
+      "category": "loaders",
+      "enabled": false,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "GeoJSONLoader",
+      "displayName": "数据城市",
+      "description": "加载 GeoJSON 城市或行政区边界并生成可交互的 3D 数据城市",
+      "category": "loaders",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "Tiles3DLoader",
+      "displayName": "3D Tiles 地图",
+      "description": "加载 3D Tiles / 倾斜摄影 / 点云瓦片，支持基于屏幕空间误差的 LOD 和缓存队列",
+      "category": "loaders",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "GISMapLoader",
+      "displayName": "天地图 GIS 地图",
+      "description": "加载天地图影像、注记、境界和三维地形，支持 LOD 与瓦片缓存",
+      "category": "loaders",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "Mesh",
+      "displayName": "基础几何体",
+      "description": "参数化创建箱体、球体、圆柱、圆锥、平面、圆盘、环形板、圆环、圆环结、胶囊体和多面体等基础建模对象",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ExtrudedPolygon",
+      "displayName": "拉伸多边形",
+      "description": "通过二维轮廓点拉伸生成房间、区域、异形楼板等业务模型",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "InstancedModel",
+      "displayName": "实例化模型",
+      "description": "批量摆放模型，或使用车站预设统一管理检票口、车次大屏和问询台",
+      "category": "modeling",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "GridHelper",
+      "displayName": "网格辅助",
+      "description": "显示网格辅助线",
+      "category": "helpers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "HDRLoader",
+      "displayName": "HDR 环境贴图",
+      "description": "加载 HDR 环境贴图，可作为 environment/background",
+      "category": "loaders",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ParticleSystem",
+      "displayName": "粒子系统",
+      "description": "高级粒子系统，支持动态发射、物理效果",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "Heatmap",
+      "displayName": "热力图",
+      "description": "基于点位数据渲染软边发光热力分布，可配置大小、阈值、混合模式与颜色",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "AreaBlock",
+      "displayName": "区域块",
+      "description": "在三维空间中展示区域块，支持墙壁、底部和边框渲染，带云雾 Shader 效果",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "PathAnimation",
+      "displayName": "路径动画",
+      "description": "沿路径移动的动画组件，支持循环、往返、缓动等",
+      "category": "animations",
+      "enabled": true,
+      "hidden": true,
+      "exposedInLibrary": true,
+      "disabled": false
+    },
+    {
+      "type": "MultiPathAnimation",
+      "displayName": "多轨迹路径动画",
+      "description": "支持加载模型并在多条路径上进行实例化渲染的动画组件",
+      "category": "animations",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "CameraTour",
+      "displayName": "定点漫游",
+      "description": "基于多个视角配置自动巡游相机，支持循环、暂停、恢复与动态更新视角列表",
+      "category": "animations",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "DeviceExplodedView",
+      "displayName": "设备爆炸图",
+      "description": "按设备树结构从中心点向外爆炸，距离中心越远偏移越大",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ModelEffect",
+      "displayName": "模型效果",
+      "description": "绑定 ModelLoader，对模型 Mesh 统一应用透明、高亮和扫光 Shader 效果",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "PostProcessing",
+      "displayName": "后期处理",
+      "description": "统一管理 Bloom、SSR、GTAO、SAO、SSAO、Pixel、DOF、Sobel、FXAA 等后期效果",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "WeatherClouds",
+      "displayName": "天气云层",
+      "description": "基于噪声纹理采样的动态天空云层，内置后期体积云和多层网格云层两种模式",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "WaterEffect",
+      "displayName": "水面效果",
+      "description": "绑定模型水面或创建平面，提供池塘、流渠与清水预设、反射和折射",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "FlyControls",
+      "displayName": "飞行相机",
+      "description": "自由飞行相机控制模式",
+      "category": "controls",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "FirstPersonControls",
+      "displayName": "第一人称",
+      "description": "第一人称视角控制模式",
+      "category": "controls",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "CameraJump",
+      "displayName": "视角跳转",
+      "description": "视角跳转到指定 Mesh、标签或点位，支持距离、方向、速度与缓动函数",
+      "category": "animations",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ModelAnimation",
+      "displayName": "模型动画",
+      "description": "播放模型自带的动画",
+      "category": "animations",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "MigrationLine",
+      "displayName": "迁移线",
+      "description": "在三维空间中展示从一个点到另一个点的动态迁移效果",
+      "category": "animations",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "Label3D",
+      "displayName": "3D 标签",
+      "description": "使用 Canvas 生成文字纹理，通过 Sprite 渲染到三维场景中",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "MarkArea",
+      "displayName": "标注区域",
+      "description": "在三维空间中显示平面标注区域",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "MarkLine",
+      "displayName": "标注线",
+      "description": "在三维空间中显示连接多点的线条",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "MarkPoint",
+      "displayName": "标注点",
+      "description": "在三维空间中显示点位标记",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "PointTypeMarkerManager",
+      "displayName": "多类型点位管理",
+      "description": "支持模型/静态图类型点位管理，采用实例化渲染优化性能",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "CameraPointManager",
+      "displayName": "摄像头点位",
+      "description": "在场景中管理摄像头点位，点位保存业务字段，样式由 type 外部配置",
+      "category": "markers",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ExplodedView",
+      "displayName": "楼层爆炸图",
+      "description": "楼层爆炸视图效果，支持楼层选中、高亮、动画等功能",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "WeatherLighting",
+      "displayName": "气象与光照",
+      "description": "在线天气（≤30min）+ 手动天气切换 + 太阳位置光照 + 夜间路灯联动",
+      "category": "effects",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "TrafficRoadsideDeviceManager",
+      "displayName": "路侧设备管理",
+      "description": "路网及道路设施、杆件与挂载设备管理（支持资源URL、拾取与拖拽）",
+      "category": "traffic",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "RealtimeEntityTracker",
+      "displayName": "实时实体跟踪",
+      "description": "无人机、AGV 或车辆实时位置更新，支持平滑移动、视角跟随、点击信息和自定义标签",
+      "category": "traffic",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "ProductionFlow",
+      "displayName": "生产工艺演示",
+      "description": "九章工艺、物料流动、支路与包装发运",
+      "category": "production",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "InstancedVegetation",
+      "displayName": "实例化植被",
+      "description": "近远景树木、稳定逐树身份与分块 LOD",
+      "category": "landscape",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    },
+    {
+      "type": "InspectionPatrol",
+      "displayName": "智能巡检",
+      "description": "无人机或机器人沿工厂路线巡检，支持视频浮窗和关键点检测",
+      "category": "inspection",
+      "enabled": true,
+      "exposedInLibrary": true,
+      "hidden": false,
+      "disabled": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.data-draft-dialog { width: min(680px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain; }
+.data-draft-composer { border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface); }
+.data-draft-composer:focus-within { border-color: var(--mogl-accent); }
+.data-draft-composer .mogl-textarea { display: block; min-height: 112px; border: 0; outline: none; box-shadow: none; background: transparent; }
+.data-draft-attachments { list-style: none; display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); margin: 0; padding: var(--mogl-space-2) var(--mogl-space-2) 0; }
+.data-draft-attachments li { display: flex; align-items: center; gap: var(--mogl-space-2); min-width: 0; max-width: 100%; padding: var(--mogl-space-1); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface-raised); }
+.data-draft-attachments li > img { width: 44px; height: 32px; object-fit: cover; border-radius: var(--mogl-radius); }
+.data-draft-attachments li > :is(img, svg) { flex-shrink: 0; }
+.data-draft-attachments li > span { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--mogl-font-small); }

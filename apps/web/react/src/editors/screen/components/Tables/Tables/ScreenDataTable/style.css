@@ -1,0 +1,90 @@
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar {
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(132, 196, 255, 0.1);
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(88, 182, 255, 0.08) 0%, rgba(88, 182, 255, 0) 18%), linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar__line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  opacity: 0.9;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar__line--top {
+  top: 0;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar__line--bottom {
+  bottom: 0;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-bar__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-icon {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  background: rgba(19, 42, 59, 0.95);
+  box-shadow: 0 0 12px rgba(60, 204, 204, 0.15);
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-icon__core {
+  position: absolute;
+  inset: 3px;
+  display: block;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .title-icon__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-header,
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-row {
+  width: 100%;
+  align-items: center;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-cell {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .cell-content {
+  min-width: 0;
+  overflow: hidden;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-cell--header {
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(60, 204, 204, 0.12);
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .table-row:hover {
+  background: var(--row-hover-bg, rgba(38, 67, 89, 0.95)) !important;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .cell-value,
+[data-layout-kind=ScreenDataTable] .screen-data-table .cell-unit {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-layout-kind=ScreenDataTable] .screen-data-table .cell-unit {
+  font-weight: 500;
+  white-space: nowrap;
+}

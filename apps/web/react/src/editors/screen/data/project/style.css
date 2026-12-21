@@ -1,0 +1,9 @@
+.screen-project-data { padding: 0 8px 12px; display: grid; gap: 7px; }
+.screen-project-data header, .screen-project-source-use { display: flex; align-items: center; gap: 6px; }
+.screen-project-source { border-bottom: 1px solid var(--mogl-border); padding-block: 4px; }
+.screen-project-data summary { cursor: pointer; padding-block: 5px; overflow-wrap: anywhere; }
+.screen-project-source small { display: block; margin-inline-start: 15px; color: var(--mogl-text-secondary); }
+.screen-project-source > div { display: grid; justify-items: start; padding: 3px 12px; }
+.screen-project-source-fields { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.screen-side-tabs > .mogl-tabs-list { overflow-x: auto; }
+.screen-side-tabs > .mogl-tabs-list > .mogl-tabs-trigger { flex: 1; padding-inline: 3px; white-space: nowrap; }

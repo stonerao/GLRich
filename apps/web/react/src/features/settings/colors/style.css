@@ -1,0 +1,22 @@
+.mogl-dialog.theme-color-dialog { box-sizing: border-box; width: min(1280px, calc(100vw - 40px)); height: min(880px, calc(100dvh - 40px)); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; overflow: hidden; }
+.theme-color-tools { display: flex; gap: var(--mogl-space-2); padding-bottom: var(--mogl-space-4); }
+.theme-color-tools > .mogl-input { flex: 1; min-width: 0; }
+.theme-color-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 224px; gap: var(--mogl-space-6); }
+.theme-color-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: var(--mogl-space-2); }
+.theme-color-scroll h3 { font-size: 14px; margin-block: var(--mogl-space-4) var(--mogl-space-3); }
+.theme-color-scroll h3 small { color: var(--mogl-text-muted); font-weight: 400; }
+.theme-color-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mogl-space-3); border-left: 1px solid var(--mogl-border); padding-left: var(--mogl-space-6); text-align: center; }
+.theme-color-preview h3 { margin: 0; font-family: serif; font-size: 32px; }
+.theme-color-preview p { margin: 0; font-size: 12px; line-height: 1.6; }
+.theme-color-preview > small { color: var(--mogl-text-secondary); }
+.theme-color-preview-chip { width: 144px; height: 144px; border-radius: var(--mogl-radius-panel); border: 1px solid var(--mogl-border-strong); }
+.theme-color-trigger-chip { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--mogl-border-strong); }
+.theme-color-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--mogl-space-2); padding-top: var(--mogl-space-4); color: var(--mogl-text-secondary); font-size: 12px; }
+.theme-color-footer a { color: var(--mogl-accent); }
+.theme-color-load { margin-block: var(--mogl-space-4); }
+@media (max-width: 760px) {
+    .theme-color-body { grid-template-columns: minmax(0, 1fr); }
+    .theme-color-preview { display: none; }
+    .theme-color-tools { flex-wrap: wrap; }
+    .theme-color-tools > .mogl-input { flex-basis: 100%; }
+}

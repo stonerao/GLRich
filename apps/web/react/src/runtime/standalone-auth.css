@@ -1,0 +1,26 @@
+.standalone-auth-launcher {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 40;
+}
+.standalone-scene > .w3dr-viewport, .standalone-scene > .list-loading { flex: 1; }
+.standalone-data-mode {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--mogl-border);
+    border-radius: 8px;
+    background: var(--mogl-surface);
+    color: var(--mogl-text);
+    font-size: 12px;
+}
+.standalone-auth-address {
+    color: var(--mogl-text-muted);
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,13 @@
+import { Checkbox, FieldRow, Input, NumericField, Select } from '@w3d/ui';
+import type { Config } from '../../core/index.js';
+import { vector, vectorAxis } from './data.js';
+
+export function CameraText({ label, value, disabled, onChange }: { label: string; value: unknown; disabled?: boolean; onChange(value: string): void }) { return <FieldRow label={label}><Input aria-label={label} value={String(value ?? '')} disabled={disabled} onChange={event => onChange(event.target.value)} /></FieldRow>; }
+export function CameraNumber({ label, value, disabled, min, max, onChange }: { label: string; value: unknown; disabled?: boolean; min?: number; max?: number; onChange(value: number): void }) { return <FieldRow label={label}><NumericField aria-label={label} value={Number(value ?? 0)} disabled={disabled} min={min} max={max} onValueCommit={value => { if (value !== null) onChange(value); }} /></FieldRow>; }
+export function CameraToggle({ label, value, disabled, onChange }: { label: string; value: unknown; disabled?: boolean; onChange(value: boolean): void }) { return <FieldRow label={label}><Checkbox aria-label={label} checked={value === true} disabled={disabled} onCheckedChange={value => onChange(value === true)} /></FieldRow>; }
+export function CameraSelect({ label, value, options, disabled, onChange }: { label: string; value: unknown; options: readonly (readonly [string, string])[]; disabled?: boolean; onChange(value: string): void }) {
+    const at = options.findIndex(([id]) => id === String(value ?? ''));
+    return <FieldRow label={label}><Select label={label} disabled={disabled} value={at < 0 ? 'missing' : String(at)} options={[...(at < 0 ? [{ value: 'missing', label: '当前值：' + String(value ?? ''), disabled: true }] : []), ...options.map(([key, text], index) => ({ value: String(index), label: text || key }))]} onValueChange={value => onChange(options[Number(value)][0])} /></FieldRow>;
+}
+export function CameraVector({ label, value, disabled, fallback, onChange }: { label: string; value: unknown; disabled?: boolean; fallback?: number[]; onChange(value: unknown): void }) { const numbers = vector(value, fallback); return <div className="w3dr-camera-vector" role="group" aria-label={label}>{numbers.map((number, axis) => <CameraNumber key={axis} label={label + ' ' + ['X', 'Y', 'Z'][axis]} value={number} disabled={disabled} onChange={next => onChange(vectorAxis(value, axis, next, fallback))} />)}</div>; }
+export const infoRows = (value: unknown): Config[] => (Array.isArray(value) ? value : []).map(item => item && typeof item === 'object' ? item as Config : { label: '', value: String(item ?? '') });

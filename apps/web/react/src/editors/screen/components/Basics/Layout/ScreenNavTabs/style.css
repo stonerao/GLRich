@@ -1,0 +1,23 @@
+[data-layout-kind=ScreenNavTabs] .screen-nav-tabs {
+  overflow: hidden;
+}
+[data-layout-kind=ScreenNavTabs] .screen-nav-tabs .screen-nav-tabs__item {
+  min-width: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+[data-layout-kind=ScreenNavTabs] .screen-nav-tabs .screen-nav-tabs__label {
+  white-space: nowrap;
+  line-height: 1.1;
+  font-weight: 600;
+}
+[data-layout-kind=ScreenNavTabs] .screen-nav-tabs .screen-nav-tabs__bottom-line {
+  margin-top: 6px;
+  display: block;
+  border-radius: 999px;
+}

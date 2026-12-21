@@ -1,0 +1,67 @@
+{
+  "name": "@w3d/variables",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared variable runtime and resolver for GlRich and W3D editors",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js",
+      "require": "./dist/cjs/types.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js",
+      "require": "./dist/cjs/runtime.js"
+    },
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.js",
+      "require": "./dist/cjs/resolver.js"
+    },
+    "./template": {
+      "types": "./dist/template.d.ts",
+      "import": "./dist/template.js",
+      "require": "./dist/cjs/template.js"
+    },
+    "./serializer": {
+      "types": "./dist/serializer.d.ts",
+      "import": "./dist/serializer.js",
+      "require": "./dist/cjs/serializer.js"
+    },
+    "./migration": {
+      "types": "./dist/migration.d.ts",
+      "import": "./dist/migration.js",
+      "require": "./dist/cjs/migration.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/finalize-cjs.mjs && tsc -p tsconfig.check.json",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "prepack": "node scripts/check-package.mjs"
+  },
+  "keywords": [
+    "variables",
+    "runtime",
+    "glrich",
+    "w3d"
+  ],
+  "author": "W3D Team",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

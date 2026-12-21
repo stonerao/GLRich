@@ -1,0 +1,35 @@
+[
+  {
+    "index": "NO.1",
+    "status": "正常",
+    "direction": "123°",
+    "speed": 123,
+    "deviation": "123°",
+    "power": 123
+  },
+  {
+    "index": "NO.2",
+    "status": "正常",
+    "direction": "123°",
+    "speed": 123,
+    "deviation": "123°",
+    "power": 123
+  },
+  {
+    "index": "NO.3",
+    "status": "正常",
+    "direction": "123°",
+    "speed": 123,
+    "deviation": "123°",
+    "power": 123
+  },
+  {
+    "index": "NO.4",
+    "status": "正常",
+    "direction": "123°",
+    "speed": 123,
+    "deviation": "123°",
+    "power": 123
+  }
+]
+

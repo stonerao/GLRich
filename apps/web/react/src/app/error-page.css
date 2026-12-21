@@ -1,0 +1,4 @@
+.app-error-page { min-height: 100dvh; display: grid; place-items: center; padding: var(--mogl-space-6); box-sizing: border-box; }
+.app-error-page .mogl-empty { max-width: 36rem; }
+.app-error-code { color: var(--mogl-accent); font-size: 3rem; font-weight: 700; line-height: 1; }
+.app-error-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--mogl-space-3); margin-top: var(--mogl-space-4); }

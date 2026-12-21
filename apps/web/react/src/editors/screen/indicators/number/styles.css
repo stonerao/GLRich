@@ -1,0 +1,32 @@
+.screen-number {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    box-sizing: border-box;
+}
+.screen-number-vertical {
+    flex-direction: column;
+}
+.screen-number-row,
+.screen-number-icon {
+    display: flex;
+    align-items: center;
+}
+.screen-number-row {
+    white-space: nowrap;
+}
+.screen-number-value {
+    font-variant-numeric: tabular-nums;
+}
+.screen-number-icon {
+    justify-content: center;
+    flex: none;
+}
+.screen-number-uploaded-svg {
+    display: block;
+    object-fit: contain;
+}
+.screen-number-uploaded-error {
+    color: var(--mogl-text-secondary);
+}

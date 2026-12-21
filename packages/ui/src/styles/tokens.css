@@ -1,0 +1,72 @@
+:root,
+[data-mogl-theme="dark"] {
+    color-scheme: dark;
+    --mogl-bg: #0b0d10;
+    --mogl-surface: #111318;
+    --mogl-surface-raised: #181c22;
+    --mogl-surface-hover: #20252d;
+    --mogl-border: #2a3038;
+    --mogl-border-strong: #3d4754;
+    --mogl-text: #e6eaf0;
+    --mogl-text-secondary: #a6b0be;
+    --mogl-text-muted: #7f8b9d;
+    --mogl-accent: #31c7d5;
+    --mogl-accent-ink: #071416;
+    --mogl-accent-subtle: #153036;
+    --mogl-danger: #f27d85;
+    --mogl-danger-subtle: #3a2026;
+    --mogl-success: #7cd6a9;
+    --mogl-warning: #ecc17a;
+    --mogl-font: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    --mogl-font-size: 14px;
+    --mogl-font-small: 12px;
+    --mogl-space-1: 4px;
+    --mogl-space-2: 8px;
+    --mogl-space-3: 12px;
+    --mogl-space-4: 16px;
+    --mogl-space-5: 20px;
+    --mogl-space-6: 24px;
+    --mogl-space-8: 32px;
+    --mogl-radius: 6px;
+    --mogl-radius-panel: 8px;
+    --mogl-control-height: 32px;
+    --mogl-control-small: 28px;
+    --mogl-control-large: 40px;
+    --mogl-nav-width: 224px;
+    --mogl-header-height: 56px;
+    --mogl-toolbar-height: 40px;
+    --mogl-tree-width: 280px;
+    --mogl-inspector-width: 320px;
+    --mogl-status-height: 24px;
+    --mogl-agent-width: 420px;
+    --mogl-agent-height: 600px;
+    --mogl-z-floating: 40;
+    --mogl-z-popover: 60;
+    --mogl-z-modal: 80;
+    --mogl-z-tooltip: 100;
+    --mogl-transition: 140ms ease;
+}
+
+[data-mogl-theme="light"] {
+    color-scheme: light;
+    --mogl-bg: #f4f6f8;
+    --mogl-surface: #ffffff;
+    --mogl-surface-raised: #f9fafb;
+    --mogl-surface-hover: #edf0f4;
+    --mogl-border: #dce1e7;
+    --mogl-border-strong: #b4becc;
+    --mogl-text: #17212d;
+    --mogl-text-secondary: #4b5a6b;
+    --mogl-text-muted: #637287;
+    --mogl-accent: #087f8c;
+    --mogl-accent-ink: #ffffff;
+    --mogl-accent-subtle: #e3f4f5;
+    --mogl-danger: #b62238;
+    --mogl-danger-subtle: #fbe7eb;
+    --mogl-success: #18754d;
+    --mogl-warning: #8a5a10;
+}
+
+[data-mogl-density="compact"], [data-mogl-form-density="compact"] {
+    --mogl-control-height: var(--mogl-control-small);
+}

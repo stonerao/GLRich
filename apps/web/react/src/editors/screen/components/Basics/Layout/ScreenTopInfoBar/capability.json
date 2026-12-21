@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "purpose": "顶部时间和系统状态横条。",
+  "keywords": [
+    "时间",
+    "信息栏",
+    "系统状态"
+  ],
+  "configuration": [
+    {
+      "path": "option.leftLabel",
+      "type": "string",
+      "description": "左侧标签"
+    },
+    {
+      "path": "option.showTime",
+      "type": "boolean",
+      "description": "显示时间"
+    },
+    {
+      "path": "option.rightLabel",
+      "type": "string",
+      "description": "状态标签"
+    }
+  ],
+  "data": {
+    "shape": "text",
+    "description": "运行状态必须来自真实状态源；pending 不能写正常或在线。",
+    "ownedPaths": [
+      "option.rightValue",
+      "option.rightSubValue",
+      "option.rightTagText"
+    ]
+  },
+  "dependencies": [],
+  "limitations": [],
+  "dashboard": {
+    "kind": "infoBar",
+    "title": "顶部信息栏",
+    "description": "显示当前时间与系统/生产状态，全宽横条",
+    "minBody": {
+      "w": 800,
+      "h": 46
+    },
+    "recommendedBody": {
+      "w": 1920,
+      "h": 68
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.project-releases { display: flex; flex-direction: column; gap: var(--mogl-space-6); }
+.project-releases .page-heading { margin-bottom: 0; }
+.project-release-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--mogl-space-5); margin: 0; padding-block: var(--mogl-space-5); border-block: 1px solid var(--mogl-border); }
+.project-release-summary dt { margin-bottom: var(--mogl-space-2); color: var(--mogl-text-muted); font-size: var(--mogl-font-small); }
+.project-release-summary dd { margin: 0; color: var(--mogl-text); font-size: 16px; }
+.project-release-create { display: grid; gap: var(--mogl-space-3); max-width: 920px; }
+.project-release-create h2 { margin: 0 0 var(--mogl-space-2); font-size: 16px; }
+.project-release-create p { margin: 0; }
+.project-release-create .dialog-actions { margin-top: 0; }
+.project-release-remark { max-width: 520px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.project-release-approval { display: grid; gap: var(--mogl-space-3); }
+.project-release-approval :is(p, .dialog-actions) { margin: 0; }
+.project-release-approval dd { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .project-release-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

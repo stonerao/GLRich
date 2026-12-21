@@ -1,0 +1,16 @@
+.screen-remote-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: var(--mogl-font-small);
+}
+.screen-remote-bar {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--mogl-border);
+    background: var(--mogl-surface);
+    color: var(--mogl-text);
+}
+.screen-remote-bar .screen-remote-status {
+    flex-wrap: wrap;
+}

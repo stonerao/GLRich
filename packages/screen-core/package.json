@@ -1,0 +1,60 @@
+{
+  "name": "@w3d/screen-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog/index.d.ts",
+      "import": "./dist/catalog/index.js"
+    },
+    "./author-library": {
+      "types": "./dist/document/author-library.d.ts",
+      "import": "./dist/document/author-library.js",
+      "default": "./dist/document/author-library.js"
+    },
+    "./author-layers": {
+      "types": "./dist/document/author-layers.d.ts",
+      "import": "./dist/document/author-layers.js",
+      "default": "./dist/document/author-layers.js"
+    },
+    "./analysis": {
+      "types": "./dist/analysis/index.d.ts",
+      "import": "./dist/analysis/index.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js"
+    },
+    "./blueprint": {
+      "types": "./dist/events/blueprint/index.d.ts",
+      "import": "./dist/events/blueprint/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:types": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.14.184",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "lodash": "~4.17.21"
+  },
+  "typesVersions": {
+    "*": {
+      "blueprint": [
+        "dist/events/blueprint/index.d.ts"
+      ]
+    }
+  },
+  "license": "MIT"
+}

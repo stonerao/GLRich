@@ -1,0 +1,456 @@
+{
+  "namespace": "@mogl",
+  "package": "@w3d/ui",
+  "version": "0.1.0",
+  "items": [
+    {
+      "name": "mogl-search-select",
+      "title": "可搜索选择字段",
+      "description": "受控的原子选择字段，支持本地名称筛选、键盘、中文输入、禁用项和嵌套浮层。",
+      "source": "examples/search-select.tsx",
+      "exports": [
+        "SearchSelect",
+        "SearchSelectProps"
+      ],
+      "layer": "atom",
+      "states": [
+        "default",
+        "open",
+        "searching",
+        "empty",
+        "selected",
+        "missing-value",
+        "disabled",
+        "disabled-option",
+        "keyboard",
+        "ime",
+        "dynamic-options"
+      ],
+      "businessAction": "onValueChange原样返回调用方提供的选项value，查询和浮层为本地UI状态，业务命令由宿主执行。"
+    },
+    {
+      "name": "mogl-setting-fields",
+      "title": "字体、间距与设置组合",
+      "description": "组合设置项、单列双列设置盒及带独立页头操作的折叠区，提供四边间距与普通或value包装字体字段。",
+      "source": "examples/setting-fields.tsx",
+      "exports": [
+        "SettingItem",
+        "SettingItemProps",
+        "SettingItemBox",
+        "SettingItemBoxProps",
+        "CollapseItem",
+        "CollapseItemProps",
+        "InsetsField",
+        "InsetsFieldProps",
+        "Insets",
+        "InsetsValue",
+        "FontStyleFields",
+        "FontStyleFieldsProps",
+        "FontStyleValue",
+        "FontValueMode"
+      ],
+      "layer": "composition",
+      "states": [
+        "open",
+        "closed",
+        "header-action",
+        "disabled",
+        "zero",
+        "shorthand",
+        "four-sides",
+        "plain",
+        "wrapped",
+        "custom-font",
+        "numeric-weight",
+        "transparent"
+      ],
+      "businessAction": "字段通过onValueCommit或onValueChange返回草稿，折叠与页头操作独立，业务保存和撤销由调用方统一执行。"
+    },
+    {
+      "name": "mogl-color-swatches",
+      "title": "具名颜色列表",
+      "description": "可组合的具名色板，显示名称、拼音、HEX和RGB，支持选中状态、键盘、禁用与空列表。",
+      "source": "examples/color-swatches.tsx",
+      "exports": [
+        "ColorSwatchList",
+        "ColorSwatch",
+        "ColorSwatchListProps"
+      ],
+      "layer": "molecule",
+      "states": [
+        "selected",
+        "unselected",
+        "keyboard",
+        "disabled",
+        "empty"
+      ],
+      "businessAction": "onValueChange原样返回调用方提供的颜色对象，业务命令和偏好持久化由宿主处理。"
+    },
+    {
+      "name": "mogl-save-action",
+      "title": "保存操作",
+      "description": "使用公共 Button 与 Tooltip，接收脏状态、保存状态及业务命令回调。",
+      "source": "examples/button.tsx",
+      "exports": [
+        "Button",
+        "Tooltip"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "saving"
+      ],
+      "businessAction": "由调用方传入 save；组件不直接发请求"
+    },
+    {
+      "name": "mogl-width-field",
+      "title": "数值属性字段",
+      "description": "FieldRow + NumericField，提交值交由既有业务命令处理。",
+      "source": "examples/numeric-field.tsx",
+      "exports": [
+        "FieldRow",
+        "NumericField",
+        "NumericFieldProps"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "editing",
+        "invalid",
+        "disabled"
+      ],
+      "businessAction": "onValueCommit 将有效数值交给宿主回调；文档写入、保存和撤销由宿主的业务命令处理。"
+    },
+    {
+      "name": "mogl-value-fields",
+      "title": "声明式属性字段",
+      "description": "使用可序列化字段描述选择原子控件；color接收CSS色值，展示保留原文，色板更换RGB保留透明度，并提供百分比透明度字段。提交值由宿主映射到业务命令。",
+      "source": "examples/value-field.tsx",
+      "exports": [
+        "ValueField",
+        "ValueFieldDefinition",
+        "FieldRow",
+        "CommitTextField"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "editing",
+        "invalid",
+        "disabled",
+        "transparent"
+      ],
+      "businessAction": "只传字段名与值；组件不操作文档或发出请求"
+    },
+    {
+      "name": "mogl-floating-workspace",
+      "title": "独立浮动工作区",
+      "description": "独立浮窗支持拖动、键盘移动、调整尺寸和最小化，主体独立滚动，状态由宿主管理。",
+      "source": "examples/floating-panel.tsx",
+      "exports": [
+        "FloatingPanel",
+        "FloatingPanelProps",
+        "PanelPosition",
+        "PanelSize",
+        "Button"
+      ],
+      "layer": "composition",
+      "states": [
+        "collapsed",
+        "expanded",
+        "dragging",
+        "resizing"
+      ],
+      "businessAction": "宿主通过 onPositionChange、onResize 和 onMinimize 管理浮窗状态，并负责消息、审核和业务写入。"
+    },
+    {
+      "name": "mogl-choice-fields",
+      "title": "范围与单选字段",
+      "description": "原生可访问范围/单选原子，保留数字0与布尔false，业务写入由调用方回调。",
+      "source": "examples/choice-fields.tsx",
+      "exports": [
+        "RangeField",
+        "ChoiceValue",
+        "RadioGroup",
+        "FieldRow"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "keyboard",
+        "disabled",
+        "zero",
+        "false"
+      ],
+      "businessAction": "onValueChange/onEnabledChange由调用方接入同一业务命令，不发送请求"
+    },
+    {
+      "name": "mogl-feedback",
+      "title": "确认与通知反馈",
+      "description": "统一确认、警告和Toast反馈，异步操作等待回执，取消和卸载时释放状态。",
+      "source": "examples/feedback.tsx",
+      "exports": [
+        "Button",
+        "ConfirmDialog",
+        "useConfirm",
+        "useToast",
+        "FeedbackScope",
+        "ConfirmationOptions",
+        "ConfirmationRequest",
+        "ToastOptions",
+        "ToastRecord",
+        "FeedbackService"
+      ],
+      "layer": "composition",
+      "states": [
+        "confirm",
+        "alert",
+        "danger",
+        "cancelled",
+        "pending",
+        "error",
+        "unmounted"
+      ],
+      "businessAction": "onRemove由调用方执行，反馈组件负责确认、等待和结果展示。"
+    },
+    {
+      "name": "mogl-accordion-fields",
+      "title": "折叠表单与数值选择",
+      "description": "组合折叠面板、下拉选择、表单字段、滑块和加载覆盖层，保留0/false，支持键盘操作。",
+      "source": "examples/accordion-fields.tsx",
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "ChoiceSelect",
+        "FormField",
+        "Input",
+        "SliderField",
+        "LoadingOverlay"
+      ],
+      "layer": "composition",
+      "states": [
+        "open",
+        "closed",
+        "keyboard",
+        "disabled",
+        "zero",
+        "false",
+        "loading"
+      ],
+      "businessAction": "onValueChange和onValueCommit由宿主映射到业务命令。"
+    },
+    {
+      "name": "mogl-modal-tabs",
+      "title": "可拖动窗口与滚动页签",
+      "description": "Radix窗口支持传送容器、层级、拖动与非阻塞模式。页签支持横向滚动、纵向排列、图标和徽标。",
+      "source": "examples/modal-tabs.tsx",
+      "exports": [
+        "Modal",
+        "ModalProps",
+        "TabBar",
+        "ScrollableTabsList"
+      ],
+      "layer": "composition",
+      "states": [
+        "open",
+        "closed",
+        "dragging",
+        "non-blocking",
+        "overflow",
+        "vertical"
+      ],
+      "businessAction": "开关和选中项由宿主控制，内容与业务操作由宿主提供。"
+    },
+    {
+      "name": "mogl-color-binding",
+      "title": "颜色与属性绑定字段",
+      "description": "HSV色谱、格式输入、透明度、预设/最近颜色、原色恢复与浏览器取色。属性字段显示宿主提供的绑定参考并回调转换示例。",
+      "source": "examples/color-binding.tsx",
+      "exports": [
+        "ColorPicker",
+        "ColorPickerProps",
+        "AdvancedColorPicker",
+        "ColorField",
+        "BindingPropertyField",
+        "BindingPropertyReference"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "open",
+        "disabled",
+        "transparent",
+        "invalid",
+        "recent",
+        "bound"
+      ],
+      "businessAction": "颜色与属性值交由宿主命令，目录/参考由宿主传入，转换示例只更新调用方草稿。"
+    },
+    {
+      "name": "mogl-paint-picker",
+      "title": "纯色与渐变色板",
+      "description": "共享PaintField和PaintPanel编辑线性、径向及多色标颜色，径向支持独立横纵半径；常见CSS渐变解析可从@w3d/ui/paint-value调用。PaintPicker提供内嵌实时、浮层实时和模态确认三种提交方式。",
+      "source": "examples/paint-picker.tsx",
+      "exports": [
+        "PaintField",
+        "PaintFieldProps",
+        "PaintPanel",
+        "PaintPanelProps",
+        "PaintPicker",
+        "PaintPickerProps",
+        "ColorValue",
+        "GradientColor"
+      ],
+      "layer": "composition",
+      "states": [
+        "solid",
+        "linear",
+        "radial",
+        "radial-independent-radii",
+        "css-gradient-direction-and-stops",
+        "css-radial-auto-size",
+        "zero-angle",
+        "zero-alpha",
+        "multi-stop",
+        "inline",
+        "popover",
+        "modal",
+        "confirm",
+        "cancel",
+        "disabled"
+      ],
+      "businessAction": "modal仅确定时调用onValueChange，popover与inline即时回调，onValueCommit提供确认回执，业务写入由宿主处理。"
+    },
+    {
+      "name": "mogl-inline-color",
+      "title": "内联颜色字段",
+      "description": "紧凑原子色板，接受CSS色值和旧渐变字符串首色，支持透明度、HEX/RGB/HSL、预设与局部复制粘贴。",
+      "source": "examples/inline-color.tsx",
+      "exports": [
+        "InlineColorPicker",
+        "InlineColorPickerProps",
+        "FieldRow"
+      ],
+      "layer": "molecule",
+      "states": [
+        "default",
+        "open",
+        "disabled",
+        "opaque",
+        "clipboard",
+        "small",
+        "medium",
+        "large"
+      ],
+      "businessAction": "由onValueChange或onValueCommit交给宿主业务命令"
+    },
+    {
+      "name": "mogl-task-plan",
+      "title": "Agent 任务方案",
+      "description": "展示任务摘要、有序步骤、步骤状态及宿主提供的确认操作，支持补充内容和风险标记。",
+      "source": "examples/task-plan.tsx",
+      "exports": [
+        "TaskPlan",
+        "TaskPlanProps",
+        "TaskPlanStep",
+        "TaskPlanStepState",
+        "Button"
+      ],
+      "layer": "composition",
+      "states": [
+        "pending",
+        "active",
+        "completed",
+        "failed",
+        "unspecified-step-state",
+        "empty-steps",
+        "busy-action",
+        "custom-content"
+      ],
+      "businessAction": "确认、取消、执行状态和风险由宿主传入；组件只呈现传入内容，不调用模型或提交业务请求。"
+    },
+    {
+      "name": "mogl-workspace-frame",
+      "title": "工作区原子框架",
+      "description": "共享按钮加载态、必填字段、可访问面板标题、工具栏、表格框架和空状态；复用原子组件组合业务界面。",
+      "source": "examples/workspace-frame.tsx",
+      "exports": [
+        "Button",
+        "IconButton",
+        "FieldRow",
+        "Panel",
+        "PanelHeader",
+        "PanelBody",
+        "Toolbar",
+        "TableFrame",
+        "EmptyState",
+        "Badge",
+        "TabBar"
+      ],
+      "layer": "composition",
+      "states": [
+        "default",
+        "compact",
+        "loading",
+        "disabled",
+        "required",
+        "empty",
+        "keyboard",
+        "horizontal-overflow"
+      ],
+      "businessAction": "所有业务读写由宿主回调执行，loading仅控制按钮展示和禁用。required标记不替代原生输入约束；TabBar返回宿主提供的key，组件不生成业务身份。"
+    },
+    {
+      "name": "mogl-input-controls",
+      "title": "基础输入与选择",
+      "description": "组合文本、多行文本、下拉、复选框、开关和加载状态，字段状态由宿主持有。",
+      "source": "examples/input-controls.tsx",
+      "exports": ["Input", "Textarea", "Select", "SelectProps", "SelectOption", "Checkbox", "Switch", "Spinner", "Button", "ButtonProps", "FieldRow"],
+      "layer": "composition",
+      "states": ["default", "controlled", "disabled", "loading", "selected", "indeterminate"],
+      "businessAction": "输入和选择只更新宿主状态，提交时通过onSave交回宿主；Checkbox可能返回indeterminate，调用方应按业务处理。"
+    },
+    {
+      "name": "mogl-overlay-controls",
+      "title": "对话框、菜单与浮层",
+      "description": "使用 Radix 原语组合对话框、菜单和受控浮层，复用共享 Portal、焦点与键盘行为。",
+      "source": "examples/overlay-controls.tsx",
+      "exports": ["Dialog", "DialogTrigger", "DialogClose", "DialogContent", "Menu", "MenuTrigger", "MenuContent", "MenuItem", "MenuCheckboxItem", "MenuSeparator", "MenuSub", "MenuSubTrigger", "MenuSubContent", "Popover", "PopoverAnchor", "PopoverContent", "Button"],
+      "layer": "composition",
+      "states": ["open", "closed", "checked", "unchecked", "keyboard", "disabled"],
+      "businessAction": "菜单的onSelect和对话框内操作由宿主处理；PopoverAnchor只提供定位，打开状态需要调用方控制。"
+    },
+    {
+      "name": "mogl-atomic-tabs",
+      "title": "原子页签",
+      "description": "将 Tabs、列表、触发器和内容按需组合，支持受控状态与禁用页签。",
+      "source": "examples/atomic-tabs.tsx",
+      "exports": ["Tabs", "TabsList", "TabsTrigger", "TabsContent", "TabItem"],
+      "layer": "atom",
+      "states": ["selected", "unselected", "disabled", "keyboard"],
+      "businessAction": "onValueChange返回调用方定义的页签值；组件不执行导航或业务写入。"
+    },
+    {
+      "name": "mogl-provider-context",
+      "title": "UI 上下文与浮层作用域",
+      "description": "应用级 Provider 提供通知与 Portal，局部上下文管理浮层外观、嵌套深度和表单密度。",
+      "source": "examples/provider-context.tsx",
+      "exports": ["UIProvider", "FeedbackProvider", "createFeedbackService", "OverlayAppearance", "OverlayDepth", "FormDensity", "useOverlayAppearance", "useOverlayDepth", "useOverlayZIndex", "usePortalContainer", "cx"],
+      "layer": "composition",
+      "states": ["default-portal", "custom-portal", "nested-overlay", "local-appearance", "compact-form"],
+      "businessAction": "UIProvider已包含FeedbackProvider；独立服务需由宿主连接呈现层并管理生命周期，不直接执行业务命令。"
+    },
+    {
+      "name": "mogl-records-and-status",
+      "title": "保存状态、向量与虚拟列表",
+      "description": "展示保存状态、提交向量字段并以稳定键渲染定高虚拟列表。",
+      "source": "examples/records-and-status.tsx",
+      "exports": ["SaveStatus", "VectorField", "VirtualList"],
+      "layer": "composition",
+      "states": ["saved", "dirty", "saving", "conflict", "failed", "empty", "keyboard"],
+      "businessAction": "向量修改通过onValueCommit交给宿主；列表使用调用方提供的稳定键和固定行高，保存状态由宿主提供。"
+    }
+  ]
+}

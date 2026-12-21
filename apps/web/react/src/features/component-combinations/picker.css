@@ -1,0 +1,23 @@
+.combination-picker { display: grid; gap: var(--mogl-space-3); }
+.combination-picker > p { margin: 0; font-size: var(--mogl-font-small); }
+.combination-drafts { display: grid; gap: var(--mogl-space-2); padding: var(--mogl-space-2); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }
+.combination-drafts h3 { margin: 0; font-size: var(--mogl-font-small); }
+.combination-drafts ul { display: grid; gap: var(--mogl-space-1); margin: 0; padding: 0; list-style: none; }
+.combination-draft-name { display: flex; align-items: center; justify-content: space-between; gap: var(--mogl-space-2); }
+.combination-draft-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combination-drafts form { display: grid; gap: var(--mogl-space-1); }
+.combination-drafts form > div { display: flex; gap: var(--mogl-space-1); }
+.combination-picker-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mogl-space-2); }
+.combination-picker[data-library-view=list] .combination-picker-list { grid-template-columns: minmax(0, 1fr); }
+.combination-picker[data-library-view=list] .combination-picker-card { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; }
+.combination-picker[data-library-view=list] .combination-picker-card .screen-library-thumbnail,
+.combination-picker[data-library-view=list] .combination-picker-card > svg { grid-row: span 3; }
+.combination-picker[data-library-view=list] .combination-picker-description,
+.combination-picker[data-library-view=list] .combination-picker-meta { grid-column: 2 / -1; }
+.combination-picker-card > .screen-library-thumbnail { height: 72px; }
+.combination-picker-card { display: grid; gap: var(--mogl-space-2); min-width: 0; width: 100%; padding: var(--mogl-space-3); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); background: var(--mogl-surface); color: var(--mogl-text); text-align: left; cursor: grab; }
+.combination-picker-card:hover { border-color: var(--mogl-accent); background: var(--mogl-surface-hover); }
+.combination-picker-title, .combination-picker-meta { display: flex; justify-content: space-between; align-items: center; gap: var(--mogl-space-2); }
+.combination-picker-title strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combination-picker-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--mogl-text-muted); font-size: var(--mogl-font-small); }
+.combination-picker-meta { font-size: var(--mogl-font-small); color: var(--mogl-text-muted); }

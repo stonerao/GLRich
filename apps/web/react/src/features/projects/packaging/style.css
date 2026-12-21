@@ -1,0 +1,38 @@
+.mogl-dialog.package-dialog {
+    width: min(680px, calc(100vw - 40px));
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+}
+.package-steps {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--mogl-space-4);
+    color: var(--mogl-text-secondary);
+    border-bottom: 1px solid var(--mogl-border);
+}
+.package-steps li { flex: 1; padding: var(--mogl-space-2) 0; text-align: center; border-bottom: 2px solid transparent; }
+.package-steps [aria-current] { color: var(--mogl-accent); border-color: currentColor; font-weight: 600; }
+.package-body {
+    max-height: max(200px, calc(100dvh - 336px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    gap: var(--mogl-space-3);
+    padding: 3px;
+}
+.package-body :is(p, ul, .mogl-form-field) { margin: 0; min-width: 0; }
+.package-fields { display: grid; grid-template-columns: minmax(0, 1fr) 156px; gap: var(--mogl-space-3); align-items: start; }
+.package-body :is(.mogl-select-trigger, .mogl-input) { width: 100%; }
+.package-open, .package-source-head, .package-progress { display: flex; align-items: center; gap: var(--mogl-space-2); }
+.package-warning { font-size: var(--mogl-font-small); color: var(--mogl-warning); }
+.package-source-head strong, .package-dialog .dialog-actions [data-variant="ghost"] { margin-right: auto; }
+.package-source { display: grid; gap: var(--mogl-space-2); padding-top: var(--mogl-space-3); border-top: 1px solid var(--mogl-border); }
+.package-source details { font-size: var(--mogl-font-small); color: var(--mogl-text-secondary); }
+.package-source summary { cursor: pointer; }
+.package-summary { margin: 0; }
+.package-summary > div { display: flex; justify-content: space-between; gap: var(--mogl-space-2); padding: var(--mogl-space-2) 0; border-bottom: 1px solid var(--mogl-border); }
+.package-summary dt { color: var(--mogl-text-secondary); }
+.package-progress { flex-wrap: wrap; }
+.package-progress progress { width: 100%; accent-color: var(--mogl-accent); }
+.package-dialog .dialog-actions { flex-wrap: wrap; }

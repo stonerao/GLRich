@@ -1,0 +1,23 @@
+.parameter-value { display: grid; gap: 12px; }
+.parameter-tree-field > div:first-child { display: flex; align-items: center; gap: 4px; }
+.parameter-tree-field .mogl-input { min-width: 0; }
+.parameter-tree-selected { font-size: 11px; color: var(--mogl-text-secondary); overflow-wrap: anywhere; margin: 6px 0 0; }
+.parameter-tree-dialog { width: min(760px, calc(100vw - 48px)); max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
+.parameter-tree { min-height: 160px; max-height: 580px; overflow: auto; overscroll-behavior: contain; padding: 4px 0; list-style: none; }
+.parameter-tree ul { list-style: none; padding-left: 20px; }
+.parameter-tree-line { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.parameter-tree-group { font-size: 12px; font-weight: 600; }
+.parameter-tree-spacer { width: 28px; flex-shrink: 0; }
+.parameter-tree-choice { display: flex; flex: 1; min-width: 0; height: auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; white-space: normal; padding: 8px; }
+.parameter-tree-choice small { font-size: 11px; font-weight: 400; color: var(--mogl-text-secondary); overflow-wrap: anywhere; }
+.parameter-tree-choice[aria-pressed="true"] { outline: 1px solid var(--mogl-accent); }
+.parameter-tree-actions { display: flex; align-items: center; gap: 8px; }
+.parameter-tree-actions > span { margin-right: auto; }
+.parameter-transforms { display: grid; gap: 12px; border: 1px solid var(--mogl-border); border-radius: 6px; padding: 12px; }
+.parameter-transforms p { margin: 0; font-size: 12px; }
+.parameter-transforms header, .parameter-transform-add, .parameter-transform-order { display: flex; align-items: center; gap: 8px; }
+.parameter-transforms header > strong { margin-right: auto; font-size: 12px; }
+.parameter-transform-add { flex-wrap: wrap; }
+.parameter-transform-step { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--mogl-border); }
+.parameter-transform-order { justify-content: flex-end; }
+.parameter-transform-preview { overflow-wrap: anywhere; }

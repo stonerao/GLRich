@@ -1,0 +1,24 @@
+.mogl-dialog.modeling-dialog { width: min(1180px, 94vw); max-height: 94vh; overflow: auto; }
+.modeling-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.modeling-brief, .modeling-result { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--mogl-border); border-radius: 8px; background: var(--mogl-surface); }
+.modeling-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.modeling-heading h3, .modeling-brief p, .modeling-result p { margin: 0; }
+.modeling-heading h3 { margin-top: 4px; overflow-wrap: anywhere; }
+.modeling-brief p, .modeling-result p { line-height: 1.5; }
+.modeling-result progress { width: 100%; }
+.modeling-empty { display: grid; align-content: center; gap: 8px; min-height: 240px; text-align: center; }
+.modeling-references { display: grid; gap: 8px; }
+.modeling-reference-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.modeling-reference-list li { display: grid; gap: 4px; width: 112px; min-width: 0; }
+.modeling-reference-list img { width: 100%; height: 80px; object-fit: contain; background: var(--mogl-surface); border: 1px solid var(--mogl-border); border-radius: 4px; }
+.modeling-reference-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modeling-preview { display: block; width: 100%; max-height: 280px; object-fit: contain; }
+.modeling-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.modeling-metrics div { display: grid; gap: 4px; }
+.modeling-metrics dt { color: var(--mogl-text-secondary); }
+.modeling-metrics dd { margin: 0; overflow-wrap: anywhere; }
+.modeling-refine, .modeling-footer, .modeling-footer > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.modeling-refine input { flex: 1; min-width: 180px; }
+.modeling-footer { justify-content: space-between; margin-top: 20px; }
+@media (max-width: 800px) { .modeling-layout { grid-template-columns: 1fr; } .modeling-empty { min-height: 120px; } }
+@media (max-width: 480px) { .modeling-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,37 @@
+import { useEffect, useState } from 'react';
+import { record, type DataRecord } from '@w3d/screen-core';
+import { Button, Checkbox, CommitTextField, Select, Spinner } from '@w3d/ui';
+import { executeAccess, type AccessParameter, type AccessResult, type ParameterOption } from '../../../../api/data-access';
+import { ParameterValue } from '../../models/Parameters';
+import { useResource } from '../../useResource';
+import { controlValue } from './resolve';
+
+function OptionValues({ parameter, options, value, change, disabled }: { parameter: AccessParameter; options: ParameterOption[]; value: unknown; change: (value: unknown) => void; disabled?: boolean }) {
+    const [search, setSearch] = useState(''), chosen = options.findIndex(option => Object.is(option.value, value)), multiple = parameter.controlType === 'multi-select';
+    if (!multiple) return <div className="access-actions"><Select label={parameter.name + '选项'} value={chosen >= 0 ? 'option:' + chosen : 'current'} disabled={disabled} options={[...(chosen < 0 ? [{ value: 'current', label: value === null || value === undefined || value === '' ? '请选择' : '当前值：' + String(value) }] : []), ...options.map((option, index) => ({ value: 'option:' + index, label: option.label }))]} onValueChange={key => { if (key.startsWith('option:')) change(options[Number(key.slice(7))].value); }} /><Button size="sm" disabled={disabled} onClick={() => change(null)}>清空</Button></div>;
+    const values = controlValue(parameter, value) as unknown[] || [];
+    return <details className="parameter-multi"><summary>已选 {values.length} 项</summary><CommitTextField label={parameter.name + '筛选选项'} value={search} onValueCommit={setSearch} disabled={disabled} /><div className="parameter-option-list">{options.filter(option => option.label.toLowerCase().includes(search.toLowerCase())).map((option, index) => <label key={index}><Checkbox aria-label={parameter.name + '选择 ' + option.label} disabled={disabled} checked={values.some(value => Object.is(value, option.value))} onCheckedChange={checked => change(checked === true ? [...values, option.value] : values.filter(value => !Object.is(value, option.value)))} />{option.label}</label>)}</div><Button size="sm" disabled={disabled} onClick={() => change([])}>清空选项</Button></details>;
+}
+export function ParameterControl({ parameter, value, change, parameters = {}, disabled, liveOptions = false, loadOptions, optionsOwner, optionDependencies, reconcileOptions = false }: { parameter: AccessParameter; value: unknown; change: (value: unknown) => void; parameters?: DataRecord; disabled?: boolean; liveOptions?: boolean; loadOptions?: (code: string, parameters: DataRecord, signal: AbortSignal) => Promise<AccessResult>; optionsOwner?: object; optionDependencies?: DataRecord; reconcileOptions?: boolean }) {
+    const dynamic = parameter.optionSource === 'data-access' && Boolean(parameter.optionAccessCode), [refresh, reload] = useState(0), query = JSON.stringify([parameter.optionAccessCode, optionDependencies || parameters, parameter.optionLabelField, parameter.optionValueField, parameter.dependsOn, refresh]), [paging, setPaging] = useState<{ query: string; owner?: object; page: number }>({ query: '', owner: optionsOwner, page: 1 }), page = paging.query === query && paging.owner === optionsOwner ? paging.page : 1;
+    const loaded = useResource(query + ':' + page, async signal => {
+        const inputs = { ...parameters, page, pageSize: 1000 };
+        const result = await (loadOptions ? loadOptions(parameter.optionAccessCode!, inputs, signal) : executeAccess(parameter.optionAccessCode!, inputs, undefined, signal)), payload = result.data, object = record(payload);
+        const rows: unknown[] = Array.isArray(payload) ? payload : ['source', 'list', 'rows', 'records'].map(key => object[key]).find(Array.isArray) as unknown[] || (Array.isArray(result.rawData) ? result.rawData : []);
+        return { options: rows.map(record).flatMap(row => { const label = row[parameter.optionLabelField || 'label'], value = row[parameter.optionValueField || 'value']; if (label === undefined && value === undefined) return []; const selected = value === undefined ? label : value; if (!['string', 'number', 'boolean'].includes(typeof selected) && selected !== null) return []; return [{ label: String(label ?? selected ?? ''), value: selected as ParameterOption['value'] }]; }), total: result.total, count: rows.length };
+    }, dynamic && liveOptions, optionsOwner);
+    useEffect(() => {
+        const result = loaded.data;
+        if (!reconcileOptions || disabled || !dynamic || !liveOptions || loaded.loading || loaded.error || !result || page !== 1 || (result.total !== undefined ? result.total > result.count : result.count >= 1000)) return;
+        const allowed = new Set(result.options.map(option => option.value));
+        if (parameter.controlType === 'multi-select') {
+            const selected = controlValue(parameter, value) as unknown[] || [], next = selected.filter(item => allowed.has(item as ParameterOption['value']));
+            if (JSON.stringify(next) !== JSON.stringify(selected)) change(next);
+        } else if (value !== undefined && value !== null && value !== '' && !allowed.has(value as ParameterOption['value'])) change('');
+    }, [loaded.data, loaded.loading, loaded.error, reconcileOptions, disabled, dynamic, liveOptions, page, value, parameter.controlType]);
+    const type = parameter.controlType;
+    if (type === 'select' || type === 'multi-select') return <div>{loaded.loading && <Spinner label={'读取' + parameter.name + '的选项'} />}{loaded.error ? <p className="form-error" role="alert">{loaded.error}<Button size="sm" onClick={loaded.reload}>重试选项</Button></p> : <OptionValues parameter={parameter} options={dynamic ? loaded.data?.options || [] : parameter.options || []} value={value} disabled={disabled || dynamic && loaded.loading} change={change} />}
+        {dynamic && <div className="access-actions"><span className="muted">{!liveOptions ? '运行预览时从接入加载选项' : loaded.data ? '候选第 ' + page + ' 页 · ' + loaded.data.count + ' 项' + (loaded.data.total !== undefined ? ' / 共 ' + loaded.data.total + ' 条' : '') : '选项来自 ' + parameter.optionAccessCode}</span>{liveOptions && <><Button size="sm" disabled={loaded.loading} onClick={() => reload(value => value + 1)}>刷新选项</Button><Button size="sm" disabled={loaded.loading || page === 1} onClick={() => setPaging({ query, owner: optionsOwner, page: page - 1 })}>上一页选项</Button><Button size="sm" disabled={loaded.loading || !loaded.data || (loaded.data.total !== undefined ? page * 1000 >= loaded.data.total : loaded.data.count < 1000)} onClick={() => setPaging({ query, owner: optionsOwner, page: page + 1 })}>下一页选项</Button></>}</div>}</div>;
+    if (type === 'date-range') { const range = controlValue(parameter, value) as unknown[] | null; return <div className="parameter-date-range"><ParameterValue label={parameter.name + '开始日期'} value={range?.[0] ?? null} type="DATE" disabled={disabled} change={start => change(start === null && range?.[1] == null ? null : [start, range?.[1] ?? null])} /><span>至</span><ParameterValue label={parameter.name + '结束日期'} value={range?.[1] ?? null} type="DATE" disabled={disabled} change={end => change(end === null && range?.[0] == null ? null : [range?.[0] ?? null, end])} /></div>; }
+    return <ParameterValue label={parameter.name + '参数值'} value={value} type={type === 'number' ? 'NUMBER' : type === 'switch' ? 'BOOLEAN' : type === 'date' ? 'DATE' : parameter.type} disabled={disabled} change={change} />;
+}

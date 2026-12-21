@@ -1,0 +1,121 @@
+.screen-svg3d { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.screen-svg3d-surface { position: absolute; inset: 0; }
+.screen-svg3d-surface[data-map-background] { background: linear-gradient(to bottom, #0a0e27, #1a1e3e); }
+.screen-svg3d-surface > canvas { display: block; width: 100%; height: 100%; }
+.screen-svg3d-surface[data-map-base]::before {
+    content: ''; position: absolute; inset: auto 9% 12%; height: 36%; border-radius: 50%; pointer-events: none;
+    border: 1px solid #4aa7ee65; box-shadow: inset 0 0 40px #298bd841, 0 0 26px #2479d04a;
+    background: radial-gradient(ellipse, #308bdf20 45%, #3a9dff25 61%, transparent 64%, #54b6f63d 70%, transparent 72%);
+}
+.screen-svg3d-surface[data-map-base] > canvas { position: relative; }
+.screen-svg3d-surface .map-label {
+    --label-scale-x: var(--screen-total-scale-x, 1);
+    --label-scale-y: var(--screen-total-scale-y, 1);
+    --svg-map-label-size: calc(var(--svg-map-font-pixels) * 1px / var(--label-scale-y));
+    user-select: none;
+}
+.screen-svg3d-surface[data-font-size-mode="responsive"] .map-label {
+    --svg-map-label-size: min(
+        calc(100cqw / var(--svg-map-design-width) * var(--svg-map-font-pixels) * var(--label-scale-x) / var(--label-scale-y)),
+        calc(100cqh / var(--svg-map-design-height) * var(--svg-map-font-pixels))
+    );
+}
+/* 只校正字形的宽高比，区域锚点仍由 CSS2DRenderer 定位。 */
+.screen-svg3d-surface .map-label > span {
+    display: block;
+    transform: scaleX(calc(var(--label-scale-y) / var(--label-scale-x)));
+}
+.screen-svg3d-path { position: absolute; display: flex; gap: 4px; max-width: 100%; z-index: 12; }
+.screen-svg3d-path button { color: inherit; font-size: inherit; }
+.screen-svg3d-tooltip {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 14;
+    display: grid;
+    gap: 4px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(180px, 100%);
+    max-height: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    background: #12212eed;
+    color: #edf6ff;
+    border: 1px solid #658296;
+    border-radius: 4px;
+    pointer-events: none;
+}
+.screen-svg3d-region {
+    --region-inset: min(var(--mogl-space-3), 4%);
+    position: absolute;
+    z-index: 12;
+    inset: auto auto var(--region-inset) var(--region-inset);
+    box-sizing: border-box;
+    inline-size: min(248px, calc(100% - 2 * var(--region-inset)));
+    display: flex;
+    align-items: center;
+    gap: var(--mogl-space-1);
+    padding: var(--mogl-space-1);
+    background: var(--mogl-surface);
+    border: 1px solid var(--mogl-border);
+    border-radius: var(--mogl-radius-panel);
+    box-shadow: 0 2px 10px #08132440;
+    container-type: inline-size;
+}
+.screen-svg3d-region .mogl-select-trigger, .screen-svg3d-region .mogl-button {
+    block-size: var(--mogl-control-small);
+    padding-inline: var(--mogl-space-2);
+    font: 500 var(--mogl-font-size)/1 var(--mogl-font);
+}
+.screen-svg3d-region .mogl-select-trigger { flex: 1 1 0; }
+.screen-svg3d-region .mogl-select-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen-svg3d-region .mogl-select-trigger > span:last-child { display: inline-flex; flex: none; }
+.screen-svg3d-region .mogl-select-trigger[data-state="open"] { border-color: var(--mogl-accent); background: var(--mogl-surface-hover); }
+.screen-svg3d-region .mogl-button { flex: none; gap: var(--mogl-space-1); }
+.screen-svg3d-region .mogl-button:hover:not(:disabled) { background: color-mix(in srgb, var(--mogl-accent) 90%, var(--mogl-accent-ink)); }
+.screen-svg3d-region .mogl-button:disabled { background: var(--mogl-bg); color: var(--mogl-text); border-color: var(--mogl-border); opacity: .65; }
+.screen-svg3d-region :is(.mogl-select-trigger, .mogl-button):focus-visible { outline-offset: -2px; }
+.screen-svg3d-region .mogl-button:not(:disabled):focus-visible { outline-color: var(--mogl-accent-ink); }
+@container (max-width: 148px) {
+    .screen-svg3d-drill-label { display: none; }
+}
+.screen-svg3d-status, .screen-svg3d-error { position: absolute; z-index: 15; bottom: 0; left: 0; right: 0; margin: 0; padding: 8px 12px; background: #12212eed; color: #edf6ff; font-size: 12px; }
+.screen-svg3d-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-height: 40%; overflow-y: auto; overscroll-behavior: contain; }
+.mogl-dialog.svg3d-settings-dialog { width: min(1280px, calc(100vw - 48px)); height: min(880px, calc(100dvh - 48px)); display: flex; flex-direction: column; }
+.svg3d-settings-dialog > fieldset { flex: 1; min-height: 0; min-width: 0; border: 0; padding: 0; margin: 0; }
+.svg3d-settings-dialog > fieldset > div { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.svg3d-settings-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); gap: 20px; flex: 1; min-height: 0; margin-top: 16px; }
+.svg3d-settings-preview { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.svg3d-settings-preview > .screen-settings-preview-body { display: flex; flex-direction: column; flex: 1; gap: var(--mogl-space-2); }
+.svg3d-settings-preview .svg3d-preview-surface {
+    flex: 1;
+    min-height: 240px;
+    overflow: hidden;
+    background: repeating-conic-gradient(#101d2b 0% 25%, #1a2a3d 0% 50%) 0 0 / 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.svg3d-preview-surface > .chart-style-preview-surface { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.svg3d-preview-surface .chart-style-preview-native { position: absolute; transform-origin: 0 0; }
+.svg3d-settings-fields { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-right: 8px; }
+.svg3d-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.svg3d-source { width: 100%; min-height: 120px; resize: vertical; }
+.svg3d-layer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.svg3d-layer-row[aria-current="true"] { border-left: 2px solid var(--accent); padding-left: 8px; }
+.svg3d-measures { display: grid; gap: 8px; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; }
+.svg3d-measures label { display: flex; align-items: center; gap: 8px; }
+.svg3d-data-preview { max-height: 200px; overflow: auto; overscroll-behavior: contain; margin-top: 12px; }
+.svg3d-data-preview table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.svg3d-data-preview caption { padding: 4px 8px 8px; text-align: left; }
+.svg3d-data-preview th, .svg3d-data-preview td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.svg3d-data-schema { max-height: none; }
+.svg3d-data-schema td:last-child { white-space: normal; }
+.svg3d-data-schema code { display: block; font-weight: normal; }
+.svg3d-schema-details { margin: 12px 0; }
+.svg3d-schema-details summary { width: fit-content; cursor: pointer; }
+.svg3d-label-editor { display: grid; gap: 8px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.svg3d-model-query { display: grid; gap: 12px; }
+.svg3d-model-query h4 { margin: 8px 0 0; }
+.svg3d-query-row { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 900px) { .svg3d-settings-columns { grid-template-columns: 1fr; overflow-y: auto; overscroll-behavior: contain; } .svg3d-settings-preview { min-height: 300px; } .svg3d-settings-fields { overflow: visible; } }

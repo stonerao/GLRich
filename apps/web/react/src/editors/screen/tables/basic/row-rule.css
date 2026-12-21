@@ -1,0 +1,5 @@
+.screen-table-rule-node{display:flex;flex-direction:column;gap:var(--mogl-space-2);min-width:0;}
+.screen-table-rule-group{display:flex;flex-direction:column;align-items:stretch;gap:var(--mogl-space-2);padding-left:var(--mogl-space-2);border-left:1px solid var(--mogl-border);}
+.screen-table-rule-branch{display:flex;flex-direction:column;gap:var(--mogl-space-2);min-width:0;margin:0;padding:var(--mogl-space-2);border:1px solid var(--mogl-border);border-radius:var(--mogl-radius-panel);}
+.screen-table-rule-branch legend{padding:0 var(--mogl-space-1);color:var(--mogl-text-muted);}
+.screen-table-rule-branch>.mogl-button{align-self:flex-start;}

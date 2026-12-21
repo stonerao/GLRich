@@ -1,0 +1,63 @@
+@property --w3d-scrollbar-visibility {
+    syntax: 'visible | hidden';
+    inherits: false;
+    initial-value: visible;
+}
+
+@layer w3d-scrollbars {
+    /* 滚动仍由浏览器完成，只移除占位的轨道和预留宽度。 */
+    :root[data-w3d-overlay-scrollbars],
+    :root[data-w3d-overlay-scrollbars] :where(*):not(select) {
+        scrollbar-width: none !important;
+        scrollbar-gutter: auto !important;
+    }
+}
+
+:where(.n-scrollbar-container, [data-radix-select-viewport]) {
+    --w3d-scrollbar-visibility: hidden;
+}
+
+.w3d-scrollbar-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.w3d-scrollbar {
+    position: absolute;
+    pointer-events: none;
+}
+
+.w3d-scrollbar--x { height: 10px; }
+.w3d-scrollbar--y { width: 10px; }
+
+.w3d-scrollbar > div {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--mogl-text-muted, #8793a0) padding-box;
+    opacity: .65;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+
+.w3d-scrollbar > div:hover,
+.w3d-scrollbar > div[data-dragging] { opacity: 1; }
+.w3d-scrollbar > div[data-dragging] { cursor: grabbing; }
+
+@media (forced-colors: active) {
+    .w3d-scrollbar > div { forced-color-adjust: none; background-color: ButtonText; opacity: 1; }
+}

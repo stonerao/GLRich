@@ -1,0 +1,11 @@
+.screen-page-tabs { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; min-width: 0; min-height: 36px; border-top: 1px solid var(--mogl-border); background: var(--mogl-surface); }
+.screen-page-tabs-root { min-width: 0; flex: 1 1 120px; }
+.screen-page-tabs-list.mogl-tabs-list { overflow-x: auto; overflow-y: hidden; border: 0; scrollbar-width: thin; }
+.screen-page-tab { display: flex; align-items: center; flex: 0 0 auto; min-width: 0; max-width: 220px; }
+.screen-page-tab .mogl-tabs-trigger { display: flex; align-items: center; gap: 5px; min-width: 0; height: 35px; padding-inline: 10px 3px; white-space: nowrap; }
+.screen-page-tab .mogl-tabs-trigger span { overflow: hidden; text-overflow: ellipsis; }
+.screen-page-tab .mogl-tabs-trigger small { flex: none; color: var(--mogl-text-muted); font-size: 10px; }
+.screen-page-tab .mogl-icon-button { flex: none; }
+.screen-page-auto-save { flex: none; padding-inline: 8px; color: var(--mogl-text-muted); font-size: 10px; white-space: nowrap; }
+.screen-page-tabs-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; max-width: 100%; margin-inline-start: auto; }
+.screen-page-tabs-actions > .mogl-button { flex: none; margin-inline: 4px; white-space: nowrap; }

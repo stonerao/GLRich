@@ -1,0 +1,31 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Button, EmptyState, Spinner } from '@w3d/ui';
+import { createComponentMetadata } from '@w3d/components/catalog';
+import type { W3DSession } from '../../core/index.js';
+import { componentDocs, componentExample, componentsExample, configEntries, configFields, coreExample, defaultSdkDownloads, documentationMethods, editorExample, type SdkDownloadLinks } from './model.js';
+
+const baseDocs = [{ id: 'overview', title: '总览', description: '三维 SDK 结构' }, { id: 'core', title: '@w3d/core', description: '场景与运行时' }, { id: 'components', title: '@w3d/components', description: '组件能力' }, { id: 'editor', title: 'React Editor API', description: '编辑器操控' }, { id: 'download', title: 'SDK 下载', description: '已发布 2.0.0 包' }];
+function Entries({ rows }: { rows: { key: string; value: string }[] }) { return rows.length ? <dl className="w3dr-sdk-entries">{rows.map(row => <div key={row.key}><dt>{row.key}</dt><dd><code>{row.value}</code></dd></div>)}</dl> : <p>无配置项</p>; }
+export function SdkDocsPanel({ session, downloads = defaultSdkDownloads }: { session: W3DSession; downloads?: SdkDownloadLinks }) {
+    const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot), selected = snapshot.document.components.find(item => item.id === snapshot.selection), previous = useRef(selected?.id);
+    const [active, setActive] = useState(selected ? 'current' : 'overview'), [retry, setRetry] = useState(0), [methodState, setMethodState] = useState<{ type: string; methods?: Awaited<ReturnType<typeof documentationMethods>>; error?: string } | null>(null);
+    useEffect(() => { if (selected?.id && selected.id !== previous.current) setActive('current'); else if (!selected) setActive(value => value === 'current' ? 'overview' : value); previous.current = selected?.id; }, [selected?.id]);
+    const type = active === 'current' ? selected?.type || '' : active.startsWith('component:') ? active.slice('component:'.length) : '', metadata = createComponentMetadata(type), ready = methodState?.type === type;
+    useEffect(() => { if (!type) return; let current = true; setMethodState(null); documentationMethods(type).then(methods => { if (current) setMethodState({ type, methods }); }).catch((reason: unknown) => { if (current) setMethodState({ type, error: reason instanceof Error ? reason.message : '读取公开方法失败' }); }); return () => { current = false; }; }, [type, retry]);
+    const methods = ready ? methodState.methods : undefined, error = ready ? methodState.error : undefined, shownMethods = active === 'current' ? methods?.slice(0, 8) : methods, fields = configFields(metadata?.configSchema);
+    const base = selected ? [baseDocs[0], { id: 'current', title: '当前组件', description: createComponentMetadata(selected.type)?.displayName || selected.name || selected.type }, ...baseDocs.slice(1)] : baseDocs;
+    const title = metadata?.displayName || (active === 'current' ? selected?.name : type) || '组件', description = metadata?.description || '通过公开 SDK 更新配置、写入数据或调用组件方法。';
+    return <div className="w3dr-sdk-docs"><nav className="w3dr-sdk-nav" aria-label="SDK 文档栏目"><h3>基础文档</h3>{base.map(item => <Button key={item.id} variant="ghost" aria-current={active === item.id ? 'page' : undefined} onClick={() => setActive(item.id)}><strong>{item.title}</strong><small>{item.description}</small></Button>)}<h3>组件文档 {componentDocs.length}</h3>{componentDocs.map(item => <Button key={item.type} variant="ghost" aria-current={active === 'component:' + item.type ? 'page' : undefined} onClick={() => setActive('component:' + item.type)}><strong>{item.metadata?.displayName || item.type}</strong><small>{item.type}</small></Button>)}</nav>
+        <main className="w3dr-sdk-content" aria-live="polite">
+            {active === 'overview' ? <><h3>三维核心与编辑能力</h3><p>用公开 SDK 创建场景、加载组件、绑定数据和调用组件方法。</p><dl className="w3dr-sdk-overview"><div><dt>核心运行时 · @w3d/core</dt><dd>场景、渲染器、相机、控制器、事件和资源管理。</dd></div><div><dt>组件能力 · @w3d/components</dt><dd>模型、GeoJSON、热力图、标签、点位、天气和后期组件。</dd></div><div><dt>编辑器控制 · React Editor API</dt><dd>共享命令负责作者数据和撤销，SDK 方法驱动场景运行时。</dd></div></dl></>
+                : active === 'core' ? <><h3>@w3d/core</h3><p>Scene 初始化管理渲染器、相机、控制器和资源生命周期。</p><pre><code>{coreExample}</code></pre></>
+                : active === 'components' ? <><h3>@w3d/components</h3><p>通过场景注册组件类型，再以配置创建实例；不直接操作内部 Three.js 对象。</p><pre><code>{componentsExample}</code></pre></>
+                : active === 'editor' ? <><h3>React Editor API</h3><p>通过 createW3DSession 与 mountReactW3DEditor 挂载编辑器。作者修改走 execute，保存走宿主提供的 CAS 接口。</p><pre><code>{editorExample}</code></pre></>
+                : active === 'download' ? <><h3>SDK 下载</h3><p>以下是已有的 SDK 2.0.0 发布包，包含核心、组件库和基础类型声明。React 编辑器接入方式见「React Editor API」。</p><div className="w3dr-sdk-downloads"><a href={downloads.core} download>核心 SDK 2.0.0</a><a href={downloads.components} download>组件 SDK 2.0.0</a><a href={downloads.types} download>类型声明 2.0.0</a></div></>
+                : type ? <><header className="w3dr-sdk-heading"><h3>{title}</h3><code>{type}</code></header><p>{description}</p><div className="w3dr-sdk-grid"><section><h4>{active === 'current' ? '常用方法' : '公开方法'}</h4>{error ? <div role="alert"><p>{error}</p><Button onClick={() => setRetry(value => value + 1)}>重试读取方法</Button></div> : !shownMethods ? <Spinner label="读取公开方法" /> : shownMethods.length ? <dl className="w3dr-sdk-entries">{shownMethods.map(method => <div key={method.name}><dt>{method.title || method.name}</dt><dd><code>{method.name}</code></dd></div>)}</dl> : <p>暂无公开方法</p>}</section>
+                    <section><h4>{active === 'current' ? '当前配置' : '配置项'}</h4>{active === 'current' ? <Entries rows={configEntries(selected?.config).slice(0, 6)} /> : fields.length ? <dl className="w3dr-sdk-entries">{fields.map(field => <div key={field.key}><dt>{field.title}<small>{field.key}</small></dt><dd>{field.type}</dd></div>)}</dl> : <p>暂无配置项</p>}</section></div>
+                    {active !== 'current' && <section><h4>默认配置</h4><Entries rows={configEntries(metadata?.defaultConfig)} /></section>}<pre><code>{componentExample(type, active === 'current' ? selected?.id : undefined, shownMethods?.[0]?.name || 'show')}</code></pre></>
+                : <EmptyState title="未选中组件" description="选中结构树或画布中的组件后，可查看方法、当前配置和调用示例。" />}
+        </main>
+    </div>;
+}

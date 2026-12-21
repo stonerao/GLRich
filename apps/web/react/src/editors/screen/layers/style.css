@@ -1,0 +1,12 @@
+.screen-layer-tools { display: grid; gap: var(--mogl-space-2); margin-bottom: var(--mogl-space-3); }
+.screen-layer-meta { color: var(--mogl-text-muted); font-size: var(--mogl-font-small); }
+.screen-layer-filters { display: flex; flex-wrap: wrap; gap: var(--mogl-space-1); }
+.screen-layer-filters .mogl-button[aria-pressed=true], .screen-layer-filters .mogl-button[data-layer-filter] { color: var(--mogl-accent); background: var(--mogl-accent-subtle); }
+.screen-layer-level-menu { max-height: min(320px, var(--radix-dropdown-menu-content-available-height)); overflow: auto; overscroll-behavior: contain; }
+.screen-layer-section + .screen-layer-section { margin-top: var(--mogl-space-2); }
+.screen-layer-section-header { display: flex; align-items: center; gap: var(--mogl-space-1); border-bottom: 1px solid var(--mogl-border); }
+.screen-layer-section-title { display: flex; align-items: center; gap: var(--mogl-space-1); flex: 1; min-width: 0; padding: var(--mogl-space-2) 0; border: 0; background: transparent; color: var(--mogl-text-secondary); font: inherit; font-size: var(--mogl-font-small); text-align: left; cursor: pointer; }
+.screen-layer-section-title small { color: var(--mogl-text-muted); }
+.screen-layer-section-header .mogl-icon-button { flex-shrink: 0; }
+.screen-layer-section-header [aria-pressed=true], .screen-layer-section-header [aria-pressed=mixed] { color: var(--mogl-accent); }
+.screen-layer-dialog-actions { display: flex; justify-content: flex-end; gap: var(--mogl-space-2); margin-top: var(--mogl-space-4); }

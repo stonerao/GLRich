@@ -1,0 +1,3 @@
+.cli-w3d-runtime-overlay { position: fixed; z-index: 34; top: 12px; left: 12px; display: grid; gap: 6px; max-width: min(44rem, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+.cli-w3d-runtime-overlay:empty { display: none; }
+.cli-w3d-runtime { justify-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px; color: var(--mogl-text); background: var(--mogl-surface); border-radius: var(--mogl-radius); }

@@ -1,0 +1,12 @@
+import { useSyncExternalStore } from 'react';
+import { Badge, Button, Dialog, DialogContent, EmptyState, Textarea } from '@w3d/ui';
+import type { W3DRuntime } from '../../runtime/scene.js';
+import { RequestDetails } from './Request.js';
+import { transformJson as json } from './transform/state.js';
+
+const statuses: Record<string, string> = { idle: '尚未执行', loading: '请求中', ready: '数据就绪', applying: '调用组件方法', error: '执行失败', disconnected: '已断开', 'source-loading': '连接中', 'source-waiting': '已连接，等待消息', 'source-error': '连接失败' };
+const time = (value?: number | null) => value === null || value === undefined ? '—' : new Date(value).toLocaleString('zh-CN');
+export function DataSourceDiagnostics({ componentId, sourceId, runtime, onClose }: { componentId: string; sourceId: string; runtime: W3DRuntime; onClose(): void }) {
+    const manager = runtime.getDataBinding(), states = useSyncExternalStore(manager.subscribe, manager.getSnapshot), state = states.find(item => item.componentId === componentId && item.sourceId === sourceId);
+    return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent title="数据来源运行详情" description="显示当前场景实际执行的记录与最近有效数据；打开此窗口不会发起请求。" className="w3dr-data-request-dialog"><div className="w3dr-data-request-body">{!state ? <EmptyState title="来源已停用或移除" description="当前场景不再持有此来源的运行记录。" /> : <><Badge>{statuses[state.status] || state.status}</Badge><dl className="w3dr-data-diagnostics-metrics"><dt>尝试次数</dt><dd>{state.attempts || 0}</dd><dt>有效数据次数</dt><dd>{state.successes || 0}</dd><dt>开始时间</dt><dd>{time(state.startedAt)}</dd><dt>完成 / 最近消息</dt><dd>{time(state.finishedAt)}</dd><dt>本次请求 / 首消息耗时</dt><dd>{state.durationMs === null || state.durationMs === undefined ? '—' : state.durationMs + ' ms'}</dd><dt>最近有效数据</dt><dd>{time(state.updatedAt)}</dd></dl>{state.error && <p role="alert" className="w3dr-error">{state.error}；{state.updatedAt === null ? '尚无有效结果。' : '下方保留最近一次有效结果。'}</p>}{state.lastRequest ? <details open><summary>本次实际请求</summary><RequestDetails value={state.lastRequest} /></details> : <p className="w3dr-property-message">尚无请求构造记录。</p>}{state.updatedAt !== null && <><details><summary>最近有效原始数据</summary><Textarea aria-label="运行详情原始数据" readOnly rows={8} value={json(state.fullData ?? state.raw)} /></details><details><summary>最近有效转换结果</summary><Textarea aria-label="运行详情转换结果" readOnly rows={8} value={json(state.value)} /></details></>}</>}</div><div className="w3dr-dialog-actions"><Button onClick={onClose}>关闭运行详情</Button></div></DialogContent></Dialog>;
+}

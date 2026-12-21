@@ -1,0 +1,78 @@
+.screen-icon-renderer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.screen-icon-glyph {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+.screen-icon-glyph iconify-icon {
+    display: block;
+}
+.screen-icon-failed {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    border: 1px dashed currentColor;
+    font-size: 14px;
+}
+.screen-icon-loading {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+}
+.mogl-dialog.screen-icon-picker {
+    width: min(760px, 92vw);
+}
+.screen-icon-picker-tools {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 12px;
+}
+.screen-icon-picker > p {
+    font-size: 12px;
+    color: var(--mogl-text-secondary);
+}
+.screen-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 420px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.screen-icon-choice.mogl-button {
+    height: 72px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+.screen-icon-choice > span:last-child {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+}
+.screen-icon-choice[aria-pressed='true'] {
+    background: var(--mogl-surface-selected, #244554);
+}
+.screen-icon-picker-paging {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}

@@ -1,0 +1,26 @@
+.ai-model-panel { padding-top: 24px; }
+.ai-model-main p { margin: 0; color: var(--mogl-text-secondary); font-size: 13px; }
+.ai-model-count { color: var(--mogl-text-secondary); font-size: 13px; white-space: nowrap; }
+.ai-model-list { display: flex; flex-direction: column; gap: 12px; }
+.ai-model-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--mogl-border); border-radius: 8px; padding: 20px; }
+.ai-model-row[data-active=true] { border-color: var(--mogl-accent); }
+.ai-model-main { min-width: 0; overflow-wrap: anywhere; }
+.ai-model-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.ai-model-title h3 { margin: 0; font-size: 16px; }
+.ai-model-title span, .ai-model-main small { font-size: 12px; color: var(--mogl-text-secondary); }
+.ai-model-main small { display: block; margin-top: 8px; }
+.ai-model-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ai-model-row-actions { flex-shrink: 0; }
+.mogl-dialog.ai-model-editor { box-sizing: border-box; width: min(1100px, calc(100vw - 40px)); height: min(920px, calc(100dvh - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+.ai-model-editor > form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ai-model-editor fieldset { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 0; margin: 0; padding: 0 8px 0 0; }
+.ai-model-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.ai-model-key-field { display: flex; align-items: center; gap: 8px; }
+.ai-model-key-field input { flex: 1; min-width: 0; }
+.ai-model-modalities { margin-top: 24px; }
+.ai-model-modalities h3 { font-size: 14px; margin: 0 0 12px; }
+.ai-model-modalities label { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; }
+.ai-model-editor .muted { color: var(--mogl-text-secondary); font-size: 12px; line-height: 1.7; }
+.ai-model-result { padding: 16px; margin-top: 16px; border: 1px solid var(--mogl-border); border-radius: 8px; }
+@media(max-width:1000px) { .ai-model-row { align-items: start; flex-direction: column; } .ai-model-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .ai-model-fields { grid-template-columns: 1fr; } }

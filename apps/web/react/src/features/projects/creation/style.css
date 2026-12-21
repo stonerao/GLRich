@@ -1,0 +1,15 @@
+.mogl-dialog.project-create-dialog {
+    width: min(720px, calc(100vw - 40px));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.project-create-section { border: 0; padding: 0; margin: var(--mogl-space-3) 0; min-width: 0; }
+.project-create-section legend { color: var(--mogl-text); font-weight: 600; }
+.project-create-section > p { margin: var(--mogl-space-2) 0; }
+.project-create-size { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mogl-space-3); }
+.project-create-presets { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.project-create-profile { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) auto; align-items: end; gap: var(--mogl-space-2); margin-top: var(--mogl-space-3); }
+.project-create-profile .mogl-form-field { min-width: 0; margin: 0; }
+@media (max-width: 620px) { .project-create-profile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

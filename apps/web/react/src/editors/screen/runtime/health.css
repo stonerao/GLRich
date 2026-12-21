@@ -1,0 +1,28 @@
+.screen-render-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.screen-render-loading .mogl-spinner-status {
+    box-sizing: border-box;
+    max-width: 100%;
+    flex-direction: column;
+    padding: var(--mogl-space-2) var(--mogl-space-3);
+    border-radius: var(--mogl-radius);
+    background: var(--mogl-surface);
+    text-align: center;
+}
+
+.screen-render-loading .mogl-spinner {
+    width: 18px;
+    height: 18px;
+    color: var(--mogl-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen-render-loading .mogl-spinner { animation: none; }
+}

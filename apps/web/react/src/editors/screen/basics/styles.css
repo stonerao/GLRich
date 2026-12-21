@@ -1,0 +1,42 @@
+.screen-basic-section { padding-block: var(--mogl-space-3); border-bottom: 1px solid var(--mogl-border); }
+.screen-basic-section:first-child { padding-block-start: 0; }
+.screen-basic-section h3 { margin: 0 0 var(--mogl-space-3); font-size: var(--mogl-font-small); font-weight: 600; }
+.screen-basic-section .mogl-field-row { align-items: start; }
+.screen-basic-section textarea { width: 100%; min-height: 80px; resize: vertical; }
+.screen-basic-section > .mogl-button { margin-block: var(--mogl-space-2); }
+.screen-image-settings-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mogl-space-2);
+    margin-bottom: var(--mogl-space-3);
+}
+.screen-image-settings-header h3 { margin: 0; }
+.screen-image-settings-header .mogl-button {
+    color: var(--mogl-accent);
+    background: var(--mogl-accent-subtle);
+    border-color: color-mix(in srgb, var(--mogl-accent) 30%, var(--mogl-border));
+}
+.screen-image-settings-header .mogl-button:hover:not(:disabled) { border-color: var(--mogl-accent); }
+.screen-image-row, .screen-header-row { display: flex; align-items: center; gap: 4px; margin-bottom: var(--mogl-space-2); }
+.screen-image-row > input, .screen-header-row > input { min-width: 0; flex: 1; }
+.screen-basic-json-dialog { width: min(760px, calc(100vw - 32px)); }
+.screen-basic-placeholder { position: absolute; inset: 0; display: grid; place-content: center; padding: 12px; font-size: 12px; text-align: center; color: var(--mogl-text-secondary); }
+.screen-basic-warning { position: absolute; bottom: 4px; left: 4px; font-size: 10px; background: var(--mogl-bg); color: var(--mogl-warning); padding: 2px 4px; }
+.screen-image, .screen-iframe, .screen-video { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.screen-image img { display: block; width: 100%; height: 100%; }.screen-iframe iframe { border: 0; display: block; width: 100%; height: 100%; }
+@keyframes screen-image-blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes screen-image-bounce-x { from { transform: translateX(var(--bounce-start)); } to { transform: translateX(var(--bounce-end)); } }
+@keyframes screen-image-bounce-y { from { transform: translateY(var(--bounce-start)); } to { transform: translateY(var(--bounce-end)); } }
+@keyframes screen-image-rotate-cw { from { transform: rotateX(var(--image-tilt)) rotateZ(0deg); } to { transform: rotateX(var(--image-tilt)) rotateZ(360deg); } }
+@keyframes screen-image-rotate-ccw { from { transform: rotateX(var(--image-tilt)) rotateZ(0deg); } to { transform: rotateX(var(--image-tilt)) rotateZ(-360deg); } }
+.screen-media-player { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; background: #050b12; color: #e2ecf8; overflow: hidden; }
+.screen-media-player video, .screen-media-player canvas { display: block; width: 100%; height: 100%; }.screen-media-player [hidden] { display: none; }
+.screen-media-simulation { position: absolute; top: 8px; right: 8px; padding: 3px 6px; color: #ffdc82; background: #15283b; font-size: 12px; pointer-events: none; }
+.screen-media-state { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; background: rgb(5 11 18 / 72%); text-align: center; font-size: 12px; pointer-events: none; }.screen-media-state button { pointer-events: auto; }
+.screen-media-pause { position: absolute; bottom: 8px; right: 8px; opacity: 0; }.screen-media-player:hover .screen-media-pause, .screen-media-player:focus-within .screen-media-pause { opacity: 1; }
+.screen-media-start { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); }
+.screen-workspace .screen-component-content [data-runtime-control] { pointer-events: auto; }
+.screen-canvas-asset-error { position: sticky; bottom: 8px; left: 8px; color: var(--mogl-danger); background: var(--mogl-bg); font-size: var(--mogl-font-small); padding: 8px; }
+@media (prefers-reduced-motion: reduce) { .screen-text-barrage > span, .screen-text-paragraph-content, .screen-image img { animation: none !important; }.screen-carousel-track, .screen-carousel-slide { transition: none; } }

@@ -1,0 +1,32 @@
+{
+  "name": "@w3d/industrial",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Deterministic industrial session, simulation and business rules shared by SDK and server",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./alumina": {
+      "types": "./dist/alumina/index.d.ts",
+      "import": "./dist/alumina/index.js",
+      "require": "./dist/alumina/index.js",
+      "default": "./dist/alumina/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}

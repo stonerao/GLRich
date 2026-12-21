@@ -1,0 +1,1 @@
+export const MODEL_COMPLETE_RESULT_LIMIT = 10000;

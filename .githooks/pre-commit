@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+git diff --cached --name-only --diff-filter=ACMR | grep -Ei '(^|/)(\.env($|\.)|\.secrets/|\.npmrc$|ai-management\.config\.json)|\.(pem|key|pfx|p12|jks|keystore|dump|zip|bak)$' | grep -v '^services/editor-backend/\.env\.example$' && {
+    echo "请移除暂存区中的本地配置、凭据或备份。" >&2
+    exit 1
+}
+exec gitleaks git --pre-commit --staged --redact=100 --no-banner .

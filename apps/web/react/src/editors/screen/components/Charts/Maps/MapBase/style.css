@@ -1,0 +1,8 @@
+.screen-region-map { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.screen-region-map .screen-chart-frame, .screen-region-map .screen-chart { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.screen-region-map .screen-chart-frame { flex: 1; }
+.screen-region-map > p { margin: 0; padding: var(--mogl-space-3); font-size: var(--mogl-font-small); color: var(--mogl-text-secondary); }
+.screen-region-actions { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: var(--mogl-space-2); max-width: 100%; z-index: 2; font-size: var(--mogl-font-small); }
+.screen-region-actions .mogl-button { background: var(--mogl-surface); }
+.screen-region-notice { position: relative; flex: none; background: var(--mogl-surface); }
+.screen-region-data-row { display: grid; gap: var(--mogl-space-2); padding-block: var(--mogl-space-3); border-bottom: 1px solid var(--mogl-border); }

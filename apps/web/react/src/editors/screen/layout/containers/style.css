@@ -1,0 +1,23 @@
+.screen-interactive-container { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; box-sizing: border-box; background: var(--insight-bg); color: var(--insight-text); font: 13px 'Microsoft YaHei', sans-serif; }
+.screen-interactive-container__header { display: flex; align-items: center; justify-content: space-between; gap: var(--insight-gap); padding-inline: var(--insight-gap); border-bottom: 1px solid var(--insight-border); box-sizing: border-box; }
+.screen-interactive-container__header > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.screen-interactive-container .mogl-tabs-list { flex-shrink: 0; max-width: 75%; overflow-x: auto; background: var(--insight-surface); }
+.screen-interactive-container .mogl-tabs-trigger { color: var(--insight-muted); white-space: nowrap; padding: calc(var(--insight-gap) / 2) var(--insight-gap); }
+.screen-interactive-container .mogl-tabs-trigger[data-state='active'] { background: var(--insight-surface); color: var(--insight-accent); box-shadow: inset 0 -2px var(--insight-accent); }
+.screen-interactive-container__panel { margin: 0; padding: 0; }
+.screen-interactive-container__body { position: absolute; min-width: 0; min-height: 0; overscroll-behavior: contain; }
+.screen-workspace .screen-interactive-container__body > .screen-component, .screen-interactive-container [data-runtime-control] { pointer-events: auto; }
+.screen-interactive-container__empty { display: grid; place-items: center; height: 100%; min-height: 48px; box-sizing: border-box; border: 1px dashed var(--insight-border); padding: 12px; color: var(--insight-muted); }
+.screen-interactive-container__error { position: absolute; bottom: 0; color: var(--insight-danger); }
+.screen-interactive-container--trigger { display: grid; place-items: center; background: transparent !important; border: 0 !important; }
+.screen-interactive-container--trigger > button { pointer-events: auto; }
+.screen-interactive-overlay.mogl-dialog { position: fixed; padding: 0; max-width: none; max-height: none; display: block; overflow: hidden; }
+.screen-interactive-overlay > .mogl-dialog-header { height: var(--container-header-height); box-sizing: border-box; padding: 0 var(--insight-gap); margin: 0; border-bottom: 1px solid var(--insight-border); }
+.screen-interactive-overlay > .mogl-dialog-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.screen-interactive-overlay--drawer.mogl-dialog { inset: 0 0 0 auto; transform: none; border-radius: 0; }
+.screen-container-inspector { display: grid; gap: var(--mogl-space-3); }
+.screen-container-inspector section { display: grid; gap: var(--mogl-space-2); }
+.screen-container-inspector h3 { margin: 0; font-size: var(--mogl-text-sm); }
+.screen-container-inspector p { color: var(--mogl-text-muted); font-size: var(--mogl-text-xs); line-height: 1.6; }
+.screen-container-inspector__tab { display: flex; gap: var(--mogl-space-2); align-items: center; }
+.screen-container-inspector__tab > input { min-width: 0; flex: 1; }

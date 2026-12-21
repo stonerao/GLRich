@@ -1,0 +1,28 @@
+.organization-filter, .organization-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.organization-page [role="tabpanel"] > section { margin-top: var(--mogl-space-4); }
+.organization-filter > input { width: 200px; }
+.organization-filter > [role=combobox] { width: 140px; }
+.organization-table-wrap { overflow: auto; overscroll-behavior: contain; border: 1px solid var(--mogl-border); border-radius: 10px; }
+.organization-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.organization-table-wrap th { padding: 14px 18px; font-size: 12px; font-weight: 500; color: var(--mogl-text-secondary); background: var(--mogl-surface); }
+.organization-table-wrap td { padding: 16px 18px; border-top: 1px solid var(--mogl-border); }
+.organization-users { min-width: 980px; }
+.organization-table-wrap td { vertical-align: middle; }
+.organization-table-wrap td > small { display: block; margin-top: 4px; color: var(--mogl-text-tertiary); }
+.organization-row-actions { min-width: 260px; }
+.organization-row-actions button { font-size: 12px; }
+.organization-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.organization-page fieldset, .organization-editor fieldset, .organization-role-options { border: 0; padding: 0; margin: 0; min-width: 0; }
+.mogl-dialog.organization-editor { width: min(780px, calc(100vw - 40px)); height: min(920px, calc(100dvh - 40px)); overflow: hidden; display: flex; flex-direction: column; }
+.organization-editor > form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.organization-editor form > fieldset { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: 8px; }
+.organization-permissions { margin-top: 20px; border: 1px solid var(--mogl-border); border-radius: 8px; padding: 16px; }
+.organization-permissions h3 { display: flex; gap: 16px; align-items: baseline; margin: 0 0 16px; font-size: 14px; }
+.organization-permissions h3 small { color: var(--mogl-text-tertiary); font-weight: 400; }
+.organization-permission-tree { padding: 0 0 0 20px; margin: 0; list-style: none; }
+.organization-permissions > .organization-permission-tree { padding-left: 0; }
+.organization-permission-tree label, .organization-role-options label { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; }
+.organization-permission-tree label > span, .organization-role-options label > span { display: flex; flex-direction: column; gap: 3px; }
+.organization-permission-tree small, .organization-role-options small { color: var(--mogl-text-tertiary); font-size: 11px; }
+.organization-role-options { max-height: 440px; overflow: auto; overscroll-behavior: contain; }
+@media(max-width:800px) { .organization-form-grid { grid-template-columns: 1fr; } }

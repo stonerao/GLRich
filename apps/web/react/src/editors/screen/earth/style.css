@@ -1,0 +1,20 @@
+.screen-three-earth { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.screen-three-earth-surface { width: 100%; height: 100%; display: grid; place-items: center; }
+.screen-three-earth-surface canvas { display: block; }
+.screen-three-earth-message { position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 8px 12px; border: 1px solid #416480; border-radius: 6px; background: #101d2be6; color: #c4d3e5; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.screen-three-earth-error { color: #ffccaa; }
+.mogl-dialog.earth-settings-dialog { width: min(1280px, calc(100vw - 40px)); height: min(880px, calc(100dvh - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+.earth-settings-dialog > fieldset { flex: 1; min-height: 0; min-width: 0; padding: 0; margin: 0; border: 0; }
+.earth-settings-columns { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.earth-preview { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.earth-scaled-preview { width: 100%; aspect-ratio: 1; position: relative; }
+.earth-scaled-preview > .chart-style-preview-surface { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.earth-scaled-preview .chart-style-preview-native { position: absolute; transform-origin: 0 0; }
+.earth-editor { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.earth-settings-fields { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 8px 16px 0; }
+.earth-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.earth-actions h3, .earth-actions h4 { margin-right: auto; }
+.earth-route { padding: 16px; margin: 16px 0; border: 1px solid var(--mogl-border, #293440); border-radius: 8px; }
+.earth-destination { padding: 12px; margin: 12px 0; background: #6398ff08; border-radius: 6px; }
+.earth-dialog-actions { display: flex; flex: 0 0 auto; justify-content: flex-end; gap: 8px; padding-top: 16px; }
+@media (max-width: 850px) { .earth-settings-columns { grid-template-columns: 1fr; grid-template-rows: minmax(200px, .7fr) minmax(0, 1fr); } .earth-preview { align-items: center; } .earth-scaled-preview { width: min(100%, 280px); } }

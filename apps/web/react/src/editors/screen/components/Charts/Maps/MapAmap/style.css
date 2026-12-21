@@ -1,0 +1,10 @@
+.screen-amap { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; background: #101b29; color: #cbd5e1; overflow: hidden; }
+.screen-amap__canvas { width: 100%; height: 100%; }
+.screen-amap__state { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: #101b29; font-size: 14px; }
+.screen-amap__notice { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #101b29ed; font-size: 12px; }
+.mogl-dialog.amap-style-dialog { width: min(1100px, calc(100vw - 48px)); max-width: none; height: min(860px, calc(100dvh - 48px)); display: flex; flex-direction: column; }
+.amap-style-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.amap-feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.amap-coordinate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; border-bottom: 1px solid var(--border, #2a3442); padding: 16px 0; }
+.amap-coordinate-row > strong { grid-column: 1 / -1; }
+@media (max-width: 640px) { .amap-coordinate-row { grid-template-columns: 1fr; } }

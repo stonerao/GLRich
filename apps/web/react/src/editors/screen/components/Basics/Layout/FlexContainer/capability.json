@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "purpose": "弹性布局容器，按行或列排列子组件。",
+  "keywords": [
+    "布局",
+    "容器",
+    "弹性",
+    "筛选栏"
+  ],
+  "configuration": [
+    {
+      "path": "containerConfig.layout",
+      "type": "enum",
+      "description": "容器排布模式",
+      "values": [
+        "free",
+        "flex",
+        "grid"
+      ]
+    },
+    {
+      "path": "containerConfig.overflow",
+      "type": "enum",
+      "description": "容器内容溢出处理",
+      "values": [
+        "hidden",
+        "visible",
+        "scroll",
+        "auto"
+      ]
+    },
+    {
+      "path": "containerConfig.border.style",
+      "type": "enum",
+      "description": "容器边框样式",
+      "values": [
+        "solid",
+        "dashed",
+        "dotted",
+        "none"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.direction",
+      "type": "enum",
+      "description": "弹性布局方向",
+      "values": [
+        "row",
+        "column"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.justifyContent",
+      "type": "enum",
+      "description": "弹性布局主轴对齐",
+      "values": [
+        "flex-start",
+        "flex-end",
+        "center",
+        "space-between",
+        "space-around"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.alignItems",
+      "type": "enum",
+      "description": "弹性布局交叉轴对齐",
+      "values": [
+        "flex-start",
+        "flex-end",
+        "center",
+        "stretch"
+      ]
+    },
+    {
+      "path": "containerConfig.flexItemAutoWidth",
+      "type": "boolean",
+      "description": "弹性子组件自动填充宽度"
+    }
+  ],
+  "data": {
+    "shape": "none",
+    "description": "布局使用 containerConfig，子组件使用 childrenList。",
+    "ownedPaths": []
+  },
+  "dependencies": [],
+  "limitations": [
+    "尺寸与间距由布局策略决定。"
+  ]
+}

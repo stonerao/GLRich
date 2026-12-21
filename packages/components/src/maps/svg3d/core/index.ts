@@ -1,0 +1,12 @@
+// 核心模块导出
+export * from './types.js'
+export * from './parsers.js'
+export * from './geometry.js'
+export * from './utils.js'
+export { parseColorString } from './geometry.js'
+export { SceneManager } from './SceneManager.js'
+export { MapBuilder } from './MapBuilder.js'
+export { InteractionManager } from './InteractionManager.js'
+export { CoordTransform } from './CoordTransform.js'
+export { AnimationManager } from './AnimationManager.js'
+export { EventEmitter, type AreaInfo, type MapEventData } from './EventEmitter.js'

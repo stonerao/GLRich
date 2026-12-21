@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "purpose": "指标名称、数值与单位。",
+  "keywords": [
+    "指标",
+    "KPI",
+    "产量",
+    "能耗"
+  ],
+  "configuration": [
+    {
+      "path": "option.title",
+      "type": "string",
+      "description": "指标名称"
+    },
+    {
+      "path": "option.unit",
+      "type": "string",
+      "description": "业务单位"
+    },
+    {
+      "path": "option.align",
+      "type": "enum",
+      "description": "对齐方式",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    {
+      "path": "option.filterScope",
+      "type": "string",
+      "description": "同页筛选与实体选择组；留空保持旧行为"
+    },
+    {
+      "path": "option.filterAggregate",
+      "type": "enum",
+      "values": [
+        "",
+        "sum",
+        "distinct",
+        "onlineRate",
+        "ratio",
+        "difference",
+        "latestSum",
+        "capacityRatio"
+      ],
+      "description": "由可信数据口径决定；在线率取窗口内最后已知状态，冲突或未知不推算"
+    },
+    {
+      "path": "option.useInsightTheme",
+      "type": "boolean",
+      "description": "采用统一分析主题与密度"
+    }
+  ],
+  "data": {
+    "shape": "rows",
+    "description": "默认显示单指标；具名筛选聚合可消费可信明细，求和、实体去重及最后已知状态在线率。未知值不自动填零。",
+    "ownedPaths": [
+      "option.dataset",
+      "option.value",
+      "option.titleField",
+      "option.valueField",
+      "option.unitField",
+      "option.filterScope",
+      "option.filterFields",
+      "option.filterAggregate",
+      "option.filterMeasureField",
+      "option.filterRunningStates",
+      "option.filterKnownStates",
+      "option.dataMode",
+      "option.title",
+      "option.unit",
+      "option.dataTimeField",
+      "option.timeZone",
+      "option.qualityFields",
+      "option.updatedAt",
+      "option.metricContract"
+    ]
+  },
+  "dependencies": [],
+  "limitations": [
+    "指标必须共享同一口径、周期和数据来源。",
+    "快照按实体最新观测计算；比率明确分母，容量单位混合或缺测时不返回部分合计。"
+  ],
+  "dashboard": {
+    "kind": "metricRow",
+    "title": "核心指标组",
+    "description": "一行大数字指标（名称+数值+单位），指标数量 2-8 个",
+    "minBody": {
+      "w": 300,
+      "h": 90
+    },
+    "recommendedBody": {
+      "w": 1872,
+      "h": 158
+    }
+  }
+}

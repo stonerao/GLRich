@@ -1,0 +1,55 @@
+.mogl-dialog.account-cli-dialog {
+    box-sizing: border-box;
+    width: min(680px, calc(100vw - 40px));
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.account-cli-dialog h3 { font-size: 14px; margin: 16px 0 8px; }
+.account-cli-connection {
+    display: grid;
+    gap: 12px;
+    margin: 4px 0 20px;
+    padding: 16px;
+    border: 1px solid var(--mogl-border);
+    border-radius: 8px;
+    background: var(--mogl-surface);
+}
+.cli-connection-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.account-cli-connection h3, .account-cli-connection p, .cli-connection-fields { margin: 0; }
+.cli-target-name { font-size: 17px; overflow-wrap: anywhere; }
+.cli-connection-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 13px; }
+.cli-connection-fields dt, .account-cli-connection summary { color: var(--mogl-text-secondary); }
+.cli-connection-fields dd { margin: 0; overflow-wrap: anywhere; user-select: all; }
+.account-cli-connection summary { cursor: pointer; width: fit-content; font-size: 13px; }
+.account-cli-connection details[open] summary { margin-bottom: 8px; }
+.account-cli-connection textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.account-cli-distribution {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--mogl-border);
+}
+.account-cli-distribution h3, .account-cli-distribution p { margin: 0; }
+.account-cli-distribution summary { cursor: pointer; }
+.account-cli-distribution pre {
+    margin: 8px 0 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--mogl-surface);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.account-cli-form, .account-cli-issued { display: grid; gap: 12px; margin-bottom: 16px; }
+.account-cli-issued p { margin: 0; }
+.account-cli-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.account-cli-inline select {
+    padding: 4px 8px;
+    color: inherit;
+    font: inherit;
+    background: var(--mogl-surface);
+}
+.account-cli-key { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+.account-cli-key + .account-cli-key { border-top: 1px solid var(--mogl-border); }
+.account-cli-key small { color: var(--mogl-text-secondary); }

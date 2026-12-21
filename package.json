@@ -1,0 +1,51 @@
+{
+  "name": "glrich",
+  "version": "2.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "type": "module",
+  "description": "GLRich 二维大屏与三维场景编辑器",
+  "author": "GLRich contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15.0",
+    "pnpm": "11.21.0"
+  },
+  "scripts": {
+    "dev": "node tooling/workspace/run-pnpm.cjs --filter @glrich/editor dev",
+    "dev:server": "node tooling/workspace/run-pnpm.cjs --filter @w3d/editor-backend-service start:dev",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 node tooling/workspace/run-pnpm.cjs --filter @glrich/editor build",
+    "build:server": "node tooling/workspace/run-pnpm.cjs --filter @w3d/editor-backend-service build",
+    "build:runtime": "cross-env NODE_OPTIONS=--max-old-space-size=8192 node tooling/workspace/run-pnpm.cjs --filter @glrich/editor build:runtime",
+    "build:sdk": "node tooling/workspace/run-pnpm.cjs --filter @w3d/sdk build",
+    "build:components": "node tooling/workspace/run-pnpm.cjs --filter @w3d/components build",
+    "generate:component-config": "node tooling/workspace/run-pnpm.cjs --filter @w3d/editor-backend-service generate:component-config",
+    "check:component-catalog": "node tooling/artifacts/check-react-renderers.cjs && node tooling/artifacts/generate-component-config.cjs --check",
+    "runtime:pack": "node tooling/workspace/run-pnpm.cjs --filter @w3d/editor-backend-service runtime:pack",
+    "test": "vitest run",
+    "init:env": "node tooling/workspace/init-env.mjs"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.3.1",
+    "@vitest/ui": "^1.3.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "fast-check": "^4.5.3",
+    "jsdom": "^24.0.0",
+    "prettier": "^3.2.5",
+    "terser": "^5.44.0",
+    "vite": "^5.1.4",
+    "vitest": "^1.3.1"
+  },
+  "keywords": [
+    "webgl",
+    "3d",
+    "threejs",
+    "rendering",
+    "engine",
+    "monorepo",
+    "vite"
+  ]
+}

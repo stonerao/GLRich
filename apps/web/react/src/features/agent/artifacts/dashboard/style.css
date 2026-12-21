@@ -1,0 +1,22 @@
+.react-agent-dashboard-review { display: grid; gap: var(--mogl-space-3); }
+.react-agent-dashboard-review h3, .react-agent-dashboard-review p { margin: 0; }
+.react-agent-dashboard-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mogl-space-2); }
+.react-agent-dashboard-heading h3 { min-width: 0; }
+.react-agent-dashboard-heading > button { flex-shrink: 0; }
+.react-agent-dashboard-preview-shell { min-width: 0; }
+.react-agent-dashboard-data-label { padding: var(--mogl-space-2); background: var(--mogl-surface-raised); color: var(--mogl-text-muted); font-size: var(--mogl-font-small); }
+.react-agent-dashboard-preview { position: relative; width: 100%; overflow: hidden; background: #071321; border: 1px solid var(--mogl-border); }
+.react-agent-dashboard-preview .screen-canvas-host { position: absolute; inset: 0; padding: 0; overflow: hidden; background: transparent; }
+.react-agent-dashboard-preview .screen-stage { box-shadow: none; }
+.react-agent-dashboard-dialog { width: min(94vw, 1600px); max-width: 1600px; height: 94vh; max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; }
+.react-agent-dashboard-dialog > header, .react-agent-dashboard-dialog > p { flex-shrink: 0; }
+.react-agent-dashboard-dialog .react-agent-dashboard-preview-shell { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.react-agent-dashboard-dialog .react-agent-dashboard-preview { min-height: 0; flex: 1; }
+.react-agent-dashboard-dialog .react-agent-dashboard-preview .screen-canvas-host { display: flex; align-items: center; justify-content: center; }
+.react-agent-dashboard-candidates { display: grid; gap: var(--mogl-space-2); }
+.react-agent-dashboard-candidates > button { height: auto; white-space: normal; text-align: left; display: grid; gap: var(--mogl-space-1); justify-content: stretch; padding: var(--mogl-space-3); }
+.react-agent-dashboard-candidates small { display: block; font-weight: 400; opacity: .8; }
+.react-agent-dashboard-sketch { position: relative; display: block; max-width: 100%; overflow: hidden; background: var(--mogl-surface); border: 1px solid var(--mogl-border); }
+.react-agent-dashboard-sketch > span { position: absolute; background: var(--mogl-surface-raised); border: 1px solid var(--mogl-border); }
+.react-agent-dashboard-modules { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.react-agent-dashboard-modules span { border: 1px solid var(--mogl-border); padding: var(--mogl-space-1) var(--mogl-space-2); font-size: var(--mogl-font-small); }

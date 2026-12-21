@@ -1,0 +1,14 @@
+.screen-process-host { position: relative; width: 100%; height: 100%; }
+.screen-process { position: relative; }
+.screen-process--line { display: flex; align-items: center; width: 100%; }
+.screen-process-rail { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.screen-process-fill { position: relative; width: 100%; height: 100%; transition: max-width .2s ease, background .3s ease; }
+.screen-process-inside { height: 100%; margin: 0 14px; text-align: right; white-space: nowrap; }
+.screen-process-outside { margin-left: 14px; white-space: nowrap; }
+.screen-process[data-processing] .screen-process-fill::after { content: ''; position: absolute; inset: 0 100% 0 0; background-image: linear-gradient(90deg, rgba(255,255,255,.3), rgba(255,255,255,.5)); animation: screen-process-flow 2s ease-in-out infinite; }
+.screen-process--circle { width: 120px; }
+.screen-process--circle svg { display: block; width: 100%; height: auto; }
+.screen-process-circle-fill { transition: opacity .3s ease, stroke .3s ease, stroke-dasharray .3s ease; }
+.screen-process-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+@keyframes screen-process-flow { 0% { right: 100%; opacity: 1; } 66%, 100% { right: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .screen-process-fill, .screen-process-circle-fill { transition: none; }.screen-process[data-processing] .screen-process-fill::after { animation: none; } }

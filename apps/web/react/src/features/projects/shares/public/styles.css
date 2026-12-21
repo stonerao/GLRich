@@ -1,0 +1,27 @@
+.public-share-access { min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--mogl-bg); }
+.public-share-password { width: min(400px, 100%); border: 1px solid var(--mogl-border); background: var(--mogl-surface); border-radius: 14px; padding: 32px; }
+.public-share-password h1 { font-size: 23px; margin: 14px 0; }
+.public-share-password > button { width: 100%; margin-top: 8px; }
+.public-share { height: 100dvh; display: flex; flex-direction: column; min-width: 0; background: #0c1018; color: #e0e5ef; }
+.public-share-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.public-share-controls { position: absolute; z-index: 2; bottom: var(--mogl-space-3); left: var(--mogl-space-3); display: flex; align-items: center; gap: var(--mogl-space-2); max-width: calc(100% - 2 * var(--mogl-space-3)); }
+.public-share-controls .public-share-demo { min-height: var(--mogl-control-small); padding-inline: var(--mogl-space-2); border-radius: var(--mogl-radius); background: var(--mogl-surface-raised); color: var(--mogl-text); }
+.public-share-controls [role="status"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.public-share-controls .public-share-demo > button { flex-shrink: 0; }
+.public-share-nav { position: absolute; z-index: 1; inset: 0 auto calc(var(--mogl-control-small) + 2 * var(--mogl-space-3)) 0; width: min(var(--share-nav-width), 70vw); box-sizing: border-box; padding: 20px 12px; overflow: auto; overscroll-behavior: contain; border-right: 1px solid #ffffff14; background: #111927; }
+.public-share-nav h2 { padding: 0 12px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.public-share-nav a { display: flex; align-items: center; gap: 10px; color: inherit; padding: 13px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; }
+.public-share-nav a[aria-current] { color: var(--share-accent); background: color-mix(in srgb, var(--share-accent) 12%, transparent); }
+.public-share-nav-label { display: grid; gap: 4px; overflow-wrap: anywhere; min-width: 0; }
+.public-share-nav small { opacity: .7; }
+.public-share-home-badge { margin-left: auto; white-space: nowrap; }
+.public-share-stage { flex: 1; min-width: 0; min-height: 0; overflow: hidden; position: relative; isolation: isolate; }
+.public-share-stage > .screen-canvas-host { height: 100%; box-sizing: border-box; padding: 0; overflow: hidden; background-image: none; }
+.public-share-scene-stage > .w3dr-viewport, .public-share-scene-loading { height: 100%; }
+.public-share-scene-loading { display: grid; place-items: center; }
+.public-share[data-nav-position="right"] .public-share-controls { left: auto; right: var(--mogl-space-3); flex-direction: row-reverse; }
+.public-share[data-nav-position="right"] .public-share-nav { left: auto; right: 0; border-right: 0; border-left: 1px solid #ffffff14; }
+.public-share.preset-light-clean .public-share-nav { background: #f4f6fa; color: #25324a; }
+.public-share.preset-minimal .public-share-nav { background: #17181c; }
+.public-share.preset-glass .public-share-nav { background: linear-gradient(145deg, #203c48e6, #182437f0); }
+@media (max-width: 600px) { .public-share-password { padding: 24px; } }

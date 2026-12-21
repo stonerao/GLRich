@@ -1,0 +1,6 @@
+import { Button, Dialog, DialogContent } from '@w3d/ui';
+import { actionLabel, formatTime, moduleLabel, prettyBody, type OperationLog } from './model';
+export function LogDetail({ value, close }: { value: OperationLog; close: () => void }) {
+    const fields = [['用户', value.username || '—'], ['时间', formatTime(value.createdAt)], ['模块', moduleLabel(value.module)], ['动作', actionLabel(value.action)], ['结果', value.success ? '成功' : '失败'], ['耗时', value.durationMs + ' ms'], ['IP', value.ip || '—'], ['状态码', value.statusCode ?? '—']];
+    return <Dialog open onOpenChange={open => { if (!open) close(); }}><DialogContent className="operation-log-detail" title="日志详情" description="查看当前记录的接口请求与执行结果。"><div className="operation-log-detail-body"><dl className="operation-log-detail-grid">{fields.map(([name, content]) => <div key={name}><dt>{name}</dt><dd>{content}</dd></div>)}</dl><section><h3>路径</h3><pre>{value.method} {value.path}</pre></section><section><h3>请求参数</h3><pre>{prettyBody(value.requestBody)}</pre></section><section><h3>响应信息</h3><pre>{value.responseMessage || '—'}</pre></section><section><h3>User Agent</h3><pre>{value.userAgent || '—'}</pre></section></div><footer className="dialog-actions"><Button onClick={close}>关闭详情</Button></footer></DialogContent></Dialog>;
+}

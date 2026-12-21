@@ -1,0 +1,37 @@
+.ai-management-model-summary { color: var(--mogl-text-secondary); font-size: 13px; }
+.ai-management-model-summary { padding: 16px 0; }
+.ai-rule-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ai-rule-section { padding-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ai-rule-row { border: 1px solid var(--mogl-border); border-radius: 8px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.ai-rule-row > div:first-child { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.ai-rule-row h2 { margin: 0 0 8px; font-size: 16px; }
+.ai-rule-row p { margin: 0 0 12px; font-size: 13px; color: var(--mogl-text-secondary); }
+.ai-rule-row small { color: var(--mogl-text-secondary); font-size: 12px; }
+.ai-rule-row .ai-rule-keywords { margin: 12px 0 0; font-size: 12px; }
+.mogl-dialog.ai-rule-editor, .mogl-dialog.ai-rule-generator { box-sizing: border-box; width: min(1000px, calc(100vw - 40px)); height: min(920px, calc(100dvh - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+.ai-rule-editor > form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ai-rule-editor fieldset, .ai-rule-generator > fieldset { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 0; padding: 0 8px 0 0; margin: 0; }
+.ai-rule-editor fieldset > .mogl-form-field, .ai-rule-generator .mogl-form-field { margin-top: 20px; }
+.ai-rule-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 16px; }
+.ai-rule-editor section { margin-top: 24px; }
+.ai-rule-editor h3 { font-size: 14px; margin: 0 0 12px; }
+.ai-rule-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-rule-tags > span { display: inline-flex; align-items: center; gap: 8px; padding-left: 12px; border: 1px solid var(--mogl-border); border-radius: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.ai-rule-add-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.ai-rule-add-line input { flex: 1; min-width: 0; }
+.ai-management-page .muted, .ai-rule-editor .muted, .ai-rule-generator .muted { color: var(--mogl-text-secondary); font-size: 12px; line-height: 1.7; }
+.ai-rule-json { margin-top: 24px; }
+.ai-rule-json pre, .ai-rule-reference-grid pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.6; }
+.ai-rule-reference img { max-width: 100%; max-height: 300px; object-fit: contain; }
+.ai-rule-reference figcaption { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+.ai-rule-test { padding-top: 24px; }
+.ai-rule-test h2 { font-size: 20px; }
+.ai-rule-test > .ai-rule-actions { margin-top: 16px; }
+.ai-rule-test-result, .ai-rule-reference-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+.ai-rule-test-result > div, .ai-rule-reference-grid > section { border: 1px solid var(--mogl-border); border-radius: 8px; padding: 16px; min-width: 0; }
+.ai-rule-test-result dt { color: var(--mogl-text-secondary); font-size: 12px; margin-bottom: 8px; }
+.ai-rule-test-result dd { margin: 0; font-size: 13px; }
+.ai-rule-test-result dd button { margin-left: 12px; }
+.ai-rule-reference-grid h3 { font-size: 14px; }
+@media(max-width:1000px) { .ai-rule-row { align-items: start; flex-direction: column; } }
+@media(max-width:650px) { .ai-rule-fields, .ai-rule-test-result, .ai-rule-reference-grid { grid-template-columns: 1fr; } }

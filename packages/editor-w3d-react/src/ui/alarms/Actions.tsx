@@ -1,0 +1,26 @@
+import { Button, Checkbox, ColorField, FieldRow, NumericField, Select } from '@w3d/ui';
+import { asRecord, readAlarmAction, type AlarmAction, type Config, type W3DProject } from '../../core/index.js';
+import type { W3DRuntime } from '../../runtime/scene.js';
+import { keepAlarmOption } from './data.js';
+
+const types = [{ value: 'highlight-model', label: '模型高亮' }, { value: 'highlight-label3d', label: '标签高亮' }, { value: 'toast', label: '提示消息' }, { value: 'modal', label: '告警弹窗' }, { value: 'screen-flash', label: '屏幕闪烁' }];
+export function AlarmActionsEditor({ value, target, project, runtime, onChange }: { value: unknown; target: string; project: W3DProject; runtime: W3DRuntime | null; onChange(value: Config[]): void }) {
+    const rows = (Array.isArray(value) ? value : []).map(asRecord), update = (index: number, patch: Config) => onChange(rows.map((row, at) => index === at ? { ...row, ...patch } : row));
+    return <fieldset className="w3dr-alarm-section"><legend>告警动作</legend><div className="w3dr-alarm-tools">{types.map(type => <Button size="sm" key={type.value} onClick={() => onChange([...rows, readAlarmAction({ type: type.value })!])}>{type.label}</Button>)}</div>{!rows.length && <p className="w3dr-property-message">无动作时，旧版关联组件仍显示边界提示。</p>}
+        {rows.map((raw, index) => { const action = readAlarmAction(raw, target), name = '动作 ' + (index + 1), component = project.components.find(item => item.id === action?.componentId), model = runtime?.getBim().getSnapshot().models.find(item => item.source === 'component' && item.id === action?.componentId), labels = (Array.isArray(component?.config.labels) ? component.config.labels : []).map(asRecord);
+            const number = (key: keyof AlarmAction, label: string, min: number, max?: number) => <FieldRow label={label}><NumericField aria-label={name + label} value={Number(action?.[key])} min={min} max={max} step="any" onValueCommit={value => update(index, { [key]: value })} /></FieldRow>;
+            const color = (key: string, label: string) => <FieldRow label={label}><ColorField label={name + label} value={String(action?.[key] || '')} onValueChange={value => update(index, { [key]: value })} /></FieldRow>;
+            const options = project.components.filter(item => item.type === (action?.type === 'highlight-model' ? 'ModelLoader' : 'Label3D')).map(item => ({ value: item.id, label: item.name }));
+            return <section className="w3dr-alarm-action" aria-label={name} key={index}><header><strong>{name}</strong><Button size="sm" variant="ghost" aria-label={'删除' + name} onClick={() => onChange(rows.filter((_, at) => at !== index))}>删除动作</Button></header><FieldRow label="动作类型"><Select label={name + '类型'} value={String(raw.type || 'unknown')} options={keepAlarmOption(types, String(raw.type || 'unknown'))} onValueChange={type => update(index, readAlarmAction({ type })!)} /></FieldRow>
+                {!action ? <p className="w3dr-property-message">此动作暂不支持，配置会原样保留。</p> : <>
+                    {['highlight-model', 'highlight-label3d'].includes(action.type) && <FieldRow label="关联组件"><Select label={name + '关联组件'} value={action.componentId ? 'component:' + action.componentId : 'none'} options={[{ value: 'none', label: '请选择组件' }, ...keepAlarmOption(options, action.componentId || '').map(item => ({ ...item, value: 'component:' + item.value }))]} onValueChange={value => update(index, { componentId: value === 'none' ? '' : value.slice(10), meshName: '', labelId: '' })} /></FieldRow>}
+                    {action.type === 'highlight-model' && <><FieldRow label="Mesh"><Select label={name + 'Mesh'} value={action.meshName ? 'mesh:' + action.meshName : 'none'} options={[{ value: 'none', label: '请选择 Mesh' }, ...keepAlarmOption((model?.meshNames || []).map(value => ({ value, label: value })), action.meshName || '').map(item => ({ ...item, value: 'mesh:' + item.value }))]} onValueChange={value => update(index, { meshName: value === 'none' ? '' : value.slice(5) })} /></FieldRow>{color('color', '高亮颜色')}{number('intensity', '高亮强度', 0)}</>}
+                    {action.type === 'highlight-label3d' && <><FieldRow label="标签"><Select label={name + '标签'} value={action.labelId ? 'label:' + action.labelId : 'none'} options={[{ value: 'none', label: '请选择标签' }, ...keepAlarmOption(labels.map(row => ({ value: String(row.id), label: String(row.label || row.id) })), action.labelId || '').map(item => ({ ...item, value: 'label:' + item.value }))]} onValueChange={value => update(index, { labelId: value === 'none' ? '' : value.slice(6) })} /></FieldRow>{color('color', '文字颜色')}{color('backgroundColor', '背景颜色')}{color('borderColor', '边框颜色')}</>}
+                    {['highlight-model', 'highlight-label3d'].includes(action.type) && <FieldRow label="闪烁高亮"><Checkbox aria-label={name + '闪烁高亮'} checked={action.blink} onCheckedChange={value => update(index, { blink: value === true })} /></FieldRow>}
+                    {action.type === 'toast' && number('durationMs', '消息时长', 1200)}
+                    {action.type === 'screen-flash' && <>{color('color', '闪烁颜色')}{number('opacity', '闪烁透明度', 0.02, 1)}{number('durationMs', '闪烁时长', 300)}{number('blinkCount', '闪烁次数', 1)}</>}
+                </>}
+            </section>;
+        })}
+    </fieldset>;
+}

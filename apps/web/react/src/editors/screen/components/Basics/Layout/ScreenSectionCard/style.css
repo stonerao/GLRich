@@ -1,0 +1,263 @@
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-compact .section-header__main {
+  gap: 8px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-compact .section-header__line-box {
+  margin-top: 6px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-compact .section-header__accent {
+  width: 42px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-glow .section-header__title {
+  text-shadow: 0 0 8px rgba(145, 213, 255, 0.18), 0 0 18px rgba(79, 193, 255, 0.12);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-glow .section-header__line {
+  box-shadow: 0 0 10px rgba(89, 176, 227, 0.12);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.preset-glow .section-header__accent {
+  box-shadow: 0 0 14px rgba(255, 154, 61, 0.45);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.frame-industrialCenter,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.frame-leftRail,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.frame-glassPanel,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header.frame-minimalLine {
+  justify-content: center;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__framed-main {
+  position: relative;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-line {
+  flex: 1 1 0;
+  min-width: 24px;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-line--left {
+  transform: scaleX(-1);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-title {
+  position: relative;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: 68%;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-notch {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 34px;
+  height: 2px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px currentColor;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-notch--left {
+  margin-left: -22px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__frame-notch--right {
+  margin-left: 22px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__floating-right {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(-50%);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-leftRail .section-header__framed-main {
+  justify-content: flex-start;
+  gap: 10px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-leftRail .section-header__frame-line--left {
+  position: relative;
+  flex: 0 0 36px;
+  height: 100%;
+  min-width: 36px;
+  transform: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-leftRail .section-header__frame-line--left::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 22px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  transform: translateY(-50%);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-leftRail .section-header__frame-title {
+  justify-content: flex-start;
+  max-width: 54%;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-leftRail .section-header__frame-line--right {
+  flex: 1 1 auto;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-glassPanel .section-header__framed-main {
+  gap: 10px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-glassPanel .section-header__frame-title {
+  backdrop-filter: blur(2px);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-minimalLine .section-header__framed-main {
+  gap: 10px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card.frame-minimalLine .section-header__frame-title {
+  max-width: 58%;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__icon {
+  position: relative;
+  flex: 0 0 auto;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__icon-core {
+  position: absolute;
+  inset: 4px;
+  display: block;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__icon-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform: rotate(-45deg);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__text--framed {
+  align-items: center;
+  text-align: center;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__sub-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__line-box {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__meta,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-header__action {
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  box-sizing: border-box;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-body {
+  z-index: 1;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-body__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-body__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-body__inner-border {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-body__bottom-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner::before, [data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(111, 190, 235, 0.18);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner::before {
+  width: 100%;
+  height: var(--corner-thickness);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner::after {
+  width: var(--corner-thickness);
+  height: 100%;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--lt::before,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--rt::before {
+  top: 0;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--lt::after,
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--lb::after {
+  left: 0;
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--rt {
+  transform: rotate(90deg);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--lb {
+  transform: rotate(-90deg);
+}
+[data-layout-kind=ScreenSectionCard] .screen-section-card .section-corner--rb {
+  transform: rotate(180deg);
+}

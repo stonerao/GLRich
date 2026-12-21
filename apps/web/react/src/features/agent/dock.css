@@ -1,0 +1,8 @@
+.agent-dock { position: absolute; right: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--mogl-border); background: var(--mogl-surface); box-sizing: border-box; }
+.agent-dock[hidden] { display: none; }
+.agent-dock-tabs { display: flex; align-items: center; gap: 18px; flex: none; height: 52px; padding: 0 14px 0 20px; border-bottom: 1px solid var(--mogl-border); background: var(--mogl-surface); box-sizing: border-box; }
+.agent-dock-tab { display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; font: 500 15px var(--mogl-font); color: var(--mogl-text-muted); cursor: pointer; }
+.agent-dock-tab:hover, .agent-dock-tab[aria-pressed=true] { color: var(--mogl-text); }
+.agent-dock-tab[aria-pressed=true] { box-shadow: inset 0 -2px var(--mogl-accent); cursor: default; opacity: 1; }
+.agent-dock-tab[aria-pressed=true] svg { color: var(--mogl-accent); }
+.agent-dock-tab:focus-visible { outline: 2px solid var(--mogl-accent); outline-offset: -3px; }

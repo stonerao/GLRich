@@ -1,0 +1,8 @@
+.screen-vchart-themes { margin-block: var(--mogl-space-3); }
+.screen-vchart-themes > summary { cursor: pointer; font-size: var(--mogl-font-small); }
+.screen-vchart-themes h4 { font-size: var(--mogl-font-small); margin-block: var(--mogl-space-3) var(--mogl-space-2); }
+.screen-vchart-theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mogl-space-1); }
+.screen-vchart-theme-grid > button { justify-content: space-between; width: 100%; min-width: 0; gap: 4px; padding-inline: 6px; font-size: var(--mogl-font-small); }
+.screen-vchart-theme-grid > button > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen-vchart-theme-colors { display: flex; gap: 2px; flex-shrink: 0; }
+.screen-vchart-theme-colors > i { display: block; width: 12px; height: 12px; border-radius: 2px; }

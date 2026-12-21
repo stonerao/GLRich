@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "purpose": "页面主标题与副标题。",
+  "keywords": [
+    "标题",
+    "页面",
+    "大屏"
+  ],
+  "configuration": [
+    {
+      "path": "option.title",
+      "type": "string",
+      "description": "中文标题"
+    },
+    {
+      "path": "option.subTitle",
+      "type": "string",
+      "description": "副标题"
+    }
+  ],
+  "data": {
+    "shape": "none",
+    "description": "标题文案不包含编造的指标或状态事实。",
+    "ownedPaths": []
+  },
+  "dependencies": [],
+  "limitations": [],
+  "dashboard": {
+    "kind": "title",
+    "title": "大屏主标题",
+    "description": "居中的大屏主题标题与英文副标题",
+    "minBody": {
+      "w": 800,
+      "h": 90
+    },
+    "recommendedBody": {
+      "w": 1040,
+      "h": 112
+    }
+  }
+}

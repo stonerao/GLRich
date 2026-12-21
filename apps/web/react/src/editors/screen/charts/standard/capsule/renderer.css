@@ -1,0 +1,13 @@
+.screen-capsule-host { position: relative; width: 100%; height: 100%; }
+.screen-capsule-chart { position: relative; display: flex; box-sizing: border-box; width: 100%; padding: 20px; color: #b9b8cc; }
+.screen-capsule-labels { display: flex; flex: 0 1 auto; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 10px; text-align: right; }
+.screen-capsule-labels > div:not(:last-child) { margin: 5px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen-capsule-bars { display: flex; flex: 1 1 0; flex-direction: column; justify-content: space-between; min-width: 0; }
+.screen-capsule-track.mogl-button { display: block; position: relative; width: 100%; min-width: 0; min-height: 0; margin: 5px 0; padding: 0; overflow: visible; border: 0; border-radius: 5px; background: transparent; box-shadow: 0 0 3px #999; color: inherit; }
+.screen-capsule-track.mogl-button:hover { background: transparent; color: inherit; }
+.screen-capsule-track.mogl-button:disabled { opacity: 1; }
+.screen-capsule-fill { position: relative; display: flex; justify-content: flex-end; align-items: center; height: calc(100% - 2px); margin-top: 1px; border-radius: 5px; transition: width .3s; }
+.screen-capsule-value { padding-left: 10px; transform: translateX(100%); white-space: nowrap; }
+.screen-capsule-scale { display: flex; flex: 0 0 20px; justify-content: space-between; align-items: center; height: 20px; }
+.screen-capsule-unit { display: flex; align-items: flex-end; margin-left: 10px; line-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .screen-capsule-fill { transition: none; } }

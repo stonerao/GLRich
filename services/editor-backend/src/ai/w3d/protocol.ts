@@ -1,0 +1,1 @@
+export { W3D_ACTION_PROTOCOL_VERSION, W3D_AI_PROTOCOL_VERSION } from '@w3d/contracts';

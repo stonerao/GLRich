@@ -1,0 +1,31 @@
+.screen-coordinate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.screen-coordinate svg {
+    display: block;
+}
+.screen-coordinate > span {
+    position: absolute;
+    left: 8px;
+    bottom: 4px;
+    color: #b9b8ce;
+    font-size: 11px;
+}
+.screen-coordinate .screen-coordinate-glow {
+    animation: screen-coordinate-pulse 2s ease-in-out infinite;
+    animation-play-state: var(--indicator-play, paused);
+}
+@keyframes screen-coordinate-pulse {
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}

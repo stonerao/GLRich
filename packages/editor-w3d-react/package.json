@@ -1,0 +1,59 @@
+{
+  "name": "@w3d/editor-w3d-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./host": {
+      "types": "./dist/host/index.d.ts",
+      "import": "./dist/host/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/assets.cjs",
+    "check:types": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@w3d/ui": "workspace:*",
+    "@w3d/engine": "workspace:*",
+    "@w3d/components": "workspace:*",
+    "@w3d/contracts": "workspace:*",
+    "@w3d/agent": "workspace:*",
+    "@w3d/model": "workspace:*",
+    "@w3d/industrial": "workspace:*",
+    "@w3d/variables": "workspace:*",
+    "lucide-react": "1.66.0",
+    "hls.js": "1.7.2",
+    "flv.js": "1.6.2",
+    "mqtt": "5.15.2",
+    "json5": "2.2.3"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0"
+  },
+  "license": "MIT"
+}

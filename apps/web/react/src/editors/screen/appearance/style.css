@@ -1,0 +1,11 @@
+.screen-component-motion { position: relative; width: 100%; height: 100%; }
+.screen-component-effects .muted, .screen-component-animations .muted { font-size: var(--mogl-font-small); line-height: 1.6; }
+.screen-component-effects summary, .screen-component-animations summary { cursor: pointer; padding-block: var(--mogl-space-3); }
+.screen-layer-presets, .screen-hue-presets { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.screen-hue-swatch { display: inline-block; width: 12px; height: 12px; border-radius: var(--mogl-radius); }
+.screen-animation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mogl-space-2); }
+.screen-animation-grid .mogl-button { min-width: 0; height: auto; min-height: var(--mogl-control-small); padding-inline: var(--mogl-space-1); font-size: 11px; white-space: normal; }
+.screen-animation-grid .mogl-button span { display: inline-block; --animate-duration: .6s; }
+.screen-layer-presets [aria-pressed=true], .screen-hue-presets [aria-pressed=true], .screen-animation-grid [aria-pressed=true] { color: var(--mogl-accent); border-color: var(--mogl-accent); }
+@keyframes glrich-event-blink { 0%, 100% { opacity: var(--glrich-event-opacity); } 50% { opacity: 0; } }
+@keyframes glrich-event-pulse { 0%, 100% { opacity: var(--glrich-event-opacity); } 50% { opacity: var(--glrich-event-min-opacity); } }

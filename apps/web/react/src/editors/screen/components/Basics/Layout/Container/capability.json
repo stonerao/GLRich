@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "purpose": "自由布局容器，承载可编辑子组件。",
+  "keywords": [
+    "布局",
+    "容器",
+    "分组"
+  ],
+  "configuration": [
+    {
+      "path": "containerConfig.layout",
+      "type": "enum",
+      "description": "容器排布模式",
+      "values": [
+        "free",
+        "flex",
+        "grid"
+      ]
+    },
+    {
+      "path": "containerConfig.overflow",
+      "type": "enum",
+      "description": "容器内容溢出处理",
+      "values": [
+        "hidden",
+        "visible",
+        "scroll",
+        "auto"
+      ]
+    },
+    {
+      "path": "containerConfig.border.style",
+      "type": "enum",
+      "description": "容器边框样式",
+      "values": [
+        "solid",
+        "dashed",
+        "dotted",
+        "none"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.direction",
+      "type": "enum",
+      "description": "弹性布局方向",
+      "values": [
+        "row",
+        "column"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.justifyContent",
+      "type": "enum",
+      "description": "弹性布局主轴对齐",
+      "values": [
+        "flex-start",
+        "flex-end",
+        "center",
+        "space-between",
+        "space-around"
+      ]
+    },
+    {
+      "path": "containerConfig.flexConfig.alignItems",
+      "type": "enum",
+      "description": "弹性布局交叉轴对齐",
+      "values": [
+        "flex-start",
+        "flex-end",
+        "center",
+        "stretch"
+      ]
+    },
+    {
+      "path": "containerConfig.flexItemAutoWidth",
+      "type": "boolean",
+      "description": "弹性子组件自动填充宽度"
+    }
+  ],
+  "data": {
+    "shape": "none",
+    "description": "子组件保存在 childrenList；几何由布局编译器计算。",
+    "ownedPaths": []
+  },
+  "dependencies": [],
+  "limitations": [
+    "不把 childrenList 放进 option。"
+  ],
+  "dashboard": {
+    "kind": "filterBar",
+    "title": "全局筛选栏",
+    "description": "普通容器组合日期、类别、实体和重置；共享页面筛选，子项仍可独立编辑。",
+    "minBody": {
+      "w": 280,
+      "h": 56
+    },
+    "recommendedBody": {
+      "w": 960,
+      "h": 64
+    }
+  }
+}

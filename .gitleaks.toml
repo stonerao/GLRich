@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+# 只匹配这些固定的材质属性名、渲染器组件名及计数策略值。
+[[allowlists]]
+condition = "AND"
+paths = ['''packages/components/src/loaders/ModelLoader/Bake\.js$''']
+regexes = ['''^__w3dBake(Intensity|Exponent)$''']
+
+[[allowlists]]
+condition = "AND"
+paths = ['''packages/screen-core/src/catalog/definition\.json$''']
+regexes = ['''^VCDecorates0[1-6]$''']
+
+[[allowlists]]
+condition = "AND"
+paths = ['''services/editor-backend/src/(agent/harness/context/input-budget|ai/ai\.service)\.ts$''']
+regexes = ['''^utf8-half-bytes$''']

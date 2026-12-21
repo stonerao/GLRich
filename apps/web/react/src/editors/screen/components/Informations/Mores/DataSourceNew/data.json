@@ -1,0 +1,7 @@
+[
+  { "name": "产品A", "value": 100, "category": "类别1" },
+  { "name": "产品B", "value": 200, "category": "类别1" },
+  { "name": "产品C", "value": 150, "category": "类别2" },
+  { "name": "产品D", "value": 300, "category": "类别2" },
+  { "name": "产品E", "value": 250, "category": "类别3" }
+]

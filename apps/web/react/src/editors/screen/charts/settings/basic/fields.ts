@@ -1,0 +1,5 @@
+import { color, number, select, text, toggle } from '../../schema';
+
+export const basicAnimationOptions: [string, string][] = [['none', '无'], ['linear', '线性'], ['cubic', '平滑'], ['bounce', '反弹'], ['elastic', '弹性'], ['back', '回退'], ['expo', '指数']];
+export const basicTitleFields = [text('text', '内容'), select('position', '位置', [['left', '居左'], ['center', '居中'], ['right', '居右']], 'left'), toggle('show', '显示', false), color('color', '字体颜色', '#bcd3eb'), { ...number('fontSize', '字体大小', 24, 8), nullable: true }, select('fontWeight', '字体粗细', [['normal', '正常'], ['bold', '加粗']], 'normal')];
+export const basicTooltipFields = [toggle('show', '提示框显示'), select('type', '提示框类型', [['all', '全部'], ['single', '单个']], 'all'), select('trigger', '触发条件', [['hover', '鼠标悬浮'], ['click', '点击']], 'hover'), color('backgroundColor', '背景颜色', 'rgba(0, 0, 0, 0.85)'), { ...number('borderWidth', '边线粗细', 1, 0), nullable: true }, color('borderColor', '边线颜色', '#000000'), { ...number('padding', '内边距', 5, 0), nullable: true }, color('textColor', '字体颜色', '#ffffff'), { ...number('fontSize', '字体大小', 12, 8), nullable: true }, text('unit', '数值单位')];

@@ -1,0 +1,16 @@
+export { W3DEditor } from './ui/Editor.js';
+export { needsSceneLeaveConfirmation, saveCurrentScene, SceneLeaveDialog } from './ui/project/Leave.js';
+export type { W3DEditorProps, W3DEditorHandle } from './ui/Editor.js';
+export type { SceneComponentSettingsAgent } from './ui/properties/AgentSettings.js';
+export type { SdkDownloadLinks } from './ui/docs/model.js';
+export type { W3DReleaseHost, W3DRelease, W3DReleaseProject } from './host/releases.js';
+export { W3DViewer } from './ui/Viewer.js';
+export type { W3DViewerProps, W3DViewerStatus, W3DViewerHandle } from './ui/Viewer.js';
+export { mountReactW3DEditor } from './embed.js';
+export * from './core/index.js';
+export { DataSourceConfigDialog } from './ui/data/legacy/Dialog.js';
+export type { DataSourceConfigDialogProps } from './ui/data/legacy/Dialog.js';
+export { ProtocolConnectionManager } from './ui/data/connections/Manager.js';
+export type { ProtocolConnectionManagerProps } from './ui/data/connections/Manager.js';
+export { CameraArgumentsEditor } from './ui/events/camera/Arguments.js';
+export { defaultCameraPayload } from './ui/events/camera/data.js';

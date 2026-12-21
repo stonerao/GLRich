@@ -1,0 +1,32 @@
+.font-page__filters {
+    display: flex; align-items: center; flex-wrap: wrap; gap: var(--mogl-space-3);
+}
+.font-page__filters > .mogl-select-trigger { width: auto; }
+.font-page__filters > input { flex: 1 1 11rem; max-width: 24rem; }
+.font-page__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--mogl-space-4); }
+.font-page-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--mogl-border); border-radius: 8px; background: var(--mogl-surface); }
+.font-page-card__sample {
+    min-height: 136px;
+    display: flex;
+    align-items: center;
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--mogl-border);
+    font-size: 27px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.font-page-card__info { flex: 1; padding: 16px 20px; }
+.font-page-card__name { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.font-page-card__name span { color: var(--mogl-text-secondary); font-size: 12px; }
+.font-page-card__info p, .font-page-card__info small { display: block; margin: 8px 0 0; color: var(--mogl-text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.font-page-card__actions { display: flex; gap: 4px; padding: 0 12px 12px; }
+.font-page-card__actions > :last-child { margin-left: auto; }
+.font-page__loading { min-height: 180px; display: grid; place-items: center; }
+.mogl-dialog.font-page-dialog { width: min(760px, 92vw); }
+.font-page-dialog__sample { overflow-wrap: anywhere; font-size: 28px; line-height: 1.45; }
+.font-page-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.font-page-details dt { color: var(--mogl-text-secondary); font-size: 12px; }
+.font-page-details dd { margin: 6px 0 0; overflow-wrap: anywhere; }
+.font-page-files { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.font-page-files > div { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 600px) { .font-page-details { grid-template-columns: 1fr; } }

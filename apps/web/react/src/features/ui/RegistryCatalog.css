@@ -1,0 +1,37 @@
+.registry-catalog { display: grid; gap: var(--mogl-space-5); padding-block: var(--mogl-space-6); }
+.registry-catalog__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mogl-space-5); }
+.registry-catalog__heading h2, .registry-catalog__heading p { margin: 0 0 var(--mogl-space-2); }
+.registry-catalog__links, .registry-catalog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mogl-space-4); }
+.registry-catalog__links { justify-content: flex-end; }
+.registry-catalog__notice { margin: 0; padding: var(--mogl-space-3) var(--mogl-space-4); border-left: 2px solid var(--mogl-border-strong); color: var(--mogl-text-secondary); background: var(--mogl-surface); }
+.registry-catalog__loading { display: grid; place-items: center; min-height: 160px; }
+.registry-catalog__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mogl-space-3); }
+.registry-catalog__filters > input { flex: 1 1 240px; min-width: 0; }
+.registry-catalog__filters > span { margin-left: auto; color: var(--mogl-text-secondary); font-size: var(--mogl-font-small); }
+.registry-catalog__list { display: grid; gap: var(--mogl-space-4); margin: 0; padding: 0; list-style: none; }
+.registry-catalog__list p { line-height: 1.6; }
+.registry-catalog__exports { display: flex; flex-wrap: wrap; gap: var(--mogl-space-2); }
+.registry-catalog__exports span { display: inline-flex; align-items: baseline; gap: var(--mogl-space-1); padding: var(--mogl-space-1) var(--mogl-space-2); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }
+.registry-catalog__exports small { color: var(--mogl-text-secondary); }
+.registry-catalog__contract { color: var(--mogl-text-secondary); }
+.registry-catalog__contract strong { color: var(--mogl-text-primary); }
+.registry-catalog__example { margin-top: var(--mogl-space-4); border-top: 1px solid var(--mogl-border); }
+.registry-catalog__example summary { padding-block: var(--mogl-space-3); cursor: pointer; overflow-wrap: anywhere; }
+.registry-catalog__example pre { overflow: auto; max-height: 400px; padding: var(--mogl-space-4); background: var(--mogl-bg); border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius); }
+.context-catalog { border: 1px solid var(--mogl-border); border-radius: var(--mogl-radius-panel); background: var(--mogl-surface); }
+.context-catalog > summary { padding: var(--mogl-space-4); cursor: pointer; font-weight: 600; }
+.context-catalog__body { padding: 0 var(--mogl-space-4) var(--mogl-space-4); }
+.context-catalog__body > p { margin-top: 0; }
+.context-catalog__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mogl-space-3); }
+.context-catalog__filters > input { flex: 1 1 240px; min-width: 0; }
+.context-catalog__filters > span { margin-left: auto; color: var(--mogl-text-secondary); font-size: var(--mogl-font-small); }
+.context-catalog__group h3 { margin: var(--mogl-space-5) 0 var(--mogl-space-2); font-size: 13px; }
+.context-catalog__group h3 small { color: var(--mogl-text-muted); }
+.context-catalog__group ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--mogl-border); }
+.context-catalog__group li { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.2fr) auto; gap: var(--mogl-space-4); align-items: center; padding: var(--mogl-space-3) 0; border-bottom: 1px solid var(--mogl-border); }
+.context-catalog__group p { margin: var(--mogl-space-1) 0 0; color: var(--mogl-text-muted); font-size: 12px; }
+.context-catalog__location { display: grid; gap: var(--mogl-space-1); min-width: 0; }
+.context-catalog__location code { overflow-wrap: anywhere; }
+.context-catalog__location small { color: var(--mogl-text-muted); }
+@media (max-width: 700px) { .registry-catalog__heading { align-items: flex-start; flex-direction: column; } .registry-catalog__links { justify-content: flex-start; } .registry-catalog__filters > span { width: 100%; margin-left: 0; } }
+@media (max-width: 700px) { .context-catalog__filters > span { margin-left: 0; } .context-catalog__group li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--mogl-space-2); } .context-catalog__location { grid-column: 1 / -1; grid-row: 2; } }
